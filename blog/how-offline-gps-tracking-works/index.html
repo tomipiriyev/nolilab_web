@@ -126,6 +126,9 @@
 <li>The app shows the position with the time it arrived, and the Air goes back to sleep.</li>
 </ol>
 <p>No SIM, mobile network or plan is involved at any step.</p>
+<p>The link is one-way: the Air sends and the Ground only listens. The Ground doesn't confirm each position, so if one is lost on the way, it isn't sent again. The next position arrives at the next update.</p>
+<h2>What the Air and Ground Must Share</h2>
+<p>For the Ground to receive an Air's positions, both need the same frequency, the same ID2 and the same encryption key. ID1 is different: it is the unique ID of each Loko Air, so each tracker on one Ground keeps its own ID. If positions never arrive, check that these three settings match first.</p>
 <h2>Why LoRa Reaches Far</h2>
 <p>LoRa uses chirp spread spectrum: it spreads each bit over a sweep of frequencies, so a receiver can pick out a signal far weaker than the background noise. That is what gives it long range at low power. Loko ships with a transmit power of 8 dBm. Range still depends most on line of sight: trees, hills and buildings between the Air and the Ground cut it sharply, and raising the Ground helps more than anything else.</p>
 <h2>Battery: the Interval Decides</h2>
@@ -147,6 +150,8 @@
 <p>If the Air can't get a fix within 60 seconds, it sends its last known position again. The app shows the time each position arrived, so check it.</p>
 <h3>What happens when the tracker is out of range?</h3>
 <p>The Loko app keeps the last position it received, with the time it arrived, but shows no warning that it is old. The Air keeps logging up to 3,100 positions, which you can read later over USB.</p>
+<h3>Is a missed position sent again?</h3>
+<p>No. The radio link is one-way: the Ground doesn't confirm positions, so a lost one isn't resent. The next position arrives at the next update.</p>
 <h3>Can I see the tracker from home?</h3>
 <p>Not with the direct radio link: you need to be within radio range of your Ground. Loko also has a LoRaWAN mode for use with gateways; see the LoRaWAN guide.</p>
 </div>
