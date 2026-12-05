@@ -77,7 +77,7 @@
       "name": "Does a LoRa GPS tracker need a subscription?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Loko does not require any subscription. Because it uses LoRa radio rather than a cellular network, there are no SIM card costs, no data plan fees, and no monthly charges. You pay once for the hardware and track indefinitely."
+        "text": "Loko does not require any subscription. Because it uses LoRa radio rather than a cellular network, there are no SIM card costs, no data plan fees, and no monthly charges. You pay once for the hardware, with no plan after that."
       }
     },
     {
@@ -85,7 +85,7 @@
       "name": "What is the difference between LoRa P2P and LoRaWAN for GPS tracking?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "LoRa P2P (peer-to-peer) is direct device-to-device communication — the tracker talks directly to your receiver with no infrastructure in between. LoRaWAN uses gateways and a network server, which provides wider coverage but requires deployed infrastructure. Loko uses LoRa P2P, which means it works anywhere with no setup beyond the two devices."
+        "text": "LoRa P2P (peer-to-peer) is direct device-to-device communication — the tracker talks directly to your receiver with no infrastructure in between. LoRaWAN uses gateways and a network server, which provides wider coverage but requires deployed infrastructure. Loko normally uses LoRa P2P, so it works within radio range of your Loko Ground with no gateway or network. It also has a LoRaWAN mode for use with gateways; see the LoRaWAN page."
       }
     },
     {
@@ -117,7 +117,7 @@
       "name": "Can a LoRa GPS tracker track multiple devices at once?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Loko supports multiple Loko Air trackers connected to a single Loko Ground receiver simultaneously. All tracked positions appear on the same offline map in real time — useful for tracking a herd of animals, a team of people, or a fleet of vehicles from a single device."
+        "text": "Yes. One Loko Ground follows up to 30 Loko Air trackers, and their positions appear together in the Loko app on your phone, within radio range of the Ground."
       }
     },
     {
@@ -153,7 +153,7 @@
     { "@type": "PropertyValue", "name": "Dimensions", "value": "30 × 22 mm" },
     { "@type": "PropertyValue", "name": "Weight", "value": "14 g" },
     { "@type": "PropertyValue", "name": "LoRa Range", "value": "Up to 20 km line-of-sight" },
-    { "@type": "PropertyValue", "name": "Battery Life", "value": "Up to 1 year on a single charge" },
+    { "@type": "PropertyValue", "name": "Battery Life", "value": "About 2 hours at a 1 s update interval, up to 12 months at long intervals" },
     { "@type": "PropertyValue", "name": "GNSS", "value": "GPS + GLONASS + Galileo" }
   ]
 }
@@ -412,15 +412,16 @@
 <div class="container">
 <p class="eyebrow">Loko GPS Tracker — LoRa Technology</p>
 <h1>LoRa GPS Tracker for Long-Range Offline Tracking</h1>
-<p class="lead"><strong>Loko is a LoRa GPS tracker for local tracking where cellular service is unavailable or unwanted.</strong> The 14 g tracker sends GNSS positions directly to a handheld receiver, with up to 20 km range in open line-of-sight conditions and no SIM or monthly data plan.</p>
+<p class="lead"><strong>Loko is a LoRa GPS tracker for local tracking where cellular service is unavailable or unwanted.</strong> The 14 g tracker sends GNSS positions over LoRa to a Loko Ground you carry, with up to 20 km range in open line-of-sight conditions and no SIM or monthly data plan.</p>
+<p style="font-size:0.8125rem;">Updated 2 December 2026.</p>
 <div class="spec-bar">
 <div class="spec-bar-item">
 <div class="spec-bar-value">20</div>
 <div class="spec-bar-label">km range (open terrain)</div>
 </div>
 <div class="spec-bar-item">
-<div class="spec-bar-value">1 yr</div>
-<div class="spec-bar-label">battery life</div>
+<div class="spec-bar-value">30</div>
+<div class="spec-bar-label">trackers per Ground</div>
 </div>
 <div class="spec-bar-item">
 <div class="spec-bar-value">14 g</div>
@@ -432,9 +433,8 @@
 </div>
 </div>
 <div class="stat-row">
-<span class="stat-pill"><span class="dot"></span>LoRa P2P — no gateway needed</span>
+<span class="stat-pill"><span class="dot"></span>LoRa P2P, plus a LoRaWAN mode</span>
 <span class="stat-pill"><span class="dot"></span>GPS + GLONASS + Galileo</span>
-<span class="stat-pill"><span class="dot"></span>Offline maps</span>
 <span class="stat-pill"><span class="dot"></span>Multi-tracker support</span>
 </div>
 <div class="cta-block">
@@ -449,16 +449,18 @@
 <div class="container">
 <p class="section-label">Buyer checklist</p>
 <h2>Is a LoRa GPS Tracker Right for You?</h2>
+<div style="overflow-x:auto;">
 <table class="data-table">
 <thead><tr><th>Decision factor</th><th>Loko evidence</th><th>Limit to understand</th></tr></thead>
 <tbody>
 <tr><td>Coverage</td><td>Direct LoRa P2P link; no tower or gateway required</td><td>The receiver must remain within radio range</td></tr>
 <tr><td>Range</td><td>Up to 20 km in open line-of-sight conditions</td><td>Hills, buildings, vegetation, and low antennas reduce range</td></tr>
 <tr><td>Size</td><td>30 × 22 mm and 14 g</td><td>A secure, use-specific mount is still required</td></tr>
-<tr><td>Battery</td><td>Up to one year at long reporting intervals</td><td>Frequent GPS updates shorten runtime</td></tr>
+<tr><td>Battery</td><td>Up to 12 months at long reporting intervals</td><td>About 2 hours at a 1 s interval</td></tr>
 <tr><td>Cost</td><td>$0 cellular subscription; Air-only and bundle options</td><td>Local tracking requires a compatible Loko Ground receiver</td></tr>
 </tbody>
 </table>
+</div>
 <p>Choose cellular tracking when you need remote access from anywhere and coverage is reliable. Choose satellite communication for SOS or two-way messaging beyond local radio range. Review the <a href="/specifications/">full Loko specifications</a> or <a href="/#pricing">compare current purchase options</a>.</p>
 </div>
 </div>
@@ -479,7 +481,7 @@
 <div class="tech-card">
 <div class="mono-label">POWER</div>
 <h3>Ultra-low energy draw</h3>
-<p>LoRa radio uses little energy between transmissions. Combined with long update intervals, Loko can run for up to one year; more frequent GPS fixes and transmissions reduce runtime.</p>
+<p>LoRa radio uses little energy between transmissions. Combined with long update intervals, Loko can run for up to 12 months; at a 1 second interval it lasts about 2 hours.</p>
 </div>
 <div class="tech-card">
 <div class="mono-label">PENETRATION</div>
@@ -553,6 +555,7 @@
 <p class="section-label">Architecture</p>
 <h2>LoRa P2P vs LoRaWAN — What Loko Uses and Why</h2>
 <p>LoRa is a physical radio layer. Above it, there are two fundamentally different network architectures, and the choice defines how a GPS tracker behaves in the real world.</p>
+<div style="overflow-x:auto;">
 <table class="data-table">
 <thead>
 <tr>
@@ -564,12 +567,12 @@
 <tbody>
 <tr>
 <td>Infrastructure needed</td>
-<td class="yes">None — works anywhere</td>
+<td class="yes">None beyond the Loko Ground</td>
 <td class="no">Requires gateways + network server</td>
 </tr>
 <tr>
 <td>Works in remote areas</td>
-<td class="yes">✅ Always</td>
+<td class="yes">✅ Within radio range of the Ground</td>
 <td class="partial">⚠️ Only where gateways are deployed</td>
 </tr>
 <tr>
@@ -599,7 +602,8 @@
 </tr>
 </tbody>
 </table>
-<p>Loko uses <strong>LoRa P2P</strong>. This means the tracker on your animal, vehicle, or team member communicates directly with your handheld Loko Ground receiver — with no intermediate infrastructure. You can deploy Loko anywhere on Earth in seconds, with no pre-configuration and no network dependency.</p>
+</div>
+<p>Loko normally uses <strong>LoRa P2P</strong>: the tracker on your dog, vehicle or gear sends straight to the Loko Ground you carry, with no gateway or network in between. It works within radio range of the Ground, after you set the radio frequency for your region (see the <a href="/lora-frequency/">LoRa frequency guide</a>). Loko also has a LoRaWAN mode for use with gateways.</p>
 <div class="callout">
 <p>For a deeper comparison of LoRa P2P and LoRaWAN architectures, read the <a href="/lorawan/">LoRaWAN page</a>.</p>
 </div>
@@ -609,46 +613,48 @@
 <div class="content-block">
 <div class="container">
 <p class="section-label">Technical Parameters</p>
-<h2>LoRa Modulation Settings That Affect Range and Battery Life</h2>
-<p>LoRa has configurable modulation parameters that create a direct trade-off between range, update frequency, and power consumption. Understanding these helps you configure Loko for your specific use case.</p>
+<h2>LoRa Settings That Affect Range and Battery Life</h2>
+<p>LoRa radio settings trade range against airtime and power. These are the values Loko uses in P2P mode, with what each one does.</p>
+<div style="overflow-x:auto;">
 <table class="data-table">
 <thead>
 <tr>
-<th>Parameter</th>
-<th>Range in Loko</th>
-<th>Effect on Performance</th>
+<th>Setting</th>
+<th>Loko (P2P)</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Spreading Factor (SF)</td>
-<td><code>SF7</code> – <code>SF12</code></td>
-<td>Higher SF = longer range, slower update rate, more battery use per packet. SF12 gives maximum range.</td>
+<td><code>SF12</code></td>
+<td>The highest LoRa spreading factor: the longest range and the longest time on air per packet.</td>
 </tr>
 <tr>
 <td>Bandwidth (BW)</td>
-<td><code>125 kHz</code> / <code>250 kHz</code></td>
-<td>Narrower bandwidth increases range and sensitivity. 125 kHz is standard for maximum range.</td>
+<td><code>125 kHz</code></td>
+<td>Narrower bandwidth gives better sensitivity and range.</td>
 </tr>
 <tr>
-<td>Coding Rate (CR)</td>
-<td><code>4/5</code> – <code>4/8</code></td>
-<td>Higher CR adds forward error correction overhead, improving resilience in noisy environments at the cost of data rate.</td>
+<td>Transmit power</td>
+<td><code>8 dBm</code> by default</td>
+<td>Higher power reaches further and drains the battery faster. Check your local radio rules before changing it.</td>
 </tr>
 <tr>
-<td>Transmit Power</td>
-<td>Up to legal regional limit</td>
-<td>Higher TX power = longer range, faster battery drain. Loko optimises per region.</td>
+<td>Frequency</td>
+<td>860–926 MHz, set by you</td>
+<td>Set it for your region; see the <a href="/lora-frequency/">LoRa frequency guide</a>.</td>
 </tr>
 <tr>
 <td>Update interval</td>
-<td>Configurable in Loko app</td>
-<td>Longer intervals dramatically extend battery life. 1-minute intervals can sustain multi-month operation.</td>
+<td>Configurable</td>
+<td>The biggest factor in battery life: about 2 hours at a 1 s interval, up to 12 months at long intervals. See <a href="/battery-life/">battery life</a>.</td>
 </tr>
 </tbody>
 </table>
+</div>
 <div class="callout">
-<p>Full RF configuration details — frequencies, spreading factors, power levels, and GNSS parameters — are documented on the <a href="/specifications/">Loko Technical Specifications page</a>.</p>
+<p>Full radio and GNSS details are on the <a href="/specifications/">Loko Technical Specifications page</a>.</p>
 </div>
 </div>
 </div>
@@ -665,8 +671,8 @@
 <li><strong>Galileo</strong> (EU) — 30 satellites</li>
 </ul>
 <p>Using all three constellations simultaneously gives Loko faster position acquisition (time-to-first-fix) and better accuracy, particularly in difficult environments like canyon terrain or dense canopy where only some satellites are visible.</p>
-<p>Typical position accuracy in open sky: <strong>2–5 metres CEP</strong> (Circular Error Probable). This is identical to any multi-constellation consumer GNSS device and is independent of which radio technology is used to transmit the position.</p>
-<p><strong>LoRa's role</strong> is purely transmission: it takes the GPS coordinate and delivers it to the receiver over long distances without error. LoRa uses forward error correction (the Coding Rate parameter) to ensure the position data arrives intact even in noisy radio environments.</p>
+<p>Position accuracy in open sky is <strong>3.0 m CEP</strong> (2.5 m with SBAS), per the <a href="/specifications/">specifications</a>. It is independent of which radio technology sends the position.</p>
+<p><strong>LoRa's role</strong> is purely transmission: it carries the position to the receiver. LoRa adds forward error correction, which helps packets survive a noisy radio path, but a packet can still be lost when the link is weak, so expect gaps near the edge of range.</p>
 </div>
 </div>
 <!-- Use cases -->
@@ -684,12 +690,12 @@
 <div class="usecase-card">
 <div class="icon">🐄</div>
 <h3>Livestock &amp; Farm Animals</h3>
-<p>Monitor cattle, sheep, and horses across large pastures with no cellular infrastructure. One receiver covers an entire property. <a href="/farms/">Learn more →</a></p>
+<p>Monitor cattle, sheep, and horses across large pastures with no cellular infrastructure. One Ground follows up to 30 trackers within radio range. Loko is not waterproof (light rain only). <a href="/farms/">Learn more →</a></p>
 </div>
 <div class="usecase-card">
 <div class="icon">🧭</div>
 <h3>Search &amp; Rescue Teams</h3>
-<p>Real-time team positioning in wilderness environments with no cell towers. Base camp sees all field units on one offline map. <a href="/search-rescue/">Learn more →</a></p>
+<p>Real-time team positioning in wilderness environments with no cell towers. Base camp sees units carrying an Air within radio range of the Ground. <a href="/search-rescue/">Learn more →</a></p>
 </div>
 <div class="usecase-card">
 <div class="icon">🚜</div>
@@ -699,12 +705,12 @@
 <div class="usecase-card">
 <div class="icon">🏔️</div>
 <h3>Expeditions &amp; Hiking Groups</h3>
-<p>Keep a hiking group or expedition team mutually visible on a shared offline map across days of remote travel with no phone signal.</p>
+<p>See where group members carrying an Air are, within radio range of the Ground, where there is no phone signal. Loko has no SOS and no messaging.</p>
 </div>
 <div class="usecase-card">
 <div class="icon">🔬</div>
 <h3>Wildlife Research &amp; Monitoring</h3>
-<p>14g weight and 1-year battery make Loko viable for wildlife tagging and movement studies in remote habitats far from cellular networks.</p>
+<p>At 14 g, the Air suits some tagging and movement studies within radio range of a receiver. Battery life depends on the update interval, up to 12 months at long intervals.</p>
 </div>
 </div>
 </div>
@@ -715,6 +721,7 @@
 <p class="section-label">Comparison</p>
 <h2>LoRa GPS Tracker vs Cellular vs Satellite — Full Comparison</h2>
 <p>There are three main technologies used in long-range GPS trackers. Each has a fundamentally different architecture with different trade-offs.</p>
+<div style="overflow-x:auto;">
 <table class="data-table">
 <thead>
 <tr>
@@ -727,21 +734,21 @@
 <tbody>
 <tr>
 <td>Works without cell coverage</td>
-<td class="yes">✅ Always</td>
-<td class="no">❌ Never</td>
+<td class="yes">✅ Within radio range</td>
+<td class="no">❌ No live position</td>
 <td class="yes">✅ Always</td>
 </tr>
 <tr>
 <td>Subscription required</td>
 <td class="yes">✅ None</td>
-<td class="no">❌ Monthly ($5–$30)</td>
-<td class="no">❌ Monthly ($15–$100+)</td>
+<td class="no">❌ Usually a plan</td>
+<td class="no">❌ A plan</td>
 </tr>
 <tr>
 <td>Battery life</td>
-<td>Up to 1 year</td>
-<td>1–5 days</td>
-<td>Days to weeks (mode-dependent)</td>
+<td>About 2 hours at 1 s, up to 12 months at long intervals</td>
+<td>Depends on model and update rate</td>
+<td>Depends on model and mode</td>
 </tr>
 <tr>
 <td>Update frequency</td>
@@ -765,17 +772,11 @@
 <td>Hardware cost</td>
 <td>Low</td>
 <td>Low–Medium</td>
-<td>High ($350–$700+ per device)</td>
-</tr>
-<tr>
-<td>Offline map support</td>
-<td class="yes">✅ Built-in</td>
-<td class="no">Usually no</td>
-<td class="no">Usually no</td>
+<td>Varies by device</td>
 </tr>
 <tr>
 <td>Multi-tracker on one screen</td>
-<td class="yes">✅ Yes, fully offline</td>
+<td class="yes">✅ Up to 30 per Ground</td>
 <td class="partial">⚠️ Via cloud app</td>
 <td class="partial">⚠️ Via cloud app, high cost per unit</td>
 </tr>
@@ -787,6 +788,7 @@
 </tr>
 </tbody>
 </table>
+</div>
 <p><strong>When LoRa fits:</strong> You remain within local radio range, operate without reliable cellular coverage, and want to avoid per-device data subscriptions. Battery life depends on the configured reporting interval.</p>
 <p><strong>When cellular wins:</strong> You need global tracking from a fixed internet connection and the item is always within cellular coverage.</p>
 <p><strong>When satellite wins:</strong> You need global tracking of something in a truly remote location (open ocean, polar regions) and budget is not a primary concern.</p>
@@ -808,11 +810,11 @@
 </details>
 <details class="faq-item">
 <summary class="faq-question">Does a LoRa GPS tracker need a subscription?</summary>
-<p class="faq-answer">Loko does not require any subscription. Because it uses LoRa radio rather than a cellular network, there are no SIM card costs, no data plan fees, and no monthly charges. You pay once for the hardware and track indefinitely. This is one of the primary advantages of LoRa over cellular tracking solutions.</p>
+<p class="faq-answer">Loko does not require any subscription. Because it uses LoRa radio rather than a cellular network, there are no SIM card costs, no data plan fees, and no monthly charges. You pay once for the hardware, with no plan after that. This is one of the primary advantages of LoRa over cellular tracking solutions.</p>
 </details>
 <details class="faq-item">
 <summary class="faq-question">What is the difference between LoRa P2P and LoRaWAN for GPS tracking?</summary>
-<p class="faq-answer">LoRa P2P (peer-to-peer) is direct device-to-device communication — the tracker talks directly to your receiver with no infrastructure in between. LoRaWAN uses gateways and a network server, which provides broader coverage in areas where gateways are deployed, but requires that infrastructure to exist. Loko uses LoRa P2P, meaning it works anywhere with no setup beyond the two devices. Read the full comparison on the <a href="/lorawan/">LoRaWAN page</a>.</p>
+<p class="faq-answer">LoRa P2P (peer-to-peer) is direct device-to-device communication — the tracker talks directly to your receiver with no infrastructure in between. LoRaWAN uses gateways and a network server, which provides broader coverage in areas where gateways are deployed, but requires that infrastructure to exist. Loko normally uses LoRa P2P, so it works within radio range of your Loko Ground with no gateway or network. It also has a LoRaWAN mode for use with gateways; read the <a href="/lorawan/">LoRaWAN page</a>.</p>
 </details>
 <details class="faq-item">
 <summary class="faq-question">Is LoRa better than cellular for GPS tracking?</summary>
@@ -828,7 +830,7 @@
 </details>
 <details class="faq-item">
 <summary class="faq-question">Can a LoRa GPS tracker track multiple devices at once?</summary>
-<p class="faq-answer">Yes. Loko supports multiple Loko Air trackers connected to a single Loko Ground receiver simultaneously. All tracked positions appear on the same offline map in real time — useful for tracking a herd of animals, a team of people, or a fleet of vehicles from a single device.</p>
+<p class="faq-answer">Yes. One Loko Ground follows up to 30 Loko Air trackers, and their positions appear together in the Loko app on your phone, within radio range of the Ground.</p>
 </details>
 <details class="faq-item">
 <summary class="faq-question">Can I use a LoRa tracker as a dog or pet tracker?</summary>
@@ -844,8 +846,8 @@
 <h2>What You Need to Start Tracking with LoRa</h2>
 <p>The Loko system is two components. No server, no SIM, no configuration.</p>
 <ul>
-<li><strong>Loko Air</strong> — the tracker. Attach to any person, animal, or asset. At 14 g it is light enough for even small animals. Multiple units broadcast to a single receiver simultaneously.</li>
-<li><strong>Loko Ground</strong> — the receiver. Carry it or mount it. Pairs with the free Loko app (iOS &amp; Android) via Bluetooth. Download offline maps before entering the field for full off-grid operation.</li>
+<li><strong>Loko Air</strong> — the tracker. Attach to any person, animal, or asset. At 14 g it is light enough for even small animals. One Ground follows up to 30 of them.</li>
+<li><strong>Loko Ground</strong> — the receiver. Carry it or mount it. Pairs with the free Loko app (iOS &amp; Android) via Bluetooth. The Ground runs on an 18650 battery, which is not included.</li>
 </ul>
 <p>Related pages: <a href="/gps/">GPS &amp; LoRa Technology Guide</a> — <a href="/specifications/">Technical Specifications</a> — <a href="/lorawan/">LoRa vs LoRaWAN</a> — <a href="/setup-guides/">Setup Guides</a></p>
 </div>
@@ -855,7 +857,7 @@
 <div class="container">
 <div class="cta-block">
 <h2>Compare Loko LoRa GPS Tracker Options</h2>
-<p>Up to 20 km LoRa range in open line-of-sight conditions. Up to one-year battery life at long reporting intervals. No SIM card or cellular subscription.</p>
+<p>Up to 20 km LoRa range in open line-of-sight conditions. Up to 12 months of battery at long reporting intervals. No SIM card or cellular subscription.</p>
 <a class="cta-btn" href="/#pricing">Shop Loko →</a>
 </div>
 </div>
