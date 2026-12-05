@@ -7,8 +7,8 @@
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=5" name="viewport"/>
 <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/favicon.ico" rel="icon" sizes="any"/>
-<title>LoRa vs Cellular GPS Tracker | Subscription-Free Tracking</title>
-<meta content="Compare LoRa and cellular GPS trackers. Learn why Loko uses LoRa P2P for no-SIM, no-subscription offline tracking." name="description"/>
+<title>LoRa vs Cellular GPS Tracker: Coverage, Cost, Battery | nolilab</title>
+<meta content="Cellular trackers reach you anywhere with coverage and charge a plan. LoRa trackers reach a receiver you carry with no plan. Compare coverage, cost and battery by where you track." name="description"/>
 <meta content="lora vs cellular gps tracker, cellular gps tracker vs lora, lora gps tracking, gps tracker without cell tower" name="keywords"/>
 <meta content="nolilab" name="author"/>
 <meta content="index, follow, max-snippet:-1, max-image-preview:large" name="robots"/>
@@ -22,15 +22,15 @@
 <link href="https://www.nolilab.com/zh/lora-vs-cellular-gps-tracker/" hreflang="zh" rel="alternate"/>
 <link href="https://www.nolilab.com/lora-vs-cellular-gps-tracker/" hreflang="x-default" rel="alternate"/>
 <meta content="article" property="og:type"/>
-<meta content="LoRa vs Cellular GPS Tracker | Subscription-Free Tracking" property="og:title"/>
-<meta content="Compare LoRa and cellular GPS trackers. Learn why Loko uses LoRa P2P for no-SIM, no-subscription offline tracking." property="og:description"/>
+<meta content="LoRa vs Cellular GPS Tracker: Coverage, Cost, Battery" property="og:title"/>
+<meta content="Cellular trackers reach you anywhere with coverage and charge a plan. LoRa trackers reach a receiver you carry with no plan. Compare coverage, cost and battery by where you track." property="og:description"/>
 <meta content="https://www.nolilab.com/lora-vs-cellular-gps-tracker/" property="og:url"/>
 <meta content="https://www.nolilab.com/images/optimized/loko-gps-tracker-red-transparent.png" property="og:image"/>
 <meta content="nolilab" property="og:site_name"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="LoRa vs Cellular GPS Tracker | Subscription-Free Tracking" name="twitter:title"/>
-<meta content="Compare LoRa and cellular GPS trackers. Learn why Loko uses LoRa P2P for no-SIM, no-subscription offline tracking." name="twitter:description"/>
+<meta content="LoRa vs Cellular GPS Tracker: Coverage, Cost, Battery" name="twitter:title"/>
+<meta content="Cellular trackers reach you anywhere with coverage and charge a plan. LoRa trackers reach a receiver you carry with no plan. Compare coverage, cost and battery by where you track." name="twitter:description"/>
 <meta content="https://www.nolilab.com/images/optimized/loko-gps-tracker-red-transparent.png" name="twitter:image"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -45,31 +45,39 @@
       "name": "Is LoRa better than cellular for GPS tracking?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It depends on the use case. LoRa is better for local no-fee tracking; cellular is better for nationwide cloud tracking."
+        "text": "It depends on where you track from. If you are near what you track, often without mobile signal, a LoRa tracker with its own receiver fits and has no plan. If you want to check from home or work, a cellular tracker fits, as long as the tracker has coverage."
       }
     },
     {
       "@type": "Question",
-      "name": "Does LoRa require a monthly plan?",
+      "name": "Does a LoRa tracker need a monthly plan?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "LoRa P2P does not require a cellular plan."
+        "text": "Not in P2P mode. The Loko Air sends its position over LoRa radio straight to a Loko Ground you carry, which passes it to the Loko app on your phone by Bluetooth. There is no SIM and no plan."
       }
     },
     {
       "@type": "Question",
-      "name": "Can LoRa send live GPS location?",
+      "name": "Can LoRa send a live GPS position?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. It can send small coordinate packets at configured intervals."
+        "text": "Yes, within radio range. Loko sends a position at the update interval you set. Range is 20+ km in open areas with line of sight, and much less among trees, hills and buildings. Beyond range, the app keeps the last position received, with the time it arrived but no warning that it is old."
       }
     },
     {
       "@type": "Question",
-      "name": "Does Loko use LoRaWAN or LoRa P2P?",
+      "name": "Does Loko use LoRa P2P or LoRaWAN?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Loko supports LoRa-based workflows, with direct P2P tracking as the core no-internet use case."
+        "text": "Both. P2P to your own Loko Ground is the default and needs no gateway. Loko also has a LoRaWAN mode for use with gateways; see the LoRaWAN guide."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which uses less battery?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the update rate more than the radio. The Loko Air's 200 mAh battery lasts about 2 hours at a 1 second interval and up to 12 months at long intervals. Compare any tracker at the update rate you will actually use."
       }
     }
   ]
@@ -168,81 +176,100 @@
 <section class="page-hero">
 <div class="container">
 <h1>LoRa vs Cellular GPS Tracker</h1>
-<p class="subtitle">Two ways to send GPS location. Very different costs and coverage tradeoffs.</p>
-<p>GPS tells a tracker where it is. The real design choice is how that location gets back to you. Most trackers use cellular networks. Loko uses LoRa P2P radio.</p>
-<p>Cellular is convenient across wide areas with tower coverage. LoRa is better for local tracking where you want no SIM, no subscription, and no internet dependency.</p>
+<p class="subtitle">The choice comes down to where you track from: near the tracker, or far away from it.</p>
+<p>Every GPS tracker works out its position from satellites. The difference is how that position gets back to you. A cellular tracker sends it over mobile networks, so you can check from anywhere, but only where the tracker has coverage, and usually with a plan. A LoRa tracker like Loko sends it by radio straight to a receiver you carry, with no SIM and no plan, but only within radio range: 20+ km in open areas with line of sight, and much less among trees, hills and buildings.</p>
+<p style="font-size:0.8125rem;">Updated 5 December 2026.</p>
 </div>
 </section>
 <section class="content-block">
 <div class="container">
-<h2>Quick Comparison</h2>
+<h2>Cellular, LoRa P2P and LoRaWAN Compared</h2>
+<div style="overflow-x:auto;">
 <table class="compare-table">
-<thead><tr><th>Category</th><th>Cellular GPS</th><th>LoRa GPS</th></tr></thead>
+<thead><tr><th></th><th>Cellular</th><th>LoRa P2P (Loko)</th><th>LoRaWAN</th></tr></thead>
 <tbody>
-<tr><td>Infrastructure</td><td>Cell towers and cloud</td><td>Direct radio or LoRaWAN</td></tr>
-<tr><td>Subscription</td><td>Common</td><td>Not required for P2P</td></tr>
-<tr><td>Remote no-cell areas</td><td>Poor</td><td>Good for local tracking</td></tr>
-<tr><td>Data bandwidth</td><td>Higher</td><td>Low</td></tr>
-<tr><td>Power profile</td><td>Varies, often higher</td><td>Low for small packets</td></tr>
+<tr><td>Where updates work</td><td>Where the tracker has mobile coverage</td><td>Within radio range of your receiver</td><td>Within range of a gateway</td></tr>
+<tr><td>What you need</td><td>A phone with internet</td><td>A Loko Ground and your phone</td><td>A gateway with power and internet, and a network server</td></tr>
+<tr><td>Plan</td><td>Usually, per tracker</td><td>None</td><td>Depends on the network</td></tr>
+<tr><td>Depends on an operator</td><td>Yes, the mobile network</td><td>No</td><td>On whoever runs the gateway and server</td></tr>
+<tr><td>Check from home or work</td><td>Yes, with coverage</td><td>No, only the last position received</td><td>Yes, if gateways cover the area</td></tr>
 </tbody>
 </table>
 </div>
-</section>
-<section class="content-block">
-<div class="container">
-<h2>Why Cellular Trackers Dominate Consumer GPS</h2>
-<p>Cellular trackers are easy to understand: the device sends location to a server, and your phone reads it from anywhere. That is useful for cars, delivery fleets, and urban pets.</p>
-<p>The tradeoff is recurring cost, carrier dependency, and weaker performance where towers are absent.</p>
 </div>
 </section>
 <section class="content-block">
 <div class="container">
-<h2>Why LoRa Works for GPS Tracking</h2>
-<p>GPS coordinates are small data packets. LoRa is designed for small packets over long range with low power, so it fits many local tracking jobs well.</p>
-<p>Loko uses LoRa P2P, which means the tracker and receiver communicate directly without a cellular provider or required gateway.</p>
+<h2>Five Questions to Choose</h2>
+<ol>
+<li><strong>Will you be near the tracker or far from it?</strong> Near: LoRa. Far: cellular.</li>
+<li><strong>Is there mobile coverage where the tracker goes?</strong> If not, a cellular tracker can't send a live position there.</li>
+<li><strong>How many things do you track?</strong> One Loko Ground follows up to 30 trackers with no plan for each.</li>
+<li><strong>How often do you need a new position?</strong> Faster updates use more battery on any tracker. Loko lasts about 2 hours at a 1 second interval and up to 12 months at long intervals.</li>
+<li><strong>Do you need SOS or messaging?</strong> Loko has neither; look at a satellite communicator.</li>
+</ol>
 </div>
 </section>
 <section class="content-block">
 <div class="container">
-<h2>Choosing Between LoRa and Cellular</h2>
-<p>Choose cellular if you need remote cloud access from anywhere and coverage is available. Choose LoRa if you need local tracking in remote areas and want to avoid subscriptions.</p>
-<p>For drones, farms, dogs, hiking, balloons, and field work, the LoRa tradeoff is often the better one.</p>
+<h2>Check the Network Before You Buy Cellular</h2>
+<p>Mobile operators in several countries are switching off older 2G and 3G networks. If you buy a cellular tracker, check which networks it uses and whether they will stay on where you live. Some cellular trackers now add satellite fallback for areas without coverage; check what it costs and how often it reports.</p>
+</div>
+</section>
+<section class="content-block">
+<div class="container">
+<h2>How Loko Works</h2>
+<p>The 14 g Loko Air gets its position from GPS and sends it over LoRa radio to the Loko Ground, which passes it to the Loko app on your phone by Bluetooth. The radio link is one-way: a position lost on the way isn't sent again, and the next one arrives at the next update. If the Air can't get a fix within 60 seconds, it sends its last known position. The Air keeps logging up to 3,100 positions, which you can read later over USB. You set the radio frequency for your region; see the <a href="/lora-frequency/">LoRa frequency guide</a>.</p>
+<p>A kit with one Air and one Ground is $119, and each extra Air is $59, with no plan after that. The Ground runs on an 18650 battery, which is not included.</p>
+</div>
+</section>
+<section class="content-block">
+<div class="container">
+<h2>When Loko Is the Wrong Choice</h2>
+<ul>
+<li><strong>Checking from far away:</strong> beyond radio range you see only the last position received.</li>
+<li><strong>Safety:</strong> Loko has no SOS and no messaging, so it is not a safety device for hiking.</li>
+<li><strong>Water:</strong> Loko is not waterproof; light rain only.</li>
+<li><strong>Theft:</strong> Loko is not an anti-theft system.</li>
+</ul>
 </div>
 </section>
 <section class="content-block">
 <div class="container">
 <h2>Related Loko Guides</h2>
-<p>For more background, read the <a href="/lora-gps-tracker/">LoRa GPS tracker guide</a>, the <a href="/no-monthly-fee/">no monthly fee GPS tracker guide</a>, and the <a href="/blog/how-offline-gps-tracking-works/">offline GPS tracking guide</a>.</p>
+<p>Read the <a href="/lora-gps-tracker/">LoRa GPS tracker guide</a>, the <a href="/gps-tracker-no-sim-card/">no-SIM tracker guide</a>, the <a href="/lorawan/">LoRaWAN guide</a> and <a href="/battery-life/">battery life</a>.</p>
 </div>
 </section>
 <section class="content-block">
 <div class="container">
 <h2>FAQ</h2>
-<div class="faq-grid">
 <div class="faq-item">
 <h3>Is LoRa better than cellular for GPS tracking?</h3>
-<p>It depends on the use case. LoRa is better for local no-fee tracking; cellular is better for nationwide cloud tracking.</p>
+<p>It depends on where you track from. If you are near what you track, often without mobile signal, a LoRa tracker with its own receiver fits and has no plan. If you want to check from home or work, a cellular tracker fits, as long as the tracker has coverage.</p>
 </div>
 <div class="faq-item">
-<h3>Does LoRa require a monthly plan?</h3>
-<p>LoRa P2P does not require a cellular plan.</p>
+<h3>Does a LoRa tracker need a monthly plan?</h3>
+<p>Not in P2P mode. The Loko Air sends its position over LoRa radio straight to a Loko Ground you carry, which passes it to the Loko app on your phone by Bluetooth. There is no SIM and no plan.</p>
 </div>
 <div class="faq-item">
-<h3>Can LoRa send live GPS location?</h3>
-<p>Yes. It can send small coordinate packets at configured intervals.</p>
+<h3>Can LoRa send a live GPS position?</h3>
+<p>Yes, within radio range. Loko sends a position at the update interval you set. Range is 20+ km in open areas with line of sight, and much less among trees, hills and buildings. Beyond range, the app keeps the last position received, with the time it arrived but no warning that it is old.</p>
 </div>
 <div class="faq-item">
-<h3>Does Loko use LoRaWAN or LoRa P2P?</h3>
-<p>Loko supports LoRa-based workflows, with direct P2P tracking as the core no-internet use case.</p>
+<h3>Does Loko use LoRa P2P or LoRaWAN?</h3>
+<p>Both. P2P to your own Loko Ground is the default and needs no gateway. Loko also has a LoRaWAN mode for use with gateways; see the LoRaWAN guide.</p>
 </div>
+<div class="faq-item">
+<h3>Which uses less battery?</h3>
+<p>It depends on the update rate more than the radio. The Loko Air's 200 mAh battery lasts about 2 hours at a 1 second interval and up to 12 months at long intervals. Compare any tracker at the update rate you will actually use.</p>
 </div>
 </div>
 </section>
-<section class="content-block" style="border-bottom: 0; padding-bottom: var(--spacing-xl);">
+<section class="content-block" style="border-bottom:0;">
 <div class="container">
 <div class="cta-block">
-<p><strong>Loko GPS Tracker uses GPS plus LoRa radio for local tracking without SIM cards, internet, or monthly subscriptions.</strong></p>
-<a class="cta-btn" href="/#shop">Shop Loko</a>
+<p><strong>Loko tracks within radio range with no SIM and no plan.</strong></p>
+<a class="cta-btn" href="/#pricing">Shop Loko</a>
 </div>
 </div>
 </section>
