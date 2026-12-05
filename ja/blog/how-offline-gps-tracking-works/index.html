@@ -6,7 +6,7 @@
 <link href="/css/blog-article.css?v=20261004b" rel="stylesheet"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>オフラインGPS追跡の仕組み：GPSとLoRaを解説 | Loko</title>
+<title>オフラインGPS追跡のしくみ：ステップごとに解説 | Loko</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link crossorigin="" href="https://cdnjs.cloudflare.com" rel="preconnect"/>
@@ -16,7 +16,7 @@
 <link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/fa-subset.css" rel="stylesheet"/>
-<meta content="オフラインGPS追跡の仕組みを解説します。衛星が位置を測位し、LoRa無線がその位置を受信機へ届けます。通信距離、バッテリー寿命、制約も紹介します。" name="description"/>
+<meta content="オフラインGPS追跡には2つの役割があります。衛星が位置を与え、無線リンクがそれを届けます。Lokoの1回の更新の流れ、各リンクに必要なもの、限界を解説します。" name="description"/>
 <meta content="#ffffff" name="theme-color"/>
 <link href="https://www.nolilab.com/ja/blog/how-offline-gps-tracking-works/" rel="canonical"/>
 <link href="https://www.nolilab.com/blog/how-offline-gps-tracking-works/" hreflang="en" rel="alternate"/>
@@ -26,16 +26,58 @@
 <link href="https://www.nolilab.com/ru/blog/how-offline-gps-tracking-works/" hreflang="ru" rel="alternate"/>
 <link href="https://www.nolilab.com/zh/blog/how-offline-gps-tracking-works/" hreflang="zh" rel="alternate"/>
 <link href="https://www.nolilab.com/blog/how-offline-gps-tracking-works/" hreflang="x-default" rel="alternate"/>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "オフラインGPS追跡のしくみ：ステップごとに解説",
+  "description": "オフラインGPS追跡には2つの役割があります。衛星が位置を与え、無線リンクがそれを届けます。Lokoの1回の更新の流れ、各リンクに必要なもの、限界を解説します。",
+  "url": "https://www.nolilab.com/ja/blog/how-offline-gps-tracking-works/",
+  "datePublished": "2026-05-02",
+  "dateModified": "2026-12-04",
+  "author": {
+    "@type": "Person",
+    "name": "Tamleykha Piriyev",
+    "url": "https://www.nolilab.com/author/tamleykha-piriyev/",
+    "sameAs": [
+      "https://www.linkedin.com/in/tomi-piriyev-33593354/",
+      "https://github.com/tomipiriyev"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NoliLab",
+    "url": "https://www.nolilab.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.nolilab.com/images/nolilab-logo-2.png"
+    }
+  },
+  "image": "https://www.nolilab.com/images/blog-covers/how-offline-gps-tracking-works.webp",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.nolilab.com/ja/blog/how-offline-gps-tracking-works/"
+  }
+}
+</script>
+
+
+
+
+
+
+
 <link href="/css/blog-covers.css?v=20261004" rel="stylesheet"/>
 <meta property="og:type" content="article"/>
-<meta property="og:title" content="オフラインGPS追跡の仕組み：GPSとLoRaを解説 | Loko"/>
-<meta property="og:description" content="オフラインGPS追跡の仕組みを解説します。衛星が位置を測位し、LoRa無線がその位置を受信機へ届けます。通信距離、バッテリー寿命、制約も紹介します。"/>
+<meta property="og:title" content="オフラインGPS追跡のしくみ：ステップごとに解説 | Loko"/>
+<meta property="og:description" content="オフラインGPS追跡には2つの役割があります。衛星が位置を与え、無線リンクがそれを届けます。Lokoの1回の更新の流れ、各リンクに必要なもの、限界を解説します。"/>
 <meta property="og:url" content="https://www.nolilab.com/ja/blog/how-offline-gps-tracking-works/"/>
 <meta property="og:site_name" content="nolilab"/>
-<meta name="twitter:title" content="オフラインGPS追跡の仕組み：GPSとLoRaを解説 | Loko"/>
-<meta name="twitter:description" content="オフラインGPS追跡の仕組みを解説します。衛星が位置を測位し、LoRa無線がその位置を受信機へ届けます。通信距離、バッテリー寿命、制約も紹介します。"/>
+<meta name="twitter:title" content="オフラインGPS追跡のしくみ：ステップごとに解説 | Loko"/>
+<meta name="twitter:description" content="オフラインGPS追跡には2つの役割があります。衛星が位置を与え、無線リンクがそれを届けます。Lokoの1回の更新の流れ、各リンクに必要なもの、限界を解説します。"/>
 <meta property="og:image" content="https://www.nolilab.com/images/blog-covers/how-offline-gps-tracking-works.webp"/>
-<meta property="og:image:alt" content="オフライン GPS トラッキングの仕組み: SIM なし、インターネットなし、月額料金なし"/>
+<meta property="og:image:alt" content="リュックに付けたトラッカーが、衛星で得た位置を山中の携帯受信機へ直接送っています。"/>
 <meta name="twitter:image" content="https://www.nolilab.com/images/blog-covers/how-offline-gps-tracking-works.webp"/>
 <meta name="twitter:card" content="summary_large_image"/>
 </head>
@@ -48,96 +90,95 @@
 </a>
 <div class="article-header">
 <div class="article-meta">
-<span><i class="far fa-calendar"></i> 2026 年 5 月 2 日</span>
-<span><i class="far fa-user"></i> タムリーカ・ピリエフ</span>
+<span><i class="far fa-calendar"></i> 2026 年 5 月 2 日 · 2026年12月4日更新</span>
+<span><i class="far fa-user"></i> Tamleykha Piriyev</span>
 </div>
-<h1 class="article-title">オフライン GPS トラッキングの仕組み: SIM なし、インターネットなし、月額料金なし</h1>
+<h1 class="article-title">オフラインGPS追跡のしくみ：ステップごとに解説</h1>
 </div>
-<img alt="オフライン GPS トラッキングの仕組み: SIM なし、インターネットなし、月額料金なし" class="article-image blog-cover-image" width="1200" height="800" loading="eager" decoding="async" src="/images/blog-covers/how-offline-gps-tracking-works.webp" srcset="/images/blog-covers/how-offline-gps-tracking-works-thumb.webp 600w, /images/blog-covers/how-offline-gps-tracking-works.webp 1200w" sizes="(max-width: 800px) 100vw, 800px"/>
+<img alt="リュックに付けたトラッカーが、衛星で得た位置を山中の携帯受信機へ直接送っています。" class="article-image blog-cover-image" width="1200" height="800" loading="eager" decoding="async" src="/images/blog-covers/how-offline-gps-tracking-works.webp" srcset="/images/blog-covers/how-offline-gps-tracking-works-thumb.webp 600w, /images/blog-covers/how-offline-gps-tracking-works.webp 1200w" sizes="(max-width: 800px) 100vw, 800px"/>
 <div class="article-content">
-<p>人々が何かを検索するとき、 <strong>オフライン GPS トラッカー</strong>、それらは通常、携帯電話ネットワーク、SIM カード、または月額料金に依存せずに、何かがどこにあるかを知らせるデバイスを意味します。このガイドでは、その仕組みと、LoRa 無線が最大 20km の範囲でそれを可能にする理由を正確に説明します。</p>
-<p><strong>短い答え:</strong> GPS自体はすでにオフラインで動作します。 Loko は、LoRa P2P 無線経由でトラッカーから受信機に位置情報を送信することで、チェーンの残りの部分もオフラインに保ちます。技術的な説明ではなく製品ページが必要な場合は、 <a href="/ja/lora-gps-tracker/">Loko オフライン GPS トラッカー</a>.</p>
-<h2>標準の GPS トラッカーの問題</h2>
-<p>市場に出回っているほとんどの GPS トラッカーは、実際には <em>セルラー GPS トラッカー</em>。 GPS 衛星 (常に機能します) を介して位置を特定しますが、その位置は 4G または LTE セルラー ネットワークを介してクラウド サーバーに送信されます。電話アプリはそのサーバーから位置情報を取得します。</p>
-<p>このアーキテクチャには、次の 2 つの避けられない結果があります。</p>
-<ul>
-<li><strong>セル信号がない = 追跡できない。</strong> 森林、山地、農地、僻地では携帯電話の通信範囲が途切れます。トラッカーが真っ暗になります。</li>
-<li><strong>購読料。</strong> セルラーデータリンクには、SIM カードと月額データプランが必要です。一般的なコスト: 月額 $5 ～ $15、無期限。</li>
-</ul>
-<p>オフライン GPS トラッカーは、セルラー リンクを直接無線接続に置き換えることにより、両方の問題を解決します。</p>
-<h2>オフライン GPS トラッキングの実際の仕組み</h2>
-<p>オフライン GPS トラッカーには、内部に 2 つの別個のシステムがあります。</p>
-<h3>1. GPS測位システム</h3>
-<p>GPS (およびその同等品である GLONASS、Galileo、BeiDou) は、地球を周回する衛星からタイミング信号を受信することによって機能します。トラッカーは、複数の衛星からの信号が到着するまでにかかる時間を測定することで位置を計算します。これは完全に受動的です。トラッカーは信号を受信するだけで、衛星に送信することはありません。空がはっきりと見える場所であれば、地球上のどこでも機能します。インターネットも SIM もインフラもありません。</p>
-<h3>2. 無線データリンク</h3>
-<p>GPS の位置は、受信できる場合にのみ役に立ちます。オフライン トラッカーには、携帯電話ネットワークを経由せずに座標を送信する方法が必要です。ここで無線技術が登場します。</p>
-<p>この目的には、さまざまな無線技術が使用されます。</p>
+<p><strong>要点：</strong>オフラインGPS追跡には2つの別々の役割があります。衛星がトラッカーに位置を与える部分は、インターネットもSIMも必要ありません。次に、無線リンクがその位置をあなたに届けます。Lokoは2つ目の役割を、Loko Airから持ち歩くLoko GroundへのLoRa無線と、GroundからスマートフォンへのBluetoothで担います。範囲は見通しのよい開けた場所で20 km以上、木々や丘、建物の多い場所ではずっと短くなります。</p>
+<p>しくみではなく製品を比較したい場合は、<a href="/ja/gps-tracker-without-internet/">オフラインGPSトラッカー購入ガイド</a>からどうぞ。</p>
+<h2>役割1：衛星が位置を与える</h2>
+<p>GNSS受信機は、衛星から送られる時刻情報付きの信号から自分の位置を計算します。受信するだけで衛星に送信することはないため、この部分にはインターネットもSIMもネットワークも不要で、空が見えさえすれば動きます。Loko AirはGPS、GLONASS、Galileoを使い、<a href="/ja/specifications/">仕様</a>によると開けた空の下での精度は3.0 m CEP（SBAS使用時2.5 m）です。</p>
+<h2>役割2：リンクが位置を届ける</h2>
+<p>位置は手元に届いて初めて役に立ちます。ここでトラッカーごとの違いが出ます。リンクの種類ごとに、動作に必要なものが異なります。</p>
+<div class="table-wrapper">
 <table>
-<tr><th>テクノロジー</th><th>範囲</th><th>バッテリー寿命</th><th>月額費用</th><th>どこでも使えます</th></tr>
-<tr><td>LoRa P2P</td><td>最大 20 個の km</td><td>最長1年</td><td>$0</td><td>はい (インフラは必要ありません)</td></tr>
-<tr><td>セルラー (4G/LTE)</td><td>無制限</td><td>1～7日</td><td>5ドル～15ドル</td><td>いいえ (セル範囲が必要)</td></tr>
-<tr><td>衛星（イリジウム）</td><td>グローバル</td><td>日数</td><td>50ドル～200ドル</td><td>はい (地球上のどこでも)</td></tr>
-<tr><td>ブルートゥース</td><td>～100メートル</td><td>週間</td><td>$0</td><td>非常に限られた</td></tr>
+<thead><tr><th>リンク</th><th>動作に必要なもの</th><th>料金プラン</th></tr></thead>
+<tbody>
+<tr><td>セルラー（4G/LTE）</td><td>トラッカーのある場所の携帯電話の電波</td><td>通常必要</td></tr>
+<tr><td>衛星</td><td>開けた空</td><td>必要</td></tr>
+<tr><td>Bluetoothタグ</td><td>近くにメーカーのネットワークにつながったスマートフォン</td><td>通常不要</td></tr>
+<tr><td>LoRaWAN</td><td>範囲内にある、電源とインターネットのあるゲートウェイ</td><td>ネットワークによる</td></tr>
+<tr><td>LoRa P2P（Loko）</td><td>無線範囲内にある自分のLoko Ground</td><td>不要</td></tr>
+</tbody>
 </table>
-<p>LoRa P2P は、長距離、優れたバッテリー寿命、継続コストゼロ、インフラストラクチャ不要の操作など、ほとんどのユースケースに最適な位置を占めます。</p>
-<h2>LoRa P2P とは何ですか?なぜオフライン トラッキングが可能になるのですか?</h2>
-<p><strong>LoRa</strong> ロングレンジの略です。これは、無線変調技術、特にチャープ スペクトラム拡散 (CSS) であり、定義された帯域全体で無線周波数を継続的にスイープすることによってデータをエンコードします。このスイープ パターンにより、LoRa 信号はノイズや干渉に対して非常に耐性があり、受信信号がバックグラウンド ノイズ レベルよりもはるかに弱い場合でも信号をデコードできます。</p>
-<p><strong>LoRa P2P</strong> (ピアツーピア) とは、ゲートウェイ、サーバー、ネットワークなどのインフラストラクチャを使用せずに、トラッカーが受信者と直接通信することを意味します。 Loko GPS トラッカーは、携帯電話に接続されている Loko Ground レシーバーに位置を直接送信します。 Loko Ground は無線信号をデコードし、座標を Loko アプリに転送します。</p>
-<p>データ パス全体は次のとおりです。</p>
+</div>
+<h2>Lokoの1回の更新：ステップごとに</h2>
 <ol>
-<li>GPS衛星 → Lokoトラッカー（位置計算）</li>
-<li>Loko トラッカー → Loko Ground レシーバー (LoRa 無線経由、最大 20km)</li>
-<li>Loko Ground → 携帯電話の Loko アプリ (Bluetooth 経由)</li>
+<li>Airは設定した更新間隔でスリープから起動します。</li>
+<li>衛星から位置を取得します。</li>
+<li>60秒以内に位置を取得できなければ、代わりに最後に取得した位置を使います。</li>
+<li>地域に合わせて設定した周波数で、LoRa無線で位置を送信します（<a href="/lora-frequency/">LoRa周波数ガイド</a>を参照）。</li>
+<li>無線範囲内のLoko Groundがそれを受信します。</li>
+<li>GroundがBluetoothでスマートフォンのLokoアプリに渡します。</li>
+<li>アプリが受信時刻とともに位置を表示し、Airは再びスリープします。</li>
 </ol>
-<p>携帯電話の塔はありません。クラウドサーバーはありません。インターネットはありません。位置データがこのプライベート ループから出ることはありません。</p>
-<h2>LoRa が 1 年間のバッテリーで 20km の航続距離を達成する理由</h2>
-<p>LoRa の 2 つの主要な利点 (範囲と効率) は同じ源から来ています。チャープ スペクトラム拡散変調は信号エネルギーを広帯域幅に拡散し、非常に低い電力レベルでも非常に堅牢になります。</p>
-<h3>範囲</h3>
-<p>一般的な LoRa の送信電力は 14 ～ 22 dBm (25 ～ 160 mW) で、開けた地形では 20km に達します。同様の出力で送信するセルラー無線は、最も近いタワーまで数百メートルをかろうじてカバーします。違いは変調です。LoRa のスペクトラム拡散は、数千のチップにわたって各ビットをエンコードし、従来の受信機では純粋なノイズに見える信号からデータを抽出するのに十分な信号処理ゲインを受信機に与えます。</p>
-<h3>バッテリー寿命</h3>
-<p>LoRa の送信は非常に短く、通常はパケットあたり 50 ～ 500 ミリ秒です。送信と送信の間に、無線チップはほぼゼロの電流を消費します (スリープ モード)。 60 秒の更新間隔では、無線がアクティブになる時間は 0.5% 未満です。このデューティ サイクルと 200 mAh バッテリーを組み合わせると、Loko は最大 1 年間動作します。セルラー モデムを継続的に接続すると、同じバッテリーが数時間で消費されます。</p>
-<h2>実際的な意味: オフライン GPS トラッカーが必要なのは誰ですか?</h2>
-<p>オフライン GPS トラッカーは、あらゆる状況に適したツールというわけではありません。次のような場合に最適なツールです。</p>
+<p>どのステップにもSIM、携帯電話網、料金プランは関わりません。</p>
+<p>リンクは一方向です。Airが送信し、Groundは受信するだけです。Groundは位置ごとに受信確認をしないため、途中で失われた位置は再送されません。次の位置は次回の更新で届きます。</p>
+<h2>AirとGroundで共通にすべき設定</h2>
+<p>GroundがAirの位置を受信するには、両方で周波数、ID2、暗号鍵を同じにする必要があります。ID1は異なります。ID1は各Loko Airの固有IDなので、1台のGroundにつながる各トラッカーがそれぞれ自分のIDを持ちます。位置がまったく届かない場合は、まずこの3つの設定が一致しているか確認してください。</p>
+<h2>LoRaが遠くまで届く理由</h2>
+<p>LoRaはチャープスペクトラム拡散を使います。各ビットを周波数の掃引に広げるため、受信機は背景ノイズよりはるかに弱い信号でも取り出せます。これが低出力で長距離を実現する理由です。Lokoの出荷時の送信出力は8 dBmです。それでも範囲を最も左右するのは見通しです。AirとGroundの間の木々、丘、建物は範囲を大きく縮め、Groundを高い位置に置くことが何よりも効果的です。</p>
+<h2>バッテリー：更新間隔で決まる</h2>
+<p>Airは更新の合間はスリープし、位置を取得して送信するときだけ起動します。そのため稼働時間は更新間隔で決まり、1秒間隔で約2時間、長い間隔なら最大12か月です。理由は<a href="/ja/battery-life/">バッテリー寿命</a>をご覧ください。</p>
+<h2>オフライン追跡でできないこと</h2>
 <ul>
-<li><strong>携帯電話の通信範囲外で操作している場合</strong> — 森林、山、農地、人里離れた荒野</li>
-<li><strong>継続的なコストをゼロにしたい</strong> — サブスクリプションは一切ありません</li>
-<li><strong>バッテリー寿命は重要</strong> — 数日ではなく、数か月または数年</li>
-<li><strong>プライバシーの問題</strong> — 追跡データがサードパーティのサーバーを通過することはありません</li>
-<li><strong>冗長性が必要です</strong> — 携帯電話に信号がないときに機能するバックアップトラッカー</li>
+<li><strong>遠くからの確認：</strong>Groundの無線範囲外では、最後に受信した位置と受信時刻しか見られず、古い位置であることは警告されません。</li>
+<li><strong>安全機能：</strong>LokoにはSOSもメッセージ機能もありません。</li>
+<li><strong>水：</strong>Lokoは防水ではありません。小雨程度まで。</li>
+<li><strong>盗難防止：</strong>Lokoは盗難防止システムではありません。</li>
 </ul>
-<p>Loko の一般的な使用例: 遠隔地での狩猟犬や作業犬、農機具、ドローン、ボートやカヤック、ハイキングや登山遠征時の個人の安全、携帯電話の通信範囲のない場所に保管されている高価な資産。</p>
-<h2>オフライン GPS トラッキングの制限事項</h2>
-<p>オフライン トラッカーで何ができないかを理解することは、オフライン トラッカーで何ができるかを知ることと同じくらい重要です。</p>
-<ul>
-<li><strong>範囲は有限です。</strong> 理想的な条件では 20km が最大値です。鬱蒼とした森林や山はこれを減少させます。資産が無線範囲を超えて移動すると、信号が失われます。</li>
-<li><strong>リアルタイムのクラウド アクセスはありません。</strong> トラッカーはサーバーではなく、Loko Ground レシーバーにレポートします。 500km 離れた場所からの位置を見たい場合、LoRa P2P ではそれを提供できません。 (マルチポイントアクセスの場合、ゲートウェイを備えた LoRaWAN により到達範囲を拡張できます。)</li>
-<li><strong>視線に依存します。</strong> すべての無線機と同様、LoRa は送信機と受信機の間にクリアなパスがある場合に最高のパフォーマンスを発揮します。地形や建物によって範囲が狭くなります。</li>
-</ul>
+<p>Lokoにはゲートウェイと組み合わせるLoRaWANモードもあります。<a href="/ja/lorawan/">LoRaWANガイド</a>をご覧ください。</p>
+<h2>よくある質問</h2>
+<h3>GPSにインターネットやSIMは必要ですか？</h3>
+<p>いいえ。GPS受信機は衛星の信号を受信するだけなので、位置の計算にインターネット、SIM、ネットワークは不要です。リンクが必要なのは、その位置をあなたに届ける部分です。</p>
+<h3>携帯電話の電波がない場所でLokoはどこまで届きますか？</h3>
+<p>Loko AirとLoko Groundの間の見通しがよい開けた場所で20 km以上、木々や丘、建物の多い場所ではずっと短くなります。</p>
+<h3>トラッカーから空が見えないとどうなりますか？</h3>
+<p>Airが60秒以内に位置を取得できない場合、最後に取得した位置を再送します。アプリには各位置の受信時刻が表示されるので、確認してください。</p>
+<h3>トラッカーが範囲外に出るとどうなりますか？</h3>
+<p>Lokoアプリは最後に受信した位置を受信時刻とともに保持しますが、古い位置であることは警告しません。Airは最大3,100件の位置を記録し続け、後からUSBで読み出せます。</p>
+<h3>届かなかった位置は再送されますか？</h3>
+<p>いいえ。無線リンクは一方向で、Groundは位置の受信確認をしないため、失われた位置は再送されません。次の位置は次回の更新で届きます。</p>
+<h3>自宅からトラッカーを確認できますか？</h3>
+<p>直接の無線リンクではできません。Groundの無線範囲内にいる必要があります。Lokoにはゲートウェイと組み合わせるLoRaWANモードもあります。LoRaWANガイドをご覧ください。</p>
 </div>
 </article>
 <div class="product-cta">
-<p class="product-cta-heading">オフライン GPS トラッカー</p>
+<p class="product-cta-heading">オフラインGPSトラッカー</p>
 <div class="product-cta-links">
-<a class="product-cta-link primary" href="/ja/lora-gps-tracker/">Loko GPS トラッカーを参照</a>
-<a class="product-cta-link" href="/ja/no-monthly-fee/">月額料金なし 詳細</a>
-<a class="product-cta-link" href="/ja/battery-life/">バッテリー寿命の比較</a>
-<a class="product-cta-link" href="/ja/specifications/">完全な仕様</a>
+<a class="product-cta-link primary" href="/ja/gps-tracker-without-internet/">オフラインGPSトラッカーを比較</a>
+<a class="product-cta-link" href="/ja/no-monthly-fee/">月額料金なしの詳細</a>
+<a class="product-cta-link" href="/ja/battery-life/">バッテリー寿命</a>
+<a class="product-cta-link" href="/ja/specifications/">仕様一覧</a>
 </div>
 </div>
 <section class="related-posts">
 <h3 class="related-posts-heading">関連記事</h3>
 <div class="related-posts-grid">
 <a class="related-post-card" href="/ja/blog/what-are-lora-p2p-and-lorawan/">
-<h3>LoRa P2P と LoRaWAN: 主な違いの説明</h3>
-<span class="rp-cta">続きを読む→</span>
+<h3>LoRa P2PとLoRaWAN：主な違い</h3>
+<span class="rp-cta">続きを読む →</span>
 </a>
 <a class="related-post-card" href="/ja/blog/lora-lorawan-a-simple-guide/">
-<h3>LoRa および LoRaWAN: 簡単なガイド</h3>
-<span class="rp-cta">続きを読む→</span>
+<h3>LoRaとLoRaWAN：かんたんガイド</h3>
+<span class="rp-cta">続きを読む →</span>
 </a>
 <a class="related-post-card" href="/ja/blog/radio-line-of-sight/">
-<h3>無線見通し線: GPS および LoRa の範囲に与える影響</h3>
-<span class="rp-cta">続きを読む→</span>
+<h3>無線の見通し：GPSとLoRaの範囲への影響</h3>
+<span class="rp-cta">続きを読む →</span>
 </a>
 </div>
 </section>

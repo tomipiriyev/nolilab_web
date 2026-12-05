@@ -6,7 +6,7 @@
 <link href="/css/blog-article.css?v=20261004b" rel="stylesheet"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Comment fonctionne le suivi GPS hors ligne : GPS et LoRa | Loko</title>
+<title>Comment fonctionne le suivi GPS hors ligne, étape par étape | Loko</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link crossorigin="" href="https://cdnjs.cloudflare.com" rel="preconnect"/>
@@ -16,7 +16,7 @@
 <link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/fa-subset.css" rel="stylesheet"/>
-<meta content="Comment fonctionne le suivi GPS hors ligne : les satellites fournissent la position et une liaison radio LoRa la transmet à votre récepteur. Portée, autonomie et limites." name="description"/>
+<meta content="Le suivi GPS hors ligne repose sur deux tâches : les satellites donnent la position, une liaison radio vous la transmet. Découvrez le trajet d'une mise à jour Loko, ce dont chaque liaison a besoin et les limites." name="description"/>
 <meta content="#ffffff" name="theme-color"/>
 <link href="https://www.nolilab.com/fr/blog/how-offline-gps-tracking-works/" rel="canonical"/>
 <link href="https://www.nolilab.com/blog/how-offline-gps-tracking-works/" hreflang="en" rel="alternate"/>
@@ -26,16 +26,58 @@
 <link href="https://www.nolilab.com/ru/blog/how-offline-gps-tracking-works/" hreflang="ru" rel="alternate"/>
 <link href="https://www.nolilab.com/zh/blog/how-offline-gps-tracking-works/" hreflang="zh" rel="alternate"/>
 <link href="https://www.nolilab.com/blog/how-offline-gps-tracking-works/" hreflang="x-default" rel="alternate"/>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Comment fonctionne le suivi GPS hors ligne, étape par étape",
+  "description": "Le suivi GPS hors ligne repose sur deux tâches : les satellites donnent la position, une liaison radio vous la transmet. Découvrez le trajet d'une mise à jour Loko, ce dont chaque liaison a besoin et les limites.",
+  "url": "https://www.nolilab.com/fr/blog/how-offline-gps-tracking-works/",
+  "datePublished": "2026-05-02",
+  "dateModified": "2026-12-04",
+  "author": {
+    "@type": "Person",
+    "name": "Tamleykha Piriyev",
+    "url": "https://www.nolilab.com/author/tamleykha-piriyev/",
+    "sameAs": [
+      "https://www.linkedin.com/in/tomi-piriyev-33593354/",
+      "https://github.com/tomipiriyev"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NoliLab",
+    "url": "https://www.nolilab.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.nolilab.com/images/nolilab-logo-2.png"
+    }
+  },
+  "image": "https://www.nolilab.com/images/blog-covers/how-offline-gps-tracking-works.webp",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.nolilab.com/fr/blog/how-offline-gps-tracking-works/"
+  }
+}
+</script>
+
+
+
+
+
+
+
 <link href="/css/blog-covers.css?v=20261004" rel="stylesheet"/>
 <meta property="og:type" content="article"/>
-<meta property="og:title" content="Comment fonctionne le suivi GPS hors ligne : GPS et LoRa | Loko"/>
-<meta property="og:description" content="Comment fonctionne le suivi GPS hors ligne : les satellites fournissent la position et une liaison radio LoRa la transmet à votre récepteur. Portée, autonomie et limites."/>
+<meta property="og:title" content="Comment fonctionne le suivi GPS hors ligne, étape par étape | Loko"/>
+<meta property="og:description" content="Le suivi GPS hors ligne repose sur deux tâches : les satellites donnent la position, une liaison radio vous la transmet. Découvrez le trajet d'une mise à jour Loko, ce dont chaque liaison a besoin et les limites."/>
 <meta property="og:url" content="https://www.nolilab.com/fr/blog/how-offline-gps-tracking-works/"/>
 <meta property="og:site_name" content="nolilab"/>
-<meta name="twitter:title" content="Comment fonctionne le suivi GPS hors ligne : GPS et LoRa | Loko"/>
-<meta name="twitter:description" content="Comment fonctionne le suivi GPS hors ligne : les satellites fournissent la position et une liaison radio LoRa la transmet à votre récepteur. Portée, autonomie et limites."/>
+<meta name="twitter:title" content="Comment fonctionne le suivi GPS hors ligne, étape par étape | Loko"/>
+<meta name="twitter:description" content="Le suivi GPS hors ligne repose sur deux tâches : les satellites donnent la position, une liaison radio vous la transmet. Découvrez le trajet d'une mise à jour Loko, ce dont chaque liaison a besoin et les limites."/>
 <meta property="og:image" content="https://www.nolilab.com/images/blog-covers/how-offline-gps-tracking-works.webp"/>
-<meta property="og:image:alt" content="Comment fonctionne le suivi GPS hors ligne : pas de carte SIM, pas d&#x27;Internet, pas de frais mensuels"/>
+<meta property="og:image:alt" content="Un traceur fixé à un sac à dos transmet sa position satellite directement à un récepteur portable en montagne."/>
 <meta name="twitter:image" content="https://www.nolilab.com/images/blog-covers/how-offline-gps-tracking-works.webp"/>
 <meta name="twitter:card" content="summary_large_image"/>
 </head>
@@ -48,95 +90,94 @@
 </a>
 <div class="article-header">
 <div class="article-meta">
-<span><i class="far fa-calendar"></i> 2 mai 2026</span>
+<span><i class="far fa-calendar"></i> 2 mai 2026 · Mis à jour le 4 décembre 2026</span>
 <span><i class="far fa-user"></i> Tamleykha Piriyev</span>
 </div>
-<h1 class="article-title">Comment fonctionne le suivi GPS hors ligne : pas de carte SIM, pas d'Internet, pas de frais mensuels</h1>
+<h1 class="article-title">Comment fonctionne le suivi GPS hors ligne, étape par étape</h1>
 </div>
-<img alt="Comment fonctionne le suivi GPS hors ligne : pas de carte SIM, pas d&#x27;Internet, pas de frais mensuels" class="article-image blog-cover-image" width="1200" height="800" loading="eager" decoding="async" src="/images/blog-covers/how-offline-gps-tracking-works.webp" srcset="/images/blog-covers/how-offline-gps-tracking-works-thumb.webp 600w, /images/blog-covers/how-offline-gps-tracking-works.webp 1200w" sizes="(max-width: 800px) 100vw, 800px"/>
+<img alt="Un traceur fixé à un sac à dos transmet sa position satellite directement à un récepteur portable en montagne." class="article-image blog-cover-image" width="1200" height="800" loading="eager" decoding="async" src="/images/blog-covers/how-offline-gps-tracking-works.webp" srcset="/images/blog-covers/how-offline-gps-tracking-works-thumb.webp 600w, /images/blog-covers/how-offline-gps-tracking-works.webp 1200w" sizes="(max-width: 800px) 100vw, 800px"/>
 <div class="article-content">
-<p>Quand les gens recherchent un <strong>traceur GPS hors ligne</strong>, ils signifient généralement une chose : un appareil qui vous indique où se trouve quelque chose sans dépendre d'un réseau cellulaire, d'une carte SIM ou de frais mensuels. Ce guide explique exactement comment cela fonctionne et pourquoi la radio LoRa le rend possible à des portées allant jusqu'à 20km.</p>
-<p><strong>Réponse courte :</strong> GPS lui-même fonctionne déjà hors ligne. Loko maintient également le reste de la chaîne hors ligne en envoyant la position du traceur à votre récepteur via la radio LoRa P2P. Si vous souhaitez la page produit au lieu de l'explication technique, commencez par le <a href="/fr/lora-gps-tracker/">Traceur Loko hors ligne GPS</a>.</p>
-<h2>Le problème avec les traceurs GPS standard</h2>
-<p>La plupart des traceurs GPS sur le marché sont en fait <em>traceurs cellulaires GPS</em>. Ils déterminent leur position via les satellites GPS – qui fonctionnent toujours – mais transmettent ensuite cette position via un réseau cellulaire 4G ou LTE à un serveur cloud. Votre application téléphonique récupère l'emplacement de ce serveur.</p>
-<p>Cette architecture a deux conséquences inévitables :</p>
-<ul>
-<li><strong>Pas de signal cellulaire = pas de suivi.</strong> Dans les forêts, les montagnes, les terres agricoles et les zones reculées, la couverture cellulaire est interrompue. Le traceur s'assombrit.</li>
-<li><strong>Frais d'abonnement.</strong> La liaison de données cellulaires nécessite une carte SIM et un forfait de données mensuel. Coût typique : 5 $ à 15 $ par mois, indéfiniment.</li>
-</ul>
-<p>Un traceur GPS hors ligne élimine ces deux problèmes en remplaçant la liaison cellulaire par une connexion radio directe.</p>
-<h2>Comment fonctionne réellement le suivi GPS hors ligne</h2>
-<p>Un traceur GPS hors ligne contient deux systèmes distincts :</p>
-<h3>1. Le système de positionnement GPS</h3>
-<p>GPS (et ses homologues GLONASS, Galileo, BeiDou) fonctionne en recevant des signaux chronométrés provenant de satellites en orbite autour de la Terre. Le traceur calcule sa position en mesurant le temps nécessaire à ces signaux pour arriver de plusieurs satellites. Ceci est entièrement passif : le traceur ne reçoit que des signaux, ne les transmet jamais aux satellites. Cela fonctionne partout sur la planète qui a une vue dégagée sur le ciel. Pas d'internet, pas de SIM, pas d'infrastructure d'aucune sorte.</p>
-<h3>2. La liaison de données radio</h3>
-<p>La position GPS n'est utile que si vous pouvez la recevoir. Un traceur hors ligne a besoin d'un moyen de vous envoyer les coordonnées sans passer par un réseau cellulaire. C'est là qu'intervient la technologie radio.</p>
-<p>Différentes technologies radio sont utilisées à cet effet :</p>
+<p><strong>En bref :</strong> le suivi GPS hors ligne repose sur deux tâches distinctes. Les satellites donnent sa position au traceur, sans internet ni carte SIM. Ensuite, une liaison radio doit vous transmettre cette position. Loko assure la seconde tâche par radio LoRa, du Loko Air vers un Loko Ground que vous portez, puis par Bluetooth du Ground vers votre téléphone. La portée est de plus de 20 km en terrain dégagé avec visibilité directe, et beaucoup moins parmi les arbres, les collines et les bâtiments.</p>
+<p>Si vous comparez des produits plutôt que d'apprendre le fonctionnement, commencez par le <a href="/fr/gps-tracker-without-internet/">guide d'achat des traceurs GPS hors ligne</a>.</p>
+<h2>Tâche n° 1 : les satellites donnent la position</h2>
+<p>Un récepteur GNSS calcule sa position à partir de signaux horodatés envoyés par les satellites. Il ne fait qu'écouter et ne leur transmet jamais rien : cette partie ne nécessite ni internet, ni carte SIM, ni réseau, seulement une vue du ciel. Le Loko Air utilise GPS, GLONASS et Galileo, avec une précision de 3,0 m CEP (2,5 m avec SBAS) en ciel dégagé, selon les <a href="/fr/specifications/">caractéristiques</a>.</p>
+<h2>Tâche n° 2 : une liaison vous la transmet</h2>
+<p>Une position n'est utile qu'une fois qu'elle vous parvient. C'est là que les traceurs diffèrent, et chaque type de liaison a besoin de quelque chose de différent pour fonctionner :</p>
+<div class="table-wrapper">
 <table>
-<tr><th>Technologie</th><th>Gamme</th><th>Autonomie de la batterie</th><th>Coût mensuel</th><th>Fonctionne partout</th></tr>
-<tr><td>LoRa P2P</td><td>Jusqu'à 20 km</td><td>Jusqu'à 1 an</td><td>0 $</td><td>Oui (pas d'infra nécessaire)</td></tr>
-<tr><td>Cellulaire (4G/LTE)</td><td>Illimité</td><td>1 à 7 jours</td><td>5 $ à 15 $</td><td>Non (nécessite une couverture cellulaire)</td></tr>
-<tr><td>Satellite (Iridium)</td><td>Mondial</td><td>Jours</td><td>50 $ à 200 $</td><td>Oui (n'importe où sur Terre)</td></tr>
-<tr><td>Bluetooth</td><td>~100 m</td><td>Semaines</td><td>0 $</td><td>Très limité</td></tr>
+<thead><tr><th>Liaison</th><th>Ce qu'il lui faut pour fonctionner</th><th>Abonnement</th></tr></thead>
+<tbody>
+<tr><td>Cellulaire (4G/LTE)</td><td>Une couverture mobile là où se trouve le traceur</td><td>Généralement</td></tr>
+<tr><td>Satellite</td><td>Une vue dégagée du ciel</td><td>Oui</td></tr>
+<tr><td>Balise Bluetooth</td><td>Un téléphone du réseau du fabricant à proximité</td><td>Généralement aucun</td></tr>
+<tr><td>LoRaWAN</td><td>Une passerelle à portée, alimentée et connectée à internet</td><td>Dépend du réseau</td></tr>
+<tr><td>LoRa P2P (Loko)</td><td>Votre Loko Ground à portée radio</td><td>Aucun</td></tr>
+</tbody>
 </table>
-<p>LoRa P2P occupe la position optimale pour la plupart des cas d'utilisation : longue portée, autonomie exceptionnelle de la batterie, coût continu nul et fonctionnement sans infrastructure.</p>
-<h2>Qu'est-ce que LoRa P2P et pourquoi permet-il le suivi hors ligne ?</h2>
-<p><strong>LoRa</strong> signifie Longue Portée. Il s’agit d’une technique de modulation radio – en particulier le spectre étalé par chirp (CSS) – qui code les données en balayant continuellement les fréquences radio sur une bande définie. Ce modèle de balayage rend les signaux LoRa très résistants au bruit et aux interférences, leur permettant d'être décodés même lorsque le signal reçu est bien plus faible que le niveau de bruit de fond.</p>
-<p><strong>LoRa P2P</strong> (peer-to-peer) signifie que le traceur communique directement avec votre récepteur sans aucune infrastructure : pas de passerelle, pas de serveur, pas de réseau. Le traceur Loko GPS envoie sa position directement au récepteur Loko Ground connecté à votre téléphone. Loko Ground décode le signal radio et transmet les coordonnées à l'application Loko.</p>
-<p>Le chemin complet des données est :</p>
+</div>
+<h2>Une mise à jour Loko, étape par étape</h2>
 <ol>
-<li>Satellites GPS → traceur Loko (calcul de position)</li>
-<li>Traceur Loko → Récepteur Loko Ground (via radio LoRa, jusqu'à 20km)</li>
-<li>Loko Ground → Application Loko sur votre téléphone (via Bluetooth)</li>
+<li>L'Air sort de veille à l'intervalle de mise à jour que vous avez réglé.</li>
+<li>Il obtient une position des satellites.</li>
+<li>S'il n'obtient pas de position en 60 secondes, il utilise sa dernière position connue.</li>
+<li>Il envoie la position par radio LoRa, sur la fréquence réglée pour votre région (voir le <a href="/lora-frequency/">guide des fréquences LoRa</a>).</li>
+<li>Le Loko Ground, à portée radio, la reçoit.</li>
+<li>Le Ground la transmet à l'application Loko de votre téléphone par Bluetooth.</li>
+<li>L'application affiche la position avec son heure d'arrivée, et l'Air se rendort.</li>
 </ol>
-<p>Pas de tour de téléphonie cellulaire. Pas de serveur cloud. Pas d'internet. Les données de localisation ne quittent jamais cette boucle privée.</p>
-<h2>Pourquoi le LoRa atteint une portée de 20km avec une batterie d'un an</h2>
-<p>Les deux avantages clés du LoRa (portée et efficacité) proviennent de la même source : la modulation à spectre étalé par chirp répartit l'énergie du signal sur une large bande passante, ce qui le rend extrêmement robuste à de très faibles niveaux de puissance.</p>
-<h3>Gamme</h3>
-<p>Une puissance de transmission LoRa typique de 14 à 22 dBm (25 à 160 mW) peut atteindre 20km en terrain découvert. Une radio cellulaire émettant avec une puissance similaire couvre à peine quelques centaines de mètres jusqu'à la tour la plus proche. La différence réside dans la modulation : le spectre étalé du LoRa code chaque bit sur des milliers de puces, donnant au récepteur suffisamment de gain de traitement du signal pour extraire les données d'un signal qui semble être du pur bruit pour les récepteurs conventionnels.</p>
-<h3>Autonomie de la batterie</h3>
-<p>Les transmissions LoRa sont extrêmement courtes : généralement 50 à 500 millisecondes par paquet. Entre les transmissions, la puce radio consomme un courant proche de zéro (mode veille). À un intervalle de mise à jour de 60 secondes, la radio est active pendant moins de 0,5 % du temps. Ce cycle de service, combiné à une batterie de 200 mAh, donne jusqu'à 1 an de fonctionnement pour le Loko. Un modem cellulaire maintenant une connexion continue draine la même batterie en quelques heures.</p>
-<h2>Implications pratiques : qui a besoin d'un traceur GPS hors ligne ?</h2>
-<p>Les traceurs GPS hors ligne ne sont pas le bon outil pour toutes les situations. Ils constituent le bon outil lorsque :</p>
+<p>Aucune carte SIM, aucun réseau mobile ni abonnement n'intervient à aucune étape.</p>
+<p>La liaison est unidirectionnelle : l'Air émet et le Ground se contente d'écouter. Le Ground ne confirme pas chaque position ; si l'une se perd en route, elle n'est pas renvoyée. La position suivante arrive à la mise à jour suivante.</p>
+<h2>Ce que l'Air et le Ground doivent partager</h2>
+<p>Pour que le Ground reçoive les positions d'un Air, les deux doivent avoir la même fréquence, le même ID2 et la même clé de chiffrement. L'ID1 est différent : c'est l'identifiant unique de chaque Loko Air, si bien que chaque traceur d'un même Ground garde son propre ID. Si aucune position n'arrive, vérifiez d'abord que ces trois réglages correspondent.</p>
+<h2>Pourquoi LoRa porte loin</h2>
+<p>LoRa utilise l'étalement de spectre par chirp : chaque bit est réparti sur un balayage de fréquences, ce qui permet au récepteur de distinguer un signal bien plus faible que le bruit de fond. C'est ce qui lui donne une longue portée à faible puissance. Loko est livré avec une puissance d'émission de 8 dBm. La portée dépend néanmoins surtout de la visibilité directe : arbres, collines et bâtiments entre l'Air et le Ground la réduisent fortement, et surélever le Ground aide plus que tout le reste.</p>
+<h2>Batterie : l'intervalle décide</h2>
+<p>L'Air dort entre deux mises à jour et se réveille pour obtenir une position et l'envoyer. L'autonomie dépend donc de l'intervalle de mise à jour : environ 2 heures à un intervalle de 1 seconde et jusqu'à 12 mois à intervalles longs. Voir la page <a href="/fr/battery-life/">autonomie</a> pour comprendre pourquoi.</p>
+<h2>Ce que le suivi hors ligne ne vous donne pas</h2>
 <ul>
-<li><strong>Vous opérez en dehors de la couverture cellulaire</strong> — forêts, montagnes, terres agricoles, régions sauvages isolées</li>
-<li><strong>Vous voulez zéro frais permanents</strong> - aucun abonnement, jamais</li>
-<li><strong>La durée de vie de la batterie compte</strong> - des mois ou des années, pas des jours</li>
-<li><strong>Questions de confidentialité</strong> — vos données de suivi ne transitent jamais par un serveur tiers</li>
-<li><strong>Vous avez besoin de redondance</strong> - un traceur de sauvegarde qui fonctionne lorsque votre téléphone n'a pas de signal</li>
+<li><strong>Consulter de loin :</strong> hors de portée radio du Ground, vous ne voyez que la dernière position reçue, avec son heure d'arrivée, mais sans avertissement qu'elle est ancienne.</li>
+<li><strong>Fonctions de sécurité :</strong> Loko n'a ni SOS ni messagerie.</li>
+<li><strong>Eau :</strong> Loko n'est pas étanche ; pluie légère uniquement.</li>
+<li><strong>Protection antivol :</strong> Loko n'est pas un système antivol.</li>
 </ul>
-<p>Cas d'utilisation courants de Loko : chiens de chasse et chiens de travail, équipements agricoles, drones, bateaux et kayaks dans les zones reculées, sécurité personnelle lors des expéditions de randonnée et d'escalade et actifs de grande valeur stockés dans des endroits sans couverture cellulaire.</p>
-<h2>Limites du suivi GPS hors ligne</h2>
-<p>Comprendre ce que les traceurs hors ligne ne peuvent pas faire est aussi important que savoir ce qu'ils peuvent :</p>
-<ul>
-<li><strong>La portée est limitée.</strong> 20km est le maximum dans des conditions idéales. Les forêts denses et les montagnes réduisent ce phénomène. Si l'actif se déplace au-delà de la portée radio, vous perdez le signal.</li>
-<li><strong>Pas d'accès au cloud en temps réel.</strong> Le traceur fait rapport à votre récepteur Loko Ground, pas à un serveur. Si vous souhaitez voir l'emplacement à 500km, LoRa P2P ne peut pas le fournir. (Pour un accès multipoint, LoRaWAN avec une passerelle peut étendre la portée.)</li>
-<li><strong>Dépend de la ligne de vue.</strong> Comme toutes les radios, LoRa fonctionne mieux avec un chemin clair entre l'émetteur et le récepteur. Le terrain et les bâtiments réduisent la portée.</li>
-</ul>
+<p>Loko dispose aussi d'un mode LoRaWAN pour une utilisation avec des passerelles ; voir le <a href="/fr/lorawan/">guide LoRaWAN</a>.</p>
+<h2>Questions fréquentes</h2>
+<h3>Le GPS a-t-il besoin d'internet ou d'une carte SIM ?</h3>
+<p>Non. Un récepteur GPS ne fait qu'écouter les satellites ; calculer une position ne nécessite ni internet, ni carte SIM, ni réseau. Ce qui demande une liaison, c'est de vous transmettre cette position.</p>
+<h3>Jusqu'où porte Loko sans réseau mobile ?</h3>
+<p>Plus de 20 km en terrain dégagé avec visibilité directe entre le Loko Air et le Loko Ground, et beaucoup moins parmi les arbres, les collines et les bâtiments.</p>
+<h3>Que se passe-t-il quand le traceur ne voit pas le ciel ?</h3>
+<p>Si l'Air n'obtient pas de position en 60 secondes, il renvoie sa dernière position connue. L'application indique l'heure d'arrivée de chaque position : vérifiez-la.</p>
+<h3>Que se passe-t-il quand le traceur est hors de portée ?</h3>
+<p>L'application Loko conserve la dernière position reçue avec son heure d'arrivée, mais n'indique pas qu'elle est ancienne. L'Air continue d'enregistrer jusqu'à 3 100 positions, que vous pouvez lire plus tard par USB.</p>
+<h3>Une position manquée est-elle renvoyée ?</h3>
+<p>Non. La liaison radio est unidirectionnelle : le Ground ne confirme pas les positions, donc une position perdue n'est pas renvoyée. La suivante arrive à la mise à jour suivante.</p>
+<h3>Puis-je voir le traceur depuis chez moi ?</h3>
+<p>Pas avec la liaison radio directe : vous devez être à portée radio de votre Ground. Loko dispose aussi d'un mode LoRaWAN pour une utilisation avec des passerelles ; voir le guide LoRaWAN.</p>
 </div>
 </article>
 <div class="product-cta">
 <p class="product-cta-heading">Le traceur GPS hors ligne</p>
 <div class="product-cta-links">
-<a class="product-cta-link primary" href="/fr/lora-gps-tracker/">Voir le traceur Loko GPS</a>
-<a class="product-cta-link" href="/fr/no-monthly-fee/">Aucun détail sur les frais mensuels</a>
-<a class="product-cta-link" href="/fr/battery-life/">Comparaison de la durée de vie de la batterie</a>
-<a class="product-cta-link" href="/fr/specifications/">Spécifications complètes</a>
+<a class="product-cta-link primary" href="/fr/gps-tracker-without-internet/">Comparer le traceur GPS hors ligne</a>
+<a class="product-cta-link" href="/fr/no-monthly-fee/">Détails sans abonnement</a>
+<a class="product-cta-link" href="/fr/battery-life/">Autonomie</a>
+<a class="product-cta-link" href="/fr/specifications/">Caractéristiques complètes</a>
 </div>
 </div>
 <section class="related-posts">
-<h3 class="related-posts-heading">Articles connexes</h3>
+<h3 class="related-posts-heading">Articles associés</h3>
 <div class="related-posts-grid">
 <a class="related-post-card" href="/fr/blog/what-are-lora-p2p-and-lorawan/">
-<h3>LoRa P2P vs LoRaWAN : explication des principales différences</h3>
+<h3>LoRa P2P vs LoRaWAN : les différences clés</h3>
 <span class="rp-cta">Lire la suite →</span>
 </a>
 <a class="related-post-card" href="/fr/blog/lora-lorawan-a-simple-guide/">
-<h3>LoRa et LoRaWAN : un guide simple</h3>
+<h3>LoRa et LoRaWAN : guide simple</h3>
 <span class="rp-cta">Lire la suite →</span>
 </a>
 <a class="related-post-card" href="/fr/blog/radio-line-of-sight/">
-<h3>Ligne de visée radio : comment cela affecte la portée GPS et LoRa</h3>
+<h3>Visibilité radio : son effet sur la portée GPS et LoRa</h3>
 <span class="rp-cta">Lire la suite →</span>
 </a>
 </div>

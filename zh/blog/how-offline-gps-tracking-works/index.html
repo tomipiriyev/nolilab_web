@@ -6,7 +6,7 @@
 <link href="/css/blog-article.css?v=20261004b" rel="stylesheet"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>离线 GPS 追踪的工作原理：GPS 与 LoRa 详解 | Loko</title>
+<title>离线GPS追踪如何工作：分步说明 | Loko</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link crossorigin="" href="https://cdnjs.cloudflare.com" rel="preconnect"/>
@@ -16,7 +16,7 @@
 <link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/fa-subset.css" rel="stylesheet"/>
-<meta content="离线 GPS 追踪如何工作：卫星提供位置，LoRa 无线电链路把位置发送到你的接收器。详解通信距离、电池续航与局限。" name="description"/>
+<meta content="离线GPS追踪有两项任务：卫星提供位置，无线电链路把它传给你。了解Loko的一次更新如何完成、每种链路需要什么，以及其局限。" name="description"/>
 <meta content="#ffffff" name="theme-color"/>
 <link href="https://www.nolilab.com/zh/blog/how-offline-gps-tracking-works/" rel="canonical"/>
 <link href="https://www.nolilab.com/blog/how-offline-gps-tracking-works/" hreflang="en" rel="alternate"/>
@@ -26,16 +26,58 @@
 <link href="https://www.nolilab.com/ru/blog/how-offline-gps-tracking-works/" hreflang="ru" rel="alternate"/>
 <link href="https://www.nolilab.com/zh/blog/how-offline-gps-tracking-works/" hreflang="zh" rel="alternate"/>
 <link href="https://www.nolilab.com/blog/how-offline-gps-tracking-works/" hreflang="x-default" rel="alternate"/>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "离线GPS追踪如何工作：分步说明",
+  "description": "离线GPS追踪有两项任务：卫星提供位置，无线电链路把它传给你。了解Loko的一次更新如何完成、每种链路需要什么，以及其局限。",
+  "url": "https://www.nolilab.com/zh/blog/how-offline-gps-tracking-works/",
+  "datePublished": "2026-05-02",
+  "dateModified": "2026-12-04",
+  "author": {
+    "@type": "Person",
+    "name": "Tamleykha Piriyev",
+    "url": "https://www.nolilab.com/author/tamleykha-piriyev/",
+    "sameAs": [
+      "https://www.linkedin.com/in/tomi-piriyev-33593354/",
+      "https://github.com/tomipiriyev"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NoliLab",
+    "url": "https://www.nolilab.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.nolilab.com/images/nolilab-logo-2.png"
+    }
+  },
+  "image": "https://www.nolilab.com/images/blog-covers/how-offline-gps-tracking-works.webp",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.nolilab.com/zh/blog/how-offline-gps-tracking-works/"
+  }
+}
+</script>
+
+
+
+
+
+
+
 <link href="/css/blog-covers.css?v=20261004" rel="stylesheet"/>
 <meta property="og:type" content="article"/>
-<meta property="og:title" content="离线 GPS 追踪的工作原理：GPS 与 LoRa 详解 | Loko"/>
-<meta property="og:description" content="离线 GPS 追踪如何工作：卫星提供位置，LoRa 无线电链路把位置发送到你的接收器。详解通信距离、电池续航与局限。"/>
+<meta property="og:title" content="离线GPS追踪如何工作：分步说明 | Loko"/>
+<meta property="og:description" content="离线GPS追踪有两项任务：卫星提供位置，无线电链路把它传给你。了解Loko的一次更新如何完成、每种链路需要什么，以及其局限。"/>
 <meta property="og:url" content="https://www.nolilab.com/zh/blog/how-offline-gps-tracking-works/"/>
 <meta property="og:site_name" content="nolilab"/>
-<meta name="twitter:title" content="离线 GPS 追踪的工作原理：GPS 与 LoRa 详解 | Loko"/>
-<meta name="twitter:description" content="离线 GPS 追踪如何工作：卫星提供位置，LoRa 无线电链路把位置发送到你的接收器。详解通信距离、电池续航与局限。"/>
+<meta name="twitter:title" content="离线GPS追踪如何工作：分步说明 | Loko"/>
+<meta name="twitter:description" content="离线GPS追踪有两项任务：卫星提供位置，无线电链路把它传给你。了解Loko的一次更新如何完成、每种链路需要什么，以及其局限。"/>
 <meta property="og:image" content="https://www.nolilab.com/images/blog-covers/how-offline-gps-tracking-works.webp"/>
-<meta property="og:image:alt" content="离线 GPS 跟踪的工作原理：无需 SIM 卡、无需互联网、无月费"/>
+<meta property="og:image:alt" content="背包上的定位器把卫星定位结果直接发送到山中的手持接收器。"/>
 <meta name="twitter:image" content="https://www.nolilab.com/images/blog-covers/how-offline-gps-tracking-works.webp"/>
 <meta name="twitter:card" content="summary_large_image"/>
 </head>
@@ -48,96 +90,95 @@
 </a>
 <div class="article-header">
 <div class="article-meta">
-<span><i class="far fa-calendar"></i> 2026 年 5 月 2 日</span>
-<span><i class="far fa-user"></i> 塔姆雷哈·皮里耶夫</span>
+<span><i class="far fa-calendar"></i> 2026 年 5 月 2 日 · 2026年12月4日更新</span>
+<span><i class="far fa-user"></i> Tamleykha Piriyev</span>
 </div>
-<h1 class="article-title">离线 GPS 跟踪的工作原理：无需 SIM 卡、无需互联网、无月费</h1>
+<h1 class="article-title">离线GPS追踪如何工作：分步说明</h1>
 </div>
-<img alt="离线 GPS 跟踪的工作原理：无需 SIM 卡、无需互联网、无月费" class="article-image blog-cover-image" width="1200" height="800" loading="eager" decoding="async" src="/images/blog-covers/how-offline-gps-tracking-works.webp" srcset="/images/blog-covers/how-offline-gps-tracking-works-thumb.webp 600w, /images/blog-covers/how-offline-gps-tracking-works.webp 1200w" sizes="(max-width: 800px) 100vw, 800px"/>
+<img alt="背包上的定位器把卫星定位结果直接发送到山中的手持接收器。" class="article-image blog-cover-image" width="1200" height="800" loading="eager" decoding="async" src="/images/blog-covers/how-offline-gps-tracking-works.webp" srcset="/images/blog-covers/how-offline-gps-tracking-works-thumb.webp 600w, /images/blog-covers/how-offline-gps-tracking-works.webp 1200w" sizes="(max-width: 800px) 100vw, 800px"/>
 <div class="article-content">
-<p>当人们寻找一个 <strong>离线 GPS 追踪器</strong>，它们通常指的是一件事：一种无需依赖蜂窝网络、SIM 卡或月费就能告诉您某物所在位置的设备。本指南准确解释了其工作原理 - 以及为什么 LoRa 无线电能够在高达 20km 的范围内实现。</p>
-<p><strong>简短回答：</strong> GPS 本身已经可以离线工作。 Loko 通过 LoRa P2P 无线电将跟踪器的位置发送到接收器，从而使链的其余部分保持离线状态。如果您想要产品页面而不是技术说明，请从 <a href="/zh/lora-gps-tracker/">Loko 离线 GPS 追踪器</a>.</p>
-<h2>标准 GPS 跟踪器的问题</h2>
-<p>市场上大多数 GPS 追踪器实际上都是 <em>蜂窝 GPS 跟踪器</em>。他们通过始终工作的 GPS 卫星确定自己的位置，然后通过 4G 或 LTE 蜂窝网络将该位置传输到云服务器。您的手机应用程序从该服务器检索位置。</p>
-<p>这种架构有两个不可避免的后果：</p>
-<ul>
-<li><strong>没有手机信号=没有跟踪。</strong> 在森林、山区、农田和偏远地区，蜂窝网络覆盖范围会下降。追踪器变暗。</li>
-<li><strong>订阅费。</strong> 蜂窝数据链路需要 SIM 卡和包月数据套餐。典型费用：每月 5-15 美元，无限期。</li>
-</ul>
-<p>离线 GPS 跟踪器通过用直接无线电连接替换蜂窝链路来消除这两个问题。</p>
-<h2>离线 GPS 跟踪的实际工作原理</h2>
-<p>离线 GPS 跟踪器内部有两个独立的系统：</p>
-<h3>1. GPS定位系统</h3>
-<p>GPS（及其对应产品 GLONASS、Galileo、BeiDou）通过接收来自绕地球运行的卫星的定时信号来工作。跟踪器通过测量这些信号从多个卫星到达所需的时间来计算其位置。这完全是被动的——跟踪器只接收信号，从不传输到卫星。它适用于地球上任何天空视野清晰的地方。没有互联网，没有 SIM 卡，没有任何类型的基础设施。</p>
-<h3>2. 无线电数据链</h3>
-<p>GPS 位置仅在您可以接收时才有用。离线跟踪器需要一种无需通过蜂窝网络即可将坐标发送给您的方法。这就是无线电技术的用武之地。</p>
-<p>为此使用了不同的无线电技术：</p>
+<p><strong>简短回答：</strong>离线GPS追踪包含两项独立的任务。卫星为定位器提供位置，这一步不需要网络或SIM卡。然后，需要一条无线电链路把这个位置传给你。Loko通过从Loko Air到你随身携带的Loko Ground的LoRa无线电，以及从Ground到手机的蓝牙，完成第二项任务。在视线无遮挡的开阔地带范围可达20公里以上，在树木、山丘和建筑物之间则短得多。</p>
+<p>如果你是在比较产品而不是了解原理，请先看<a href="/zh/gps-tracker-without-internet/">离线GPS定位器选购指南</a>。</p>
+<h2>任务一：卫星提供位置</h2>
+<p>GNSS接收器根据卫星发出的带时间信息的信号计算自己的位置。它只接收、从不向卫星发射，所以这一步不需要网络、SIM卡或任何通信网络，只要能看到天空。根据<a href="/zh/specifications/">技术规格</a>，Loko Air使用GPS、GLONASS和Galileo，开阔天空下精度为3.0米CEP（使用SBAS时2.5米）。</p>
+<h2>任务二：链路把位置传给你</h2>
+<p>位置只有传到你手里才有用。各种定位器的区别就在这里，每种链路的工作条件都不同：</p>
+<div class="table-wrapper">
 <table>
-<tr><th>技术</th><th>范围</th><th>电池寿命</th><th>每月费用</th><th>无处不在</th></tr>
-<tr><td>LoRa P2P</td><td>最多 20 个 km</td><td>长达 1 年</td><td>$0</td><td>是（无需基础设施）</td></tr>
-<tr><td>蜂窝网络（4G/LTE）</td><td>无限</td><td>1–7 天</td><td>$5–$15</td><td>否（需要小区覆盖）</td></tr>
-<tr><td>卫星（铱星）</td><td>全球的</td><td>天</td><td>$50–$200</td><td>是（地球上任何地方）</td></tr>
-<tr><td>蓝牙</td><td>〜100米</td><td>周数</td><td>$0</td><td>非常有限</td></tr>
+<thead><tr><th>链路</th><th>工作条件</th><th>套餐</th></tr></thead>
+<tbody>
+<tr><td>蜂窝（4G/LTE）</td><td>定位器所在位置有移动信号</td><td>通常需要</td></tr>
+<tr><td>卫星</td><td>能看到开阔天空</td><td>需要</td></tr>
+<tr><td>蓝牙标签</td><td>附近有接入厂商网络的手机</td><td>通常不需要</td></tr>
+<tr><td>LoRaWAN</td><td>范围内有供电并联网的网关</td><td>取决于网络</td></tr>
+<tr><td>LoRa P2P（Loko）</td><td>你的Loko Ground在无线电范围内</td><td>不需要</td></tr>
+</tbody>
 </table>
-<p>LoRa P2P 在大多数用例中占据了最佳位置：长距离、出色的电池寿命、零持续成本以及无需基础设施的操作。</p>
-<h2>什么是 LoRa P2P 以及为什么它启用离线跟踪？</h2>
-<p><strong>LoRa</strong> 代表远程。它是一种无线电调制技术，特别是线性调频扩频 (CSS)，通过在定义的频段上连续扫描射频来编码数据。这种扫描模式使 LoRa 信号具有很强的抗噪声和抗干扰能力，即使接收到的信号远弱于背景噪声水平，也能对其进行解码。</p>
-<p><strong>LoRa P2P</strong> （点对点）意味着跟踪器直接与您的接收器通信，无需任何基础设施 - 没有网关、没有服务器、没有网络。 Loko GPS 跟踪器将其位置直接发送到连接到手机的 Loko Ground 接收器。 Loko Ground 解码无线电信号并将坐标转发到 Loko 应用程序。</p>
-<p>整个数据路径为：</p>
+</div>
+<h2>Loko的一次更新：分步说明</h2>
 <ol>
-<li>GPS 卫星 → Loko 跟踪器（位置计算）</li>
-<li>Loko 跟踪器 → Loko Ground 接收器（通过 LoRa 无线电，最多 20km）</li>
-<li>Loko Ground → 手机上的 Loko 应用程序（通过蓝牙）</li>
+<li>Air按你设置的更新间隔从休眠中唤醒。</li>
+<li>它从卫星获取位置。</li>
+<li>如果60秒内无法定位，就改用最后已知位置。</li>
+<li>它按你为所在地区设置的频率，通过LoRa无线电发送位置（请参阅<a href="/lora-frequency/">LoRa频率指南</a>）。</li>
+<li>位于无线电范围内的Loko Ground接收位置。</li>
+<li>Ground通过蓝牙把位置传给你手机上的Loko应用。</li>
+<li>应用显示位置及其到达时间，Air重新进入休眠。</li>
 </ol>
-<p>没有手机信号塔。没有云服务器。没有互联网。位置数据永远不会离开这个私有循环。</p>
-<h2>为什么 LoRa 使用 1 年电池可实现 20km 范围</h2>
-<p>LoRa 的两个关键优势 — 范围和效率 — 来自同一来源：线性调频扩频调制将信号能量分布在很宽的带宽上，使其在非常低的功率水平下极其稳健。</p>
-<h3>范围</h3>
-<p>典型的 LoRa 传输功率为 14-22 dBm (25-160 mW)，在开阔地形中可以达到 20km。以类似功率传输的蜂窝无线电几乎无法覆盖到最近的塔几百米的范围。不同之处在于调制：LoRa 的扩频对数千个芯片上的每一位进行编码，为接收器提供足够的信号处理增益，以从传统接收器看来是纯噪声的信号中提取数据。</p>
-<h3>电池寿命</h3>
-<p>LoRa 传输时间极短——每个数据包通常为 50-500 毫秒。在传输之间，无线电芯片消耗接近于零的电流（睡眠模式）。在 60 秒更新间隔下，无线电处于活动状态的时间少于 0.5%。此工作周期与 200 mAh 电池相结合，可使 Loko 运行长达 1 年。保持连续连接的蜂窝调制解调器会在数小时内耗尽相同的电池电量。</p>
-<h2>实际意义：谁需要离线 GPS 跟踪器？</h2>
-<p>离线 GPS 跟踪器并非适合所有情况的工具。在以下情况下，它们是正确的工具：</p>
+<p>整个过程中不涉及SIM卡、移动网络或套餐。</p>
+<p>链路是单向的：Air发送，Ground只接收。Ground不会确认每个位置，所以途中丢失的位置不会重发。下一个位置会在下次更新时到达。</p>
+<h2>Air和Ground必须一致的设置</h2>
+<p>Ground要接收某台Air的位置，两者必须使用相同的频率、相同的ID2和相同的加密密钥。ID1则不同：它是每台Loko Air的唯一ID，所以同一台Ground上的每台定位器都有自己的ID。如果一直收不到位置，请先检查这三项设置是否一致。</p>
+<h2>LoRa为什么传得远</h2>
+<p>LoRa使用线性调频扩频：把每个比特分散到一段频率扫描上，因此接收器能分辨出远低于背景噪声的信号。这就是它能以低功率实现远距离的原因。Loko出厂发射功率为8 dBm。不过，范围最主要还是取决于视线：Air和Ground之间的树木、山丘和建筑物会大幅缩短范围，把Ground放高比其他任何办法都有效。</p>
+<h2>电池：间隔决定一切</h2>
+<p>Air在两次更新之间休眠，只在需要定位和发送时唤醒。因此续航取决于更新间隔：1秒间隔约2小时，长间隔最长12个月。原因请参阅<a href="/zh/battery-life/">电池续航</a>。</p>
+<h2>离线追踪做不到的事</h2>
 <ul>
-<li><strong>您在蜂窝网络覆盖范围之外操作</strong> — 森林、山脉、农田、偏远荒野</li>
-<li><strong>您想要零持续成本</strong> — 从来没有订阅过</li>
-<li><strong>电池寿命很重要</strong> — 几个月或几年，而不是几天</li>
-<li><strong>隐私问题</strong> — 您的跟踪数据永远不会通过第三方服务器</li>
-<li><strong>你需要冗余</strong> — 当您的手机没有信号时可以使用的备用追踪器</li>
+<li><strong>远程查看：</strong>超出Ground的无线电范围后，你只能看到最后收到的位置及其到达时间，且不会提示位置已过时。</li>
+<li><strong>安全功能：</strong>Loko没有SOS和消息功能。</li>
+<li><strong>防水：</strong>Loko不防水，仅能承受小雨。</li>
+<li><strong>防盗：</strong>Loko不是防盗系统。</li>
 </ul>
-<p>Loko 的常见用例：猎犬和工作犬、农场设备、无人机、偏远地区的船只和皮划艇、远足和登山探险中的人身安全以及存储在没有手机覆盖的位置的高价值资产。</p>
-<h2>离线 GPS 跟踪的局限性</h2>
-<p>了解离线追踪器不能做什么与了解它们能做什么同样重要：</p>
-<ul>
-<li><strong>范围是有限的。</strong> 20km 是理想条件下的最大值。茂密的森林和山脉减少了这种情况。如果资产移动超出无线电范围，您就会失去信号。</li>
-<li><strong>没有实时云访问。</strong> 跟踪器向您的 Loko Ground 接收器报告，而不是向服务器报告。如果您想查看 500km 之外的位置，LoRa P2P 无法提供。 （对于多点访问，带有网关的 LoRaWAN 可以扩展覆盖范围。）</li>
-<li><strong>取决于视线。</strong> 与所有无线电一样，LoRa 在发射器和接收器之间有清晰的路径时性能最佳。地形和建筑物会缩小范围。</li>
-</ul>
+<p>Loko也有配合网关使用的LoRaWAN模式；请参阅<a href="/zh/lorawan/">LoRaWAN指南</a>。</p>
+<h2>常见问题</h2>
+<h3>GPS需要网络或SIM卡吗？</h3>
+<p>不需要。GPS接收器只接收卫星信号，因此计算位置不需要网络、SIM卡或通信网络。需要链路的是把位置传给你这一步。</p>
+<h3>没有手机信号时Loko能传多远？</h3>
+<p>在Loko Air和Loko Ground之间视线无遮挡的开阔地带可达20公里以上，在树木、山丘和建筑物之间则短得多。</p>
+<h3>定位器看不到天空时会怎样？</h3>
+<p>如果Air在60秒内无法定位，会再次发送最后已知位置。应用会显示每个位置的到达时间，请注意查看。</p>
+<h3>定位器超出范围时会怎样？</h3>
+<p>Loko应用会保留最后收到的位置及其到达时间，但不会提示位置已过时。Air会继续记录最多3,100个位置点，之后可通过USB读取。</p>
+<h3>丢失的位置会重发吗？</h3>
+<p>不会。无线电链路是单向的：Ground不确认位置，所以丢失的位置不会重发。下一个位置会在下次更新时到达。</p>
+<h3>我能在家查看定位器吗？</h3>
+<p>直接无线电链路做不到：你需要在Ground的无线电范围内。Loko也有配合网关使用的LoRaWAN模式；请参阅LoRaWAN指南。</p>
 </div>
 </article>
 <div class="product-cta">
-<p class="product-cta-heading">离线 GPS 跟踪器</p>
+<p class="product-cta-heading">离线GPS定位器</p>
 <div class="product-cta-links">
-<a class="product-cta-link primary" href="/zh/lora-gps-tracker/">查看 Loko GPS 跟踪器</a>
+<a class="product-cta-link primary" href="/zh/gps-tracker-without-internet/">比较离线GPS定位器</a>
 <a class="product-cta-link" href="/zh/no-monthly-fee/">无月费详情</a>
-<a class="product-cta-link" href="/zh/battery-life/">电池寿命比较</a>
-<a class="product-cta-link" href="/zh/specifications/">规格齐全</a>
+<a class="product-cta-link" href="/zh/battery-life/">电池续航</a>
+<a class="product-cta-link" href="/zh/specifications/">完整技术规格</a>
 </div>
 </div>
 <section class="related-posts">
 <h3 class="related-posts-heading">相关文章</h3>
 <div class="related-posts-grid">
 <a class="related-post-card" href="/zh/blog/what-are-lora-p2p-and-lorawan/">
-<h3>LoRa P2P 与 LoRaWAN：主要差异解释</h3>
-<span class="rp-cta">阅读更多→</span>
+<h3>LoRa P2P与LoRaWAN：主要区别</h3>
+<span class="rp-cta">阅读更多 →</span>
 </a>
 <a class="related-post-card" href="/zh/blog/lora-lorawan-a-simple-guide/">
-<h3>LoRa 和 LoRaWAN：简单指南</h3>
-<span class="rp-cta">阅读更多→</span>
+<h3>LoRa与LoRaWAN：简明指南</h3>
+<span class="rp-cta">阅读更多 →</span>
 </a>
 <a class="related-post-card" href="/zh/blog/radio-line-of-sight/">
-<h3>无线电视线：它如何影响 GPS 和 LoRa 范围</h3>
-<span class="rp-cta">阅读更多→</span>
+<h3>无线电视距：对GPS和LoRa范围的影响</h3>
+<span class="rp-cta">阅读更多 →</span>
 </a>
 </div>
 </section>
