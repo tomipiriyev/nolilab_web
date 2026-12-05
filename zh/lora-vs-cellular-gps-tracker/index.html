@@ -7,8 +7,8 @@
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=5" name="viewport"/>
 <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/favicon.ico" rel="icon" sizes="any"/>
-<title>LoRa 与蜂窝 GPS 跟踪器 |免订阅跟踪</title>
-<meta content="比较 LoRa 和蜂窝 GPS 跟踪器。了解为什么 Loko 使用 LoRa P2P 进行无 SIM、无订阅离线跟踪。" name="description"/>
+<title>LoRa与蜂窝GPS定位器对比：覆盖、成本与电池 | nolilab</title>
+<meta content="蜂窝定位器在有信号的地方随处可达，但需要套餐。LoRa定位器传到你随身携带的接收器，没有套餐。按追踪地点比较覆盖、成本和电池续航。" name="description"/>
 <meta content="lora vs cellular gps tracker, cellular gps tracker vs lora, lora gps tracking, gps tracker without cell tower" name="keywords"/>
 <meta content="nolilab" name="author"/>
 <meta content="index, follow, max-snippet:-1, max-image-preview:large" name="robots"/>
@@ -22,75 +22,87 @@
 <link href="https://www.nolilab.com/zh/lora-vs-cellular-gps-tracker/" hreflang="zh" rel="alternate"/>
 <link href="https://www.nolilab.com/lora-vs-cellular-gps-tracker/" hreflang="x-default" rel="alternate"/>
 <meta content="article" property="og:type"/>
-<meta content="LoRa 与蜂窝 GPS 跟踪器 |免订阅跟踪" property="og:title"/>
-<meta content="比较 LoRa 和蜂窝 GPS 跟踪器。了解为什么 Loko 使用 LoRa P2P 进行无 SIM、无订阅离线跟踪。" property="og:description"/>
+<meta content="LoRa与蜂窝GPS定位器对比：覆盖、成本与电池" property="og:title"/>
+<meta content="蜂窝定位器在有信号的地方随处可达，但需要套餐。LoRa定位器传到你随身携带的接收器，没有套餐。按追踪地点比较覆盖、成本和电池续航。" property="og:description"/>
 <meta content="https://www.nolilab.com/zh/lora-vs-cellular-gps-tracker/" property="og:url"/>
 <meta content="https://www.nolilab.com/images/optimized/loko-gps-tracker-red-transparent.png" property="og:image"/>
 <meta content="nolilab" property="og:site_name"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="LoRa 与蜂窝 GPS 跟踪器 |免订阅跟踪" name="twitter:title"/>
-<meta content="比较 LoRa 和蜂窝 GPS 跟踪器。了解为什么 Loko 使用 LoRa P2P 进行无 SIM、无订阅离线跟踪。" name="twitter:description"/>
+<meta content="LoRa与蜂窝GPS定位器对比：覆盖、成本与电池" name="twitter:title"/>
+<meta content="蜂窝定位器在有信号的地方随处可达，但需要套餐。LoRa定位器传到你随身携带的接收器，没有套餐。按追踪地点比较覆盖、成本和电池续航。" name="twitter:description"/>
 <meta content="https://www.nolilab.com/images/optimized/loko-gps-tracker-red-transparent.png" name="twitter:image"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<script type="application/ld+json">{
+<script type="application/ld+json">
+{
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "对于 GPS 跟踪，LoRa 是否比蜂窝网络更好？",
+      "name": "GPS追踪用LoRa还是蜂窝更好？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "这取决于用例。 LoRa更适合本地免费追踪；蜂窝网络更适合全国范围的云跟踪。"
+        "text": "取决于你从哪里追踪。如果你在追踪对象附近，而且经常没有移动信号，带自有接收器的LoRa定位器更合适，且没有套餐。如果你想在家或公司查看，只要定位器有信号，蜂窝定位器更合适。"
       }
     },
     {
       "@type": "Question",
-      "name": "LoRa 是否需要包月计划？",
+      "name": "LoRa定位器需要月费吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "LoRa P2P 不需要蜂窝网络套餐。"
+        "text": "P2P模式下不需要。Loko Air通过LoRa无线电直接把位置发送到你随身携带的Loko Ground，再由Ground通过蓝牙传给你手机上的Loko应用。没有SIM卡，也没有套餐。"
       }
     },
     {
       "@type": "Question",
-      "name": "LoRa 可以发送实时 GPS 位置吗？",
+      "name": "LoRa能发送实时GPS位置吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "是的。它可以按配置的时间间隔发送小坐标数据包。"
+        "text": "可以，在无线电范围内。Loko按你设置的更新间隔发送位置。在视线无遮挡的开阔地带范围可达20公里以上，在树木、山丘和建筑物之间则短得多。超出范围后，应用会保留最后收到的位置及其到达时间，但不会提示位置已过时。"
       }
     },
     {
       "@type": "Question",
-      "name": "Loko使用LoRaWAN还是LoRa P2P？",
+      "name": "Loko使用LoRa P2P还是LoRaWAN？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Loko 支持基于 LoRa 的工作流程，以直接 P2P 跟踪作为核心无互联网用例。"
+        "text": "两者都支持。默认使用P2P连接你自己的Loko Ground，无需网关。Loko也有配合网关使用的LoRaWAN模式；请参阅LoRaWAN指南。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "哪种更省电？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "更新频率的影响比无线电类型更大。Loko Air的200 mAh电池在1秒间隔下约2小时，长间隔下最长12个月。比较任何定位器时，请以你实际使用的更新频率为准。"
       }
     }
   ]
-}</script>
-<script type="application/ld+json">{
+}
+</script>
+<script type="application/ld+json">
+{
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "name": "家",
+      "name": "首页",
       "item": "https://www.nolilab.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "LoRa 与蜂窝 GPS 跟踪器",
+      "name": "LoRa与蜂窝GPS定位器对比",
       "item": "https://www.nolilab.com/lora-vs-cellular-gps-tracker/"
     }
   ]
-}</script>
+}
+</script>
 <style>
   :root {
     --bg-primary: #ffffff;
@@ -152,88 +164,112 @@
   }
 </style>
 <script defer="" src="/js/layout.js?v=20261110"></script>
+
+
+
+
+
 </head>
 <body>
 <div id="site-header"></div>
 <main>
 <section class="page-hero">
 <div class="container">
-<h1>LoRa 与蜂窝 GPS 跟踪器</h1>
-<p class="subtitle">发送 GPS 位置的两种方法。成本和覆盖范围的权衡截然不同。</p>
-<p>GPS 告诉跟踪器它的位置。真正的设计选择是如何将该位置返回给您。大多数跟踪器使用蜂窝网络。 Loko 使用 LoRa P2P 无线电。</p>
-<p>蜂窝网络在信号塔覆盖的广阔区域内非常方便。 LoRa 更适合本地跟踪，无需 SIM 卡、无需订阅且无需依赖互联网。</p>
+<h1>LoRa与蜂窝GPS定位器对比</h1>
+<p class="subtitle">如何选择，取决于你从哪里追踪：在定位器附近，还是远离它。</p>
+<p>所有GPS定位器都通过卫星计算位置。区别在于这个位置如何传回给你。蜂窝定位器通过移动网络发送，因此你可以在任何地方查看，但前提是定位器所在位置有信号，而且通常需要套餐。像Loko这样的LoRa定位器通过无线电直接发送到你随身携带的接收器，无需SIM卡和套餐，但只在无线电范围内有效：在视线无遮挡的开阔地带可达20公里以上，在树木、山丘和建筑物之间则会短得多。</p>
+<p style="font-size:0.8125rem;">2026年12月5日更新。</p>
 </div>
 </section>
 <section class="content-block">
 <div class="container">
-<h2>快速比较</h2>
+<h2>蜂窝、LoRa P2P与LoRaWAN对比</h2>
+<div style="overflow-x:auto;">
 <table class="compare-table">
-<thead><tr><th>类别</th><th>蜂窝 GPS</th><th>LoRa GPS</th></tr></thead>
+<thead><tr><th></th><th>蜂窝</th><th>LoRa P2P（Loko）</th><th>LoRaWAN</th></tr></thead>
 <tbody>
-<tr><td>基础设施</td><td>蜂窝塔和云</td><td>直接无线电或 LoRaWAN</td></tr>
-<tr><td>订阅</td><td>Common</td><td>P2P 不需要</td></tr>
-<tr><td>偏远无小区区域</td><td>贫穷的</td><td>适合本地跟踪</td></tr>
-<tr><td>数据带宽</td><td>更高</td><td>低的</td></tr>
-<tr><td>电源概况</td><td>有所不同，通常更高</td><td>小数据包低</td></tr>
+<tr><td>更新在哪里有效</td><td>定位器有移动信号的地方</td><td>在你的接收器无线电范围内</td><td>在网关覆盖范围内</td></tr>
+<tr><td>你需要什么</td><td>一部能上网的手机</td><td>一台Loko Ground和你的手机</td><td>有供电和网络的网关，以及网络服务器</td></tr>
+<tr><td>套餐</td><td>通常每台定位器都需要</td><td>无</td><td>取决于网络</td></tr>
+<tr><td>依赖运营商</td><td>是，依赖移动网络</td><td>否</td><td>依赖网关和服务器的运营方</td></tr>
+<tr><td>在家或公司查看</td><td>可以，需有信号</td><td>不可以，只能看到最后收到的位置</td><td>可以，前提是网关覆盖该区域</td></tr>
 </tbody>
 </table>
 </div>
-</section>
-<section class="content-block">
-<div class="container">
-<h2>为什么蜂窝追踪器在消费类 GPS 中占据主导地位</h2>
-<p>蜂窝跟踪器很容易理解：设备将位置发送到服务器，然后您的手机从任何地方读取它。这对于汽车、送货车队和城市宠物很有用。</p>
-<p>其代价是经常性成本、运营商依赖性以及在没有塔的情况下性能较弱。</p>
 </div>
 </section>
 <section class="content-block">
 <div class="container">
-<h2>为什么 LoRa 适用于 GPS 跟踪</h2>
-<p>GPS 坐标是小数据包。 LoRa 专为低功耗长距离小数据包而设计，因此它非常适合许多本地跟踪工作。</p>
-<p>Loko 使用 LoRa P2P，这意味着跟踪器和接收器直接 comm 连接，无需蜂窝提供商或所需的网关。</p>
+<h2>选择前的五个问题</h2>
+<ol>
+<li><strong>你会在定位器附近还是远离它？</strong>附近选LoRa，远处选蜂窝。</li>
+<li><strong>定位器去的地方有移动信号吗？</strong>如果没有，蜂窝定位器无法从那里发送实时位置。</li>
+<li><strong>你要追踪多少个对象？</strong>一台Loko Ground最多可跟踪30台定位器，每台都不需要套餐。</li>
+<li><strong>你多久需要一次新位置？</strong>任何定位器更新越快越耗电。Loko在1秒间隔下约2小时，长间隔下最长12个月。</li>
+<li><strong>你需要SOS或消息功能吗？</strong>Loko两者都没有；请考虑卫星通信器。</li>
+</ol>
 </div>
 </section>
 <section class="content-block">
 <div class="container">
-<h2>在 LoRa 和蜂窝网络之间进行选择</h2>
-<p>如果您需要从任何地方进行远程云访问并且有覆盖范围，请选择蜂窝网络。如果您需要在偏远地区进行本地跟踪并希望避免订阅，请选择 LoRa。</p>
-<p>对于无人机、农场、狗、徒步旅行、气球和野外工作，LoRa 权衡通常是更好的选择。</p>
+<h2>购买蜂窝定位器前先确认网络</h2>
+<p>一些国家的移动运营商正在关闭较旧的2G和3G网络。如果购买蜂窝定位器，请确认它使用哪些网络，以及这些网络在你所在地区是否会继续运行。部分蜂窝定位器现在为无信号区域增加了卫星备份；请了解其费用和位置上报频率。</p>
 </div>
 </section>
 <section class="content-block">
 <div class="container">
-<h2>相关 Loko 指南</h2>
-<p>有关更多背景信息，请阅读 <a href="/zh/lora-gps-tracker/">LoRa GPS 追踪器指南</a>， 这 <a href="/zh/no-monthly-fee/">无月费 GPS 追踪器指南</a>，以及 <a href="/zh/blog/how-offline-gps-tracking-works/">离线GPS追踪指南</a>.</p>
+<h2>Loko如何工作</h2>
+<p>14克的Loko Air通过GPS获取位置，并通过LoRa无线电发送到Loko Ground，再由Ground通过蓝牙传给你手机上的Loko应用。无线电链路是单向的：途中丢失的位置不会重发，下一个位置会在下次更新时到达。如果Air在60秒内无法定位，就会发送最后已知位置。Air最多记录3,100个位置点，之后可通过USB读取。无线电频率由你按所在地区设置；请参阅<a href="/lora-frequency/">LoRa频率指南</a>。</p>
+<p>一套包含一台Air和一台Ground的套件售价119美元，每台额外的Air为59美元，之后没有套餐费用。Ground使用18650电池，不含在包装内。</p>
 </div>
 </section>
 <section class="content-block">
 <div class="container">
-<h2>常问问题</h2>
-<div class="faq-grid">
+<h2>何时不适合选择Loko</h2>
+<ul>
+<li><strong>远程查看：</strong>超出无线电范围后，你只能看到最后收到的位置。</li>
+<li><strong>安全：</strong>Loko没有SOS和消息功能，因此不是徒步安全设备。</li>
+<li><strong>防水：</strong>Loko不防水，仅能承受小雨。</li>
+<li><strong>防盗：</strong>Loko不是防盗系统。</li>
+</ul>
+</div>
+</section>
+<section class="content-block">
+<div class="container">
+<h2>相关Loko指南</h2>
+<p>阅读<a href="/zh/lora-gps-tracker/">LoRa GPS定位器指南</a>、<a href="/zh/gps-tracker-no-sim-card/">无SIM卡定位器指南</a>、<a href="/zh/lorawan/">LoRaWAN指南</a>和<a href="/zh/battery-life/">电池续航</a>页面。</p>
+</div>
+</section>
+<section class="content-block">
+<div class="container">
+<h2>常见问题</h2>
 <div class="faq-item">
-<h3>对于 GPS 跟踪，LoRa 是否比蜂窝网络更好？</h3>
-<p>这取决于用例。 LoRa更适合本地免费追踪；蜂窝网络更适合全国范围的云跟踪。</p>
+<h3>GPS追踪用LoRa还是蜂窝更好？</h3>
+<p>取决于你从哪里追踪。如果你在追踪对象附近，而且经常没有移动信号，带自有接收器的LoRa定位器更合适，且没有套餐。如果你想在家或公司查看，只要定位器有信号，蜂窝定位器更合适。</p>
 </div>
 <div class="faq-item">
-<h3>LoRa 是否需要包月计划？</h3>
-<p>LoRa P2P 不需要蜂窝网络套餐。</p>
+<h3>LoRa定位器需要月费吗？</h3>
+<p>P2P模式下不需要。Loko Air通过LoRa无线电直接把位置发送到你随身携带的Loko Ground，再由Ground通过蓝牙传给你手机上的Loko应用。没有SIM卡，也没有套餐。</p>
 </div>
 <div class="faq-item">
-<h3>LoRa 可以发送实时 GPS 位置吗？</h3>
-<p>是的。它可以按配置的时间间隔发送小坐标数据包。</p>
+<h3>LoRa能发送实时GPS位置吗？</h3>
+<p>可以，在无线电范围内。Loko按你设置的更新间隔发送位置。在视线无遮挡的开阔地带范围可达20公里以上，在树木、山丘和建筑物之间则短得多。超出范围后，应用会保留最后收到的位置及其到达时间，但不会提示位置已过时。</p>
 </div>
 <div class="faq-item">
-<h3>Loko使用LoRaWAN还是LoRa P2P？</h3>
-<p>Loko 支持基于 LoRa 的工作流程，以直接 P2P 跟踪作为核心无互联网用例。</p>
+<h3>Loko使用LoRa P2P还是LoRaWAN？</h3>
+<p>两者都支持。默认使用P2P连接你自己的Loko Ground，无需网关。Loko也有配合网关使用的LoRaWAN模式；请参阅LoRaWAN指南。</p>
 </div>
+<div class="faq-item">
+<h3>哪种更省电？</h3>
+<p>更新频率的影响比无线电类型更大。Loko Air的200 mAh电池在1秒间隔下约2小时，长间隔下最长12个月。比较任何定位器时，请以你实际使用的更新频率为准。</p>
 </div>
 </div>
 </section>
-<section class="content-block" style="border-bottom: 0; padding-bottom: var(--spacing-xl);">
+<section class="content-block" style="border-bottom:0;">
 <div class="container">
 <div class="cta-block">
-<p><strong>Loko GPS 跟踪器使用 GPS 和 LoRa 无线电进行本地跟踪，无需 SIM 卡、互联网或按月订阅。</strong></p>
-<a class="cta-btn" href="/zh/#shop">店铺 Loko</a>
+<p><strong>Loko在无线电范围内追踪，无需SIM卡，没有套餐。</strong></p>
+<a class="cta-btn" href="/zh/#pricing">购买Loko</a>
 </div>
 </div>
 </section>

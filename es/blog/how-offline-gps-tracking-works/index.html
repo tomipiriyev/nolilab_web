@@ -6,7 +6,7 @@
 <link href="/css/blog-article.css?v=20261004b" rel="stylesheet"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Cómo funciona el rastreo GPS sin conexión: GPS y LoRa | Loko</title>
+<title>Cómo funciona el seguimiento GPS sin conexión, paso a paso | Loko</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link crossorigin="" href="https://cdnjs.cloudflare.com" rel="preconnect"/>
@@ -16,7 +16,7 @@
 <link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/fa-subset.css" rel="stylesheet"/>
-<meta content="Cómo funciona el rastreo GPS sin conexión: los satélites dan la posición y un enlace de radio LoRa la envía a tu receptor. Alcance, batería y límites explicados." name="description"/>
+<meta content="El seguimiento GPS sin conexión tiene dos tareas: los satélites dan la posición y un enlace de radio te la hace llegar. Descubre cómo viaja una actualización de Loko, qué necesita cada enlace y sus límites." name="description"/>
 <meta content="#ffffff" name="theme-color"/>
 <link href="https://www.nolilab.com/es/blog/how-offline-gps-tracking-works/" rel="canonical"/>
 <link href="https://www.nolilab.com/blog/how-offline-gps-tracking-works/" hreflang="en" rel="alternate"/>
@@ -26,16 +26,58 @@
 <link href="https://www.nolilab.com/ru/blog/how-offline-gps-tracking-works/" hreflang="ru" rel="alternate"/>
 <link href="https://www.nolilab.com/zh/blog/how-offline-gps-tracking-works/" hreflang="zh" rel="alternate"/>
 <link href="https://www.nolilab.com/blog/how-offline-gps-tracking-works/" hreflang="x-default" rel="alternate"/>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Cómo funciona el seguimiento GPS sin conexión, paso a paso",
+  "description": "El seguimiento GPS sin conexión tiene dos tareas: los satélites dan la posición y un enlace de radio te la hace llegar. Descubre cómo viaja una actualización de Loko, qué necesita cada enlace y sus límites.",
+  "url": "https://www.nolilab.com/es/blog/how-offline-gps-tracking-works/",
+  "datePublished": "2026-05-02",
+  "dateModified": "2026-12-04",
+  "author": {
+    "@type": "Person",
+    "name": "Tamleykha Piriyev",
+    "url": "https://www.nolilab.com/author/tamleykha-piriyev/",
+    "sameAs": [
+      "https://www.linkedin.com/in/tomi-piriyev-33593354/",
+      "https://github.com/tomipiriyev"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NoliLab",
+    "url": "https://www.nolilab.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.nolilab.com/images/nolilab-logo-2.png"
+    }
+  },
+  "image": "https://www.nolilab.com/images/blog-covers/how-offline-gps-tracking-works.webp",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.nolilab.com/es/blog/how-offline-gps-tracking-works/"
+  }
+}
+</script>
+
+
+
+
+
+
+
 <link href="/css/blog-covers.css?v=20261004" rel="stylesheet"/>
 <meta property="og:type" content="article"/>
-<meta property="og:title" content="Cómo funciona el rastreo GPS sin conexión: GPS y LoRa | Loko"/>
-<meta property="og:description" content="Cómo funciona el rastreo GPS sin conexión: los satélites dan la posición y un enlace de radio LoRa la envía a tu receptor. Alcance, batería y límites explicados."/>
+<meta property="og:title" content="Cómo funciona el seguimiento GPS sin conexión, paso a paso | Loko"/>
+<meta property="og:description" content="El seguimiento GPS sin conexión tiene dos tareas: los satélites dan la posición y un enlace de radio te la hace llegar. Descubre cómo viaja una actualización de Loko, qué necesita cada enlace y sus límites."/>
 <meta property="og:url" content="https://www.nolilab.com/es/blog/how-offline-gps-tracking-works/"/>
 <meta property="og:site_name" content="nolilab"/>
-<meta name="twitter:title" content="Cómo funciona el rastreo GPS sin conexión: GPS y LoRa | Loko"/>
-<meta name="twitter:description" content="Cómo funciona el rastreo GPS sin conexión: los satélites dan la posición y un enlace de radio LoRa la envía a tu receptor. Alcance, batería y límites explicados."/>
+<meta name="twitter:title" content="Cómo funciona el seguimiento GPS sin conexión, paso a paso | Loko"/>
+<meta name="twitter:description" content="El seguimiento GPS sin conexión tiene dos tareas: los satélites dan la posición y un enlace de radio te la hace llegar. Descubre cómo viaja una actualización de Loko, qué necesita cada enlace y sus límites."/>
 <meta property="og:image" content="https://www.nolilab.com/images/blog-covers/how-offline-gps-tracking-works.webp"/>
-<meta property="og:image:alt" content="Cómo funciona el seguimiento de GPS sin conexión: sin SIM, sin Internet, sin tarifas mensuales"/>
+<meta property="og:image:alt" content="Un rastreador en una mochila envía su ubicación por satélite directamente a un receptor de mano en la montaña."/>
 <meta name="twitter:image" content="https://www.nolilab.com/images/blog-covers/how-offline-gps-tracking-works.webp"/>
 <meta name="twitter:card" content="summary_large_image"/>
 </head>
@@ -48,79 +90,78 @@
 </a>
 <div class="article-header">
 <div class="article-meta">
-<span><i class="far fa-calendar"></i> 2 de mayo de 2026</span>
+<span><i class="far fa-calendar"></i> 2 de mayo de 2026 · Actualizado el 4 de diciembre de 2026</span>
 <span><i class="far fa-user"></i> Tamleykha Piriyev</span>
 </div>
-<h1 class="article-title">Cómo funciona el seguimiento de GPS sin conexión: sin SIM, sin Internet, sin tarifas mensuales</h1>
+<h1 class="article-title">Cómo funciona el seguimiento GPS sin conexión, paso a paso</h1>
 </div>
-<img alt="Cómo funciona el seguimiento de GPS sin conexión: sin SIM, sin Internet, sin tarifas mensuales" class="article-image blog-cover-image" width="1200" height="800" loading="eager" decoding="async" src="/images/blog-covers/how-offline-gps-tracking-works.webp" srcset="/images/blog-covers/how-offline-gps-tracking-works-thumb.webp 600w, /images/blog-covers/how-offline-gps-tracking-works.webp 1200w" sizes="(max-width: 800px) 100vw, 800px"/>
+<img alt="Un rastreador en una mochila envía su ubicación por satélite directamente a un receptor de mano en la montaña." class="article-image blog-cover-image" width="1200" height="800" loading="eager" decoding="async" src="/images/blog-covers/how-offline-gps-tracking-works.webp" srcset="/images/blog-covers/how-offline-gps-tracking-works-thumb.webp 600w, /images/blog-covers/how-offline-gps-tracking-works.webp 1200w" sizes="(max-width: 800px) 100vw, 800px"/>
 <div class="article-content">
-<p>Cuando la gente busca un <strong>rastreador GPS fuera de línea</strong>, generalmente significan una cosa: un dispositivo que te dice dónde está algo sin depender de una red celular, una tarjeta SIM o tarifas mensuales. Esta guía explica exactamente cómo funciona y por qué la radio LoRa lo hace posible en rangos de hasta 20km.</p>
-<p><strong>Respuesta corta:</strong> El propio GPS ya funciona sin conexión. Loko también mantiene el resto de la cadena fuera de línea enviando la ubicación desde el rastreador a su receptor a través de la radio LoRa P2P. Si desea la página del producto en lugar de la explicación técnica, comience con la <a href="/es/lora-gps-tracker/">Rastreador GPS fuera de línea Loko</a>.</p>
-<h2>El problema con los rastreadores GPS estándar</h2>
-<p>La mayoría de los rastreadores GPS del mercado son en realidad <em>rastreadores celulares GPS</em>. Determinan su posición a través de los satélites GPS, que siempre funcionan, pero luego transmiten esa posición a través de una red celular 4G o LTE a un servidor en la nube. La aplicación de su teléfono recupera la ubicación de ese servidor.</p>
-<p>Esta arquitectura tiene dos consecuencias inevitables:</p>
-<ul>
-<li><strong>Sin señal celular = sin seguimiento.</strong> En bosques, montañas, tierras de cultivo y zonas remotas, la cobertura móvil desaparece. El rastreador se apaga.</li>
-<li><strong>Tarifas de suscripción.</strong> El enlace de datos móviles requiere una tarjeta SIM y un plan de datos mensual. Costo típico: entre $5 y $15 por mes, de forma indefinida.</li>
-</ul>
-<p>Un rastreador GPS fuera de línea elimina ambos problemas al reemplazar el enlace celular con una conexión de radio directa.</p>
-<h2>Cómo funciona realmente el seguimiento GPS sin conexión</h2>
-<p>Un rastreador GPS fuera de línea tiene dos sistemas separados en su interior:</p>
-<h3>1. El sistema de posicionamiento GPS</h3>
-<p>GPS (y sus homólogos GLONASS, Galileo, BeiDou) funciona recibiendo señales cronometradas de satélites que orbitan la Tierra. El rastreador calcula su posición midiendo cuánto tardan esas señales en llegar desde múltiples satélites. Esto es totalmente pasivo: el rastreador sólo recibe señales, nunca las transmite a los satélites. Funciona en cualquier lugar del planeta que tenga una vista despejada del cielo. Sin internet, sin SIM, sin infraestructura de ningún tipo.</p>
-<h3>2. El enlace de datos por radio</h3>
-<p>La posición GPS sólo es útil si puedes recibirla. Un rastreador fuera de línea necesita una forma de enviarle las coordenadas sin pasar por una red celular. Aquí es donde entra en juego la tecnología de la radio.</p>
-<p>Para ello se utilizan diferentes tecnologías de radio:</p>
+<p><strong>Respuesta corta:</strong> el seguimiento GPS sin conexión tiene dos tareas distintas. Los satélites dan al rastreador su posición, lo que no necesita internet ni SIM. Después, un enlace de radio tiene que hacerte llegar esa posición. Loko hace la segunda tarea con radio LoRa desde el Loko Air hasta un Loko Ground que llevas contigo, y con Bluetooth desde el Ground hasta tu teléfono. El alcance es de más de 20 km en zonas abiertas con línea de visión, y mucho menor entre árboles, colinas y edificios.</p>
+<p>Si estás comparando productos en lugar de aprender cómo funciona, empieza por la <a href="/es/gps-tracker-without-internet/">guía de compra de rastreadores GPS sin conexión</a>.</p>
+<h2>Tarea uno: los satélites dan la posición</h2>
+<p>Un receptor GNSS calcula dónde está a partir de señales con marca de tiempo enviadas por los satélites. Solo escucha y nunca les transmite, así que esta parte no necesita internet, SIM ni red, solo vista del cielo. El Loko Air usa GPS, GLONASS y Galileo, con una precisión de 3,0 m CEP (2,5 m con SBAS) a cielo abierto, según las <a href="/es/specifications/">especificaciones</a>.</p>
+<h2>Tarea dos: un enlace te la hace llegar</h2>
+<p>Una posición solo es útil cuando te llega. Aquí es donde los rastreadores se diferencian, y cada tipo de enlace necesita algo distinto para funcionar:</p>
+<div class="table-wrapper">
 <table>
-<tr><th>Tecnología</th><th>Rango</th><th>Duración de la batería</th><th>Costo Mensual</th><th>Funciona en todas partes</th></tr>
-<tr><td>LoRa P2P</td><td>Hasta 20 km</td><td>Hasta 1 año</td><td>$0</td><td>Sí (no se necesita infraestructura)</td></tr>
-<tr><td>Celular (4G/LTE)</td><td>Ilimitado</td><td>1 a 7 días</td><td>$5–$15</td><td>No (necesita cobertura celular)</td></tr>
-<tr><td>Satélite (Iridium)</td><td>Global</td><td>Días</td><td>$50–$200</td><td>Sí (en cualquier lugar de la Tierra)</td></tr>
-<tr><td>bluetooth</td><td>~100 metros</td><td>Semanas</td><td>$0</td><td>Muy limitado</td></tr>
+<thead><tr><th>Enlace</th><th>Qué necesita para funcionar</th><th>Suscripción</th></tr></thead>
+<tbody>
+<tr><td>Celular (4G/LTE)</td><td>Cobertura móvil donde está el rastreador</td><td>Normalmente</td></tr>
+<tr><td>Satélite</td><td>Vista de cielo abierto</td><td>Sí</td></tr>
+<tr><td>Etiqueta Bluetooth</td><td>Un teléfono de la red del fabricante cerca</td><td>Normalmente ninguna</td></tr>
+<tr><td>LoRaWAN</td><td>Una pasarela al alcance, con alimentación e internet</td><td>Depende de la red</td></tr>
+<tr><td>LoRa P2P (Loko)</td><td>Tu Loko Ground dentro del alcance de radio</td><td>Ninguna</td></tr>
+</tbody>
 </table>
-<p>LoRa P2P ocupa la posición óptima para la mayoría de los casos de uso: largo alcance, duración excepcional de la batería, costo continuo cero y operación sin infraestructura.</p>
-<h2>¿Qué es LoRa P2P y por qué permite el seguimiento sin conexión?</h2>
-<p><strong>LoRa</strong> significa Largo Alcance. Es una técnica de modulación de radio, específicamente espectro ensanchado de chirrido (CSS), que codifica datos barriendo continuamente la frecuencia de radio a través de una banda definida. Este patrón de barrido hace que las señales LoRa sean altamente resistentes al ruido y las interferencias, lo que permite decodificarlas incluso cuando la señal recibida es mucho más débil que el nivel de ruido de fondo.</p>
-<p><strong>LoRa P2P</strong> (peer-to-peer) significa que el rastreador se comunica directamente con su receptor sin ninguna infraestructura: sin puerta de enlace, sin servidor, sin red. El rastreador Loko GPS envía su posición directamente al receptor Loko Ground conectado a su teléfono. Loko Ground decodifica la señal de radio y envía las coordenadas a la aplicación Loko.</p>
-<p>La ruta de datos completa es:</p>
+</div>
+<h2>Una actualización de Loko, paso a paso</h2>
 <ol>
-<li>Satélites GPS → Rastreador Loko (cálculo de posición)</li>
-<li>Rastreador Loko → receptor Loko Ground (a través de radio LoRa, hasta 20km)</li>
-<li>Loko Ground → Aplicación Loko en su teléfono (a través de Bluetooth)</li>
+<li>El Air se despierta con el intervalo de actualización que hayas configurado.</li>
+<li>Obtiene una posición de los satélites.</li>
+<li>Si no consigue posición en 60 segundos, usa su última posición conocida.</li>
+<li>Envía la posición por radio LoRa, en la frecuencia que hayas configurado para tu región (consulta la <a href="/lora-frequency/">guía de frecuencias LoRa</a>).</li>
+<li>El Loko Ground, dentro del alcance de radio, la recibe.</li>
+<li>El Ground la pasa a la app Loko de tu teléfono por Bluetooth.</li>
+<li>La app muestra la posición con la hora en que llegó, y el Air vuelve a dormir.</li>
 </ol>
-<p>Sin torre de telefonía móvil. Sin servidor en la nube. Sin internet. Los datos de ubicación nunca salen de este circuito privado.</p>
-<h2>Por qué LoRa alcanza el rango 20km con una batería de 1 año</h2>
-<p>Las dos ventajas clave de LoRa (alcance y eficiencia) provienen de la misma fuente: la modulación de espectro ensanchado chirp distribuye la energía de la señal en un amplio ancho de banda, lo que la hace extremadamente robusta a niveles de potencia muy bajos.</p>
-<h3>Rango</h3>
-<p>Una potencia de transmisión típica de LoRa de 14 a 22 dBm (25 a 160 mW) puede alcanzar 20km en terreno abierto. Una radio celular que transmite a una potencia similar apenas cubre unos cientos de metros hasta la torre más cercana. La diferencia es la modulación: el espectro ensanchado de LoRa codifica cada bit en miles de chips, lo que le da al receptor suficiente ganancia de procesamiento de señal para extraer datos de una señal que parece ser puro ruido para los receptores convencionales.</p>
-<h3>Duración de la batería</h3>
-<p>Las transmisiones LoRa son extremadamente cortas: normalmente entre 50 y 500 milisegundos por paquete. Entre transmisiones, el chip de radio consume casi cero corriente (modo de suspensión). En un intervalo de actualización de 60 segundos, la radio está activa menos del 0,5% del tiempo. Este ciclo de trabajo, combinado con una batería 200 mAh, produce hasta 1 año de funcionamiento para Loko. Un módem celular que mantiene una conexión continua agota la misma batería en horas.</p>
-<h2>Implicaciones prácticas: ¿Quién necesita un rastreador GPS sin conexión?</h2>
-<p>Los rastreadores GPS sin conexión no son la herramienta adecuada para cada situación. Son la herramienta adecuada cuando:</p>
+<p>En ningún paso intervienen SIM, red móvil ni suscripción.</p>
+<p>El enlace es unidireccional: el Air envía y el Ground solo escucha. El Ground no confirma cada posición, así que si una se pierde por el camino, no se vuelve a enviar. La siguiente posición llega en la próxima actualización.</p>
+<h2>Qué deben compartir el Air y el Ground</h2>
+<p>Para que el Ground reciba las posiciones de un Air, ambos necesitan la misma frecuencia, el mismo ID2 y la misma clave de cifrado. El ID1 es distinto: es el identificador único de cada Loko Air, así que cada rastreador de un mismo Ground conserva su propio ID. Si nunca llegan posiciones, comprueba primero que esos tres ajustes coinciden.</p>
+<h2>Por qué LoRa llega lejos</h2>
+<p>LoRa usa espectro ensanchado por chirp: reparte cada bit en un barrido de frecuencias, de modo que un receptor puede distinguir una señal mucho más débil que el ruido de fondo. Eso es lo que le da largo alcance con poca potencia. Loko sale de fábrica con una potencia de transmisión de 8 dBm. Aun así, el alcance depende sobre todo de la línea de visión: los árboles, colinas y edificios entre el Air y el Ground lo reducen mucho, y elevar el Ground ayuda más que cualquier otra cosa.</p>
+<h2>Batería: el intervalo decide</h2>
+<p>El Air duerme entre actualizaciones y se despierta para obtener una posición y enviarla. Por eso la autonomía depende del intervalo de actualización: unas 2 horas con un intervalo de 1 segundo y hasta 12 meses con intervalos largos. Consulta la <a href="/es/battery-life/">duración de la batería</a> para saber por qué.</p>
+<h2>Lo que el seguimiento sin conexión no te da</h2>
 <ul>
-<li><strong>Operas fuera de la cobertura celular</strong> — bosques, montañas, tierras de cultivo, áreas silvestres remotas</li>
-<li><strong>Quieres cero costos continuos</strong> - sin suscripción, nunca</li>
-<li><strong>La duración de la batería importa</strong> - meses o años, no días</li>
-<li><strong>La privacidad importa</strong> — tus datos de seguimiento nunca pasan por un servidor de terceros</li>
-<li><strong>Necesitas redundancia</strong> — un rastreador de respaldo que funciona cuando tu teléfono no tiene señal</li>
+<li><strong>Consultar desde lejos:</strong> fuera del alcance de radio del Ground solo ves la última posición recibida, con su hora de llegada, pero sin aviso de que es antigua.</li>
+<li><strong>Funciones de seguridad:</strong> Loko no tiene SOS ni mensajería.</li>
+<li><strong>Agua:</strong> Loko no es resistente al agua; solo lluvia ligera.</li>
+<li><strong>Protección antirrobo:</strong> Loko no es un sistema antirrobo.</li>
 </ul>
-<p>Casos de uso comunes para Loko: perros de caza y perros de trabajo, equipos agrícolas, drones, botes y kayaks en áreas remotas, seguridad personal en expediciones de senderismo y escalada, y activos de alto valor almacenados en lugares sin cobertura celular.</p>
-<h2>Limitaciones del seguimiento GPS sin conexión</h2>
-<p>Comprender lo que los rastreadores fuera de línea no pueden hacer es tan importante como saber qué pueden hacer:</p>
-<ul>
-<li><strong>El alcance es finito.</strong> 20km es el máximo en condiciones ideales. Los densos bosques y montañas reducen esto. Si el activo se mueve más allá del alcance de la radio, se pierde la señal.</li>
-<li><strong>Sin acceso a la nube en tiempo real.</strong> El rastreador informa a su receptor Loko Ground, no a un servidor. Si desea ver la ubicación desde 500km de distancia, LoRa P2P no puede proporcionarlo. (Para acceso multipunto, LoRaWAN con una puerta de enlace puede ampliar el alcance).</li>
-<li><strong>Depende de la línea de visión.</strong> Como todas las radios, LoRa funciona mejor con un camino despejado entre el transmisor y el receptor. El terreno y los edificios reducen el alcance.</li>
-</ul>
+<p>Loko también tiene un modo LoRaWAN para usar con pasarelas; consulta la <a href="/es/lorawan/">guía de LoRaWAN</a>.</p>
+<h2>Preguntas frecuentes</h2>
+<h3>¿El GPS necesita internet o una SIM?</h3>
+<p>No. Un receptor GPS solo escucha a los satélites, así que calcular una posición no necesita internet, SIM ni red. Lo que necesita un enlace es hacerte llegar esa posición.</p>
+<h3>¿Hasta dónde llega Loko sin cobertura móvil?</h3>
+<p>Más de 20 km en zonas abiertas con línea de visión entre el Loko Air y el Loko Ground, y mucho menos entre árboles, colinas y edificios.</p>
+<h3>¿Qué pasa cuando el rastreador no ve el cielo?</h3>
+<p>Si el Air no consigue posición en 60 segundos, vuelve a enviar su última posición conocida. La app muestra la hora en que llegó cada posición, así que compruébala.</p>
+<h3>¿Qué pasa cuando el rastreador está fuera de alcance?</h3>
+<p>La app Loko conserva la última posición recibida, con la hora en que llegó, pero no avisa de que es antigua. El Air sigue registrando hasta 3.100 posiciones, que puedes leer después por USB.</p>
+<h3>¿Se vuelve a enviar una posición perdida?</h3>
+<p>No. El enlace de radio es unidireccional: el Ground no confirma las posiciones, así que una perdida no se reenvía. La siguiente posición llega en la próxima actualización.</p>
+<h3>¿Puedo ver el rastreador desde casa?</h3>
+<p>No con el enlace de radio directo: tienes que estar dentro del alcance de radio de tu Ground. Loko también tiene un modo LoRaWAN para usar con pasarelas; consulta la guía de LoRaWAN.</p>
 </div>
 </article>
 <div class="product-cta">
 <p class="product-cta-heading">El rastreador GPS sin conexión</p>
 <div class="product-cta-links">
-<a class="product-cta-link primary" href="/es/lora-gps-tracker/">Ver el rastreador Loko GPS</a>
-<a class="product-cta-link" href="/es/no-monthly-fee/">Sin detalles de tarifa mensual</a>
-<a class="product-cta-link" href="/es/battery-life/">Comparación de duración de la batería</a>
+<a class="product-cta-link primary" href="/es/gps-tracker-without-internet/">Comparar el rastreador GPS sin conexión</a>
+<a class="product-cta-link" href="/es/no-monthly-fee/">Detalles sin cuota mensual</a>
+<a class="product-cta-link" href="/es/battery-life/">Duración de la batería</a>
 <a class="product-cta-link" href="/es/specifications/">Especificaciones completas</a>
 </div>
 </div>
@@ -128,15 +169,15 @@
 <h3 class="related-posts-heading">Artículos relacionados</h3>
 <div class="related-posts-grid">
 <a class="related-post-card" href="/es/blog/what-are-lora-p2p-and-lorawan/">
-<h3>LoRa P2P vs LoRaWAN: diferencias clave explicadas</h3>
+<h3>LoRa P2P vs LoRaWAN: diferencias clave</h3>
 <span class="rp-cta">Leer más →</span>
 </a>
 <a class="related-post-card" href="/es/blog/lora-lorawan-a-simple-guide/">
-<h3>LoRa y LoRaWAN: una guía sencilla</h3>
+<h3>LoRa y LoRaWAN: guía sencilla</h3>
 <span class="rp-cta">Leer más →</span>
 </a>
 <a class="related-post-card" href="/es/blog/radio-line-of-sight/">
-<h3>Línea de visión de radio: cómo afecta el alcance GPS y LoRa</h3>
+<h3>Línea de visión de radio: cómo afecta al alcance de GPS y LoRa</h3>
 <span class="rp-cta">Leer más →</span>
 </a>
 </div>

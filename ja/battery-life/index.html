@@ -5,7 +5,7 @@
 <link href="/css/partials.css?v=20260906" rel="stylesheet"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=5" name="viewport"/>
-<title>Loko GPSトラッカーのバッテリー寿命：最大1年</title>
+<title>GPSトラッカーのバッテリー寿命：更新間隔ごとのLokoの稼働時間 | nolilab</title>
 <link href="https://fonts.googleapis.com" rel="dns-prefetch"/>
 <link href="https://fonts.gstatic.com" rel="dns-prefetch"/>
 <link href="https://cdnjs.cloudflare.com" rel="dns-prefetch"/>
@@ -18,22 +18,22 @@
 <link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/fa-subset.css" rel="stylesheet"/>
-<meta content="GPS トラッカーのバッテリー寿命を比較します。セルラー トラッカーは 1 ～ 7 日間持続しますが、Loko の LoRa GPS トラッカーは SIM や月額料金なしで最大 1 年間動作します。" name="description"/>
+<meta content="Lokoの200 mAhバッテリーは1秒間隔で約2時間、長い間隔なら最大12か月。更新間隔が稼働時間を決める理由と、実際の稼働時間の測り方を解説します。" name="description"/>
 <meta content="#ffffff" name="theme-color"/>
 <meta content="website" property="og:type"/>
-<meta content="Loko GPSトラッカーのバッテリー寿命：最大1年" property="og:title"/>
-<meta content="GPS トラッカーのバッテリー寿命を比較します。セルラー トラッカーは 1 ～ 7 日間持続しますが、Loko の LoRa GPS トラッカーは SIM や月額料金なしで最大 1 年間動作します。" property="og:description"/>
+<meta content="GPSトラッカーのバッテリー寿命：更新間隔ごとのLokoの稼働時間" property="og:title"/>
+<meta content="Lokoの200 mAhバッテリーは1秒間隔で約2時間、長い間隔なら最大12か月。更新間隔が稼働時間を決める理由と、実際の稼働時間の測り方を解説します。" property="og:description"/>
 <meta content="https://www.nolilab.com/ja/battery-life/" property="og:url"/>
 <meta content="https://www.nolilab.com/images/optimized/loko-gps-tracker-red-transparent.png" property="og:image"/>
-<meta content="GPS Tracker Battery Life Comparison" property="og:image:alt"/>
+<meta content="GPSトラッカーのバッテリー寿命" property="og:image:alt"/>
 <meta content="nolilab" property="og:site_name"/>
 <meta content="ja_JP" property="og:locale"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Loko GPSトラッカーのバッテリー寿命：最大1年" name="twitter:title"/>
-<meta content="GPS トラッカーのバッテリー寿命を比較します。セルラー トラッカーは 1 ～ 7 日間持続しますが、Loko の LoRa GPS トラッカーは SIM や月額料金なしで最大 1 年間動作します。" name="twitter:description"/>
+<meta content="GPSトラッカーのバッテリー寿命：更新間隔ごとのLokoの稼働時間" name="twitter:title"/>
+<meta content="Lokoの200 mAhバッテリーは1秒間隔で約2時間、長い間隔なら最大12か月。更新間隔が稼働時間を決める理由と、実際の稼働時間の測り方を解説します。" name="twitter:description"/>
 <meta content="https://www.nolilab.com/images/optimized/loko-gps-tracker-red-transparent.png" name="twitter:image"/>
 <meta content="@nolilab" name="twitter:site"/>
-<meta content="GPS tracker battery life, longest battery GPS tracker, GPS tracker 1 year battery, LoRa GPS battery comparison" name="keywords"/>
+<meta content="GPS tracker battery life, GPS tracker update interval, LoRa GPS tracker battery" name="keywords"/>
 <meta content="nolilab" name="author"/>
 <meta content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" name="robots"/>
 <link href="https://www.nolilab.com/ja/battery-life/" rel="canonical"/>
@@ -44,70 +44,81 @@
 <link href="https://www.nolilab.com/ru/battery-life/" hreflang="ru" rel="alternate"/>
 <link href="https://www.nolilab.com/zh/battery-life/" hreflang="zh" rel="alternate"/>
 <link href="https://www.nolilab.com/battery-life/" hreflang="x-default" rel="alternate"/>
-<script type="application/ld+json">{
+
+
+
+
+
+
+
+<script type="application/ld+json">
+{
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "ほとんどの GPS トラッカーのバッテリー寿命がこれほど短いのはなぜですか?",
+      "name": "Lokoのバッテリーはどれくらい持ちますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ほとんどの GPS トラッカーは、セルラー (4G/LTE) 無線を使用して位置データを送信します。セルラー モデムは、アクティブな送信中に 200 ～ 500 ミリアンペアを消費します。これは、小型バッテリーを急速に消耗させる膨大な電流です。積極的なスリープ モードであっても、セルラーが定期的にウェイクアップするため、ポケットサイズのデバイスでは数週間のバッテリー寿命は不可能です。"
+        "text": "更新間隔によります。200 mAhのバッテリーは1秒間隔で約2時間、長い間隔なら最大12か月持ちます。その間は設定次第なので、使い方に合わせて測定してください。"
       }
     },
     {
       "@type": "Question",
-      "name": "Loko はどのようにして最長 1 年のバッテリー寿命を実現しているのですか?",
+      "name": "なぜ更新間隔がそれほど重要なのですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Loko は、携帯電話の代わりに LoRa 無線を使用します。 LoRa は、携帯電話の 200 ～ 500 mA と比較して、わずか 20 ～ 40 ミリアンペアのピークで送信します。送信電流はおよそ 10 分の 1 です。送信間の消費電力が 1 マイクロアンペア未満のディープ スリープ モードと組み合わせることで、Loko の合計平均電流消費量は、どのセルラー トラッカーよりも劇的に低くなります。その結果、小型の充電式バッテリーで最長 1 年間使用できます。"
+        "text": "更新のたびにGPSと無線が起動し、数十ミリアンペアを消費します。一方、スリープ時は10マイクロアンペア未満です。頻繁に更新するとトラッカーはほぼ起動したままになり、長い間隔ならほぼスリープしたままになります。"
       }
     },
     {
       "@type": "Question",
-      "name": "Loko GPS Air はどのくらいの頻度で充電する必要がありますか?",
+      "name": "充電にはどれくらいかかりますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "通常のアップデート間隔では、Loko Air はおよそ月に 1 回再充電する必要があります。毎日または毎週の充電が必要なセルラー トラッカーと比較すると、これは使いやすさの根本的な違いです。特に、犬の首輪、農場の車両、またはリモートで展開されたセンサーなど、トラッカーに頻繁にアクセスすることが不便な展開の場合に当てはまります。"
+        "text": "USB-Cで約60分です。"
       }
     },
     {
       "@type": "Question",
-      "name": "Loko のバッテリー寿命をさらに延ばすことはできますか?",
+      "name": "Loko Groundも同じバッテリーを使いますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。オープンソース ファームウェアを使用すると、GPS アップデートの間隔を長く設定できます。たとえば、30 秒ごとではなく 5 分ごとに送信すると、バッテリー寿命が数か月の領域に劇的に延長されます。更新頻度とバッテリー寿命の間のこのトレードオフは、完全にユーザーの制御下にあります。"
+        "text": "いいえ。Loko Groundは18650バッテリーで動作します（別売）。"
       }
     },
     {
       "@type": "Question",
-      "name": "寒さは GPS トラッカーのバッテリー寿命に影響しますか?",
+      "name": "長時間の外出中にバッテリーが切れるとどうなりますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。リチウム電池の容量は低温では減少します。0℃では約 20 ～ 30%、-20℃以下では 50% 以上減少すると予想されます。これは、すべての GPS トラッカーに同様に影響します。寒い天候で使用する場合は、トラッカーをできるだけ体温に近づけてください (アクティブにトラッキングしていないときはジャケットのポケットに入れるなど)。"
+        "text": "バッテリーが切れるとトラッカーは送信を停止します。Lokoアプリは最後に受信した位置を受信時刻とともに保持しますが、古い位置であることは警告しないため、時刻を確認してください。"
       }
     }
   ]
-}</script>
-<script type="application/ld+json">{
+}
+</script>
+<script type="application/ld+json">
+{
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "name": "家",
+      "name": "ホーム",
       "item": "https://www.nolilab.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "GPS トラッカーのバッテリー寿命の比較",
+      "name": "GPSトラッカーのバッテリー寿命",
       "item": "https://www.nolilab.com/battery-life/"
     }
   ]
-}</script>
+}
+</script>
 <style>
   :root {
     --bg-primary: #ffffff;
@@ -231,203 +242,127 @@
   }
 </style>
 <script defer="" src="/js/layout.js?v=20261110"></script>
+
+
+
+
+
 </head>
 <body>
 <div id="site-header"></div>
 <main>
-<!-- Hero -->
 <div class="page-hero">
 <div class="container">
-<h1>Loko GPS トラッカーのバッテリー寿命: 1 年間のオフライン LoRa トラッキング</h1>
-<p class="subtitle">Loko GPS トラッカーの持続期間が最大 1 年であるのに対し、セルラー GPS トラッカーの持続期間は通常 1 ～ 7 日である理由。</p>
-<p>GPS トラッカーのバッテリー寿命を比較する場合、有益な質問はバッテリーのサイズだけではありません。それは、トラッカーがセルラー データを使用するか、低電力の LoRa 無線を使用するかです。 Loko GPS トラッカーは、オフライン LoRa トラッキング用に構築されているため、SIM カード、携帯電話プラン、月額料金なしで最長 1 年間実行できます。</p>
-<p><strong>携帯電話 GPS トラッカーは 1 ～ 7 日間持続します。</strong> Loko などの LoRa GPS トラッカーは、最長 1 年間持続します。違いは、無線送信機が消費する電力の量という 1 つの要因に帰着します。</p>
-<p>このページでは、GPS トラッカーのバッテリー寿命の背後にある物理学と工学について説明し、実際の比較データを示し、Loko が 14g デバイスで最長 1 年間の寿命をどのように達成するかを正確に説明します。</p>
-<div class="cta-block">
-<p><strong>実際のトラッカーをお探しですか?</strong> バッテリーの計算に入る前に、Loko の LoRa GPS ハードウェア、ソフトウェアのダウンロード、セットアップ フローを参照してください。</p>
-<a class="cta-btn" href="/ja/lora-gps-tracker/">Loko GPS トラッカーを参照 →</a>
+<h1>GPSトラッカーのバッテリー寿命：更新間隔ごとのLokoの稼働時間</h1>
+<p class="subtitle">1秒間隔で約2時間、長い間隔なら最大12か月。その間のほとんどは更新間隔で決まります。</p>
+<p>Loko Airは200 mAhの充電式バッテリーを搭載しています。持続時間は、何よりも位置を送信する頻度に大きく左右されます。このページではその理由を説明し、用途に合った間隔の選び方と、実際の稼働時間の測り方を紹介します。</p>
+<p style="font-size:0.8125rem;">2026年12月2日更新。数値は<a href="/ja/specifications/">Lokoの仕様</a>より。</p>
 </div>
 </div>
-</div>
-<!-- Why battery life varies so much -->
 <div class="content-block">
 <div class="container">
-<h2>トラッカー間でバッテリー寿命が大きく異なる理由</h2>
-<p>GPS トラッカーには、GPS 受信機チップと無線送信機という 2 つの主な電力消費者があります。このうち、無線送信機が総電力消費量の大部分を占めます。</p>
-<p>GPS チップ自体は比較的効率的です。最新のマルチコンステレーション受信機は、アクティブな位置計算中に約 15 ～ 30mA を消費し、測定と測定の間にマイクロアンペア レベルのスリープ電流に低下する可能性があります。 GPS だけでは問題ありません。</p>
-<p>問題は、GPS 修正が計算された後に何が起こるかです。座標を携帯電話に送信する必要があります。そして、その送信用の無線技術の選択が、他のどの要素よりもバッテリー寿命を決定します。</p>
-<p><strong>セルラー (4G/LTE) 伝送:</strong></p>
-<ul>
-<li>携帯電話ネットワークに接続する必要があり、ハンドシェイクと認証が必要です</li>
-<li>アクティブな送信中の一般的な電流引き込み: <strong>200 ～ 500 ミリアンペア (mA)</strong></li>
-<li>ローエンド (200mA) であっても、セルラー モデムは 200 個の一般的な LED を同時に動作させるのと同じくらいの電流を消費します。</li>
-<li>各接続サイクル (ウェイク、接続、認証、送信、切断) には数秒間の大電流がかかります。</li>
-<li>頻繁な更新 (30 秒ごと) により、小さなバッテリーは 1 ～ 3 日で消耗します。</li>
-</ul>
-<p><strong>LoRa 無線送信:</strong></p>
-<ul>
-<li>ネットワーク接続は必要ありません。トランシーバーのような直接ブロードキャストです。</li>
-<li>送信時の一般的な電流引き込み: <strong>20 ～ 40 ミリアンペア (mA)</strong></li>
-<li>送信間のスリープ電流: <strong>1 マイクロアンペア (μA) 未満</strong> — 事実上ゼロ</li>
-<li>各送信には数秒ではなくミリ秒かかります</li>
-<li>電力バジェットはセルラー方式よりも 10 ～ 25 倍効率的です</li>
-</ul>
-<p>これは小さな違いではありません。それは1桁から2桁の差です。そしてそれはバッテリー寿命に直接関係します。</p>
-</div>
-</div>
-<!-- Battery comparison table -->
-<div class="content-block">
-<div class="container">
-<h2>GPS トラッカーのバッテリー寿命の比較</h2>
+<h2>Lokoのバッテリー概要</h2>
+<div style="overflow-x:auto;">
 <table class="compare-table">
-<thead>
-<tr>
-<th>トラッカー</th>
-<th>バッテリー寿命</th>
-<th>無線技術</th>
-<th>年間料金</th>
-<th>月額料金</th>
-</tr>
-</thead>
 <tbody>
-<tr class="highlight-row">
-<td>Loko Air (nolilab)</td>
-<td>1年まで</td>
-<td>LoRa (LPWAN)</td>
-<td>~12</td>
-<td>$0</td>
-</tr>
-<tr>
-<td>トラクティブドッグLTE</td>
-<td>2～7日</td>
-<td>4G LTEセルラー</td>
-<td>52～180</td>
-<td>$9.99</td>
-</tr>
-<tr>
-<td>ガーミン アルファ TT15 ミニ</td>
-<td>~20 時間 (アクティブ)</td>
-<td>MURS VHF ラジオ</td>
-<td>~180</td>
-<td>$0</td>
-</tr>
-<tr>
-<td>アップル AirTag*</td>
-<td>～12ヶ月</td>
-<td>Bluetooth BLE</td>
-<td>~1 (バッテリー交換)</td>
-<td>$0</td>
-</tr>
-<tr>
-<td>タイルメイト*</td>
-<td>～36か月</td>
-<td>Bluetooth BLE</td>
-<td>~0.3 (バッテリー交換)</td>
-<td>$0 / $3</td>
-</tr>
-<tr>
-<td>ガーミン インリーチ ミニ 2</td>
-<td>14 日間 (1 分間のトラック)</td>
-<td>イリジウム衛星</td>
-<td>~26</td>
-<td>$15–$65</td>
-</tr>
+<tr><td>バッテリー</td><td>200 mAhリチウムイオン、充電式</td></tr>
+<tr><td>1秒間隔での稼働時間</td><td>約2時間</td></tr>
+<tr><td>長い間隔での稼働時間</td><td>最大12か月</td></tr>
+<tr><td>充電</td><td>USB-C、約60分</td></tr>
+<tr><td>Loko Groundの電源</td><td>18650バッテリー（別売）</td></tr>
 </tbody>
 </table>
-<p>*AirTag および Tile Mate は Bluetooth ビーコンを使用します。これらは GPS トラッカーではなく、近くの電話に依存しないリアルタイムの位置情報機能を備えていません。バッテリー寿命が長いのは Bluetooth の消費電力が非常に低いことを反映していますが、遠隔地では追跡できません。</p>
-<p>Garmin inReach Mini 2 はイリジウム衛星通信を使用しており、世界中をカバーしますが、月額 15 ～ 65 ドルのサブスクリプションと追跡モードで 2 週間のバッテリーが必要です。</p>
-<p><strong>真のリアルタイム GPS トラッカーの中でも、Loko の最大 1 年間のバッテリー寿命は、この価格とサイズの点では比類のないものです。</strong></p>
 </div>
 </div>
-<!-- The math: cellular vs LoRa power -->
+</div>
 <div class="content-block">
 <div class="container">
-<h2>計算: セルラーと LoRa の消費電力</h2>
-<p>この比較に具体的な数字を入れてみましょう。これらの数値は、トラッカー ハードウェアからの典型的な実世界の測定値に基づいています。</p>
-<div class="power-callout">
-<p><strong>携帯電話 GPS トラッカー、30 秒ごとに更新:</strong><br/>
-      GPS 取得: ~20mA × 3 秒 = 0.0167 mAh<br/>
-      携帯電話接続 + 送信: ~300mA × 5 秒 = 0.417 mAh<br/>
-      サイクル間のスリープ: ~0.1mA × 22 秒 = 0.00061 mAh<br/>
-<strong>30 秒サイクルあたり: ~0.43 mAh | 1 日あたり: ~51.8 mAh</strong><br/>
-      200mAh バッテリーの場合: 約 3.9 日</p>
+<h2>更新間隔が稼働時間を決める理由</h2>
+<p>更新と更新の間、トラッカーはほとんどスリープしています。更新のたびに起動してGPSで位置を取得し、無線で送信します。公開されている消費電流を見ると、状態ごとの差がよくわかります。</p>
+<div style="overflow-x:auto;">
+<table class="compare-table">
+<thead><tr><th>状態</th><th>電流</th></tr></thead>
+<tbody>
+<tr><td>スリープ</td><td>10 µA未満</td></tr>
+<tr><td>GPS動作中</td><td>約35 mA</td></tr>
+<tr><td>LoRa受信</td><td>約15 mA</td></tr>
+<tr><td>LoRa送信（22 dBm、最大）</td><td>約100 mA</td></tr>
+</tbody>
+</table>
 </div>
-<div class="power-callout">
-<p><strong>Loko LoRa GPS トラッカー、30 秒ごとに更新:</strong><br/>
-      GPS 取得: ~20mA × 3 秒 = 0.0167 mAh<br/>
-      LoRa 送信: ~35mA × 0.1 秒 = 0.001 mAh<br/>
-      サイクル間のディープスリープ: ~0.001mA × 26.9 秒 = 0.0000075 mAh<br/>
-<strong>30 秒サイクルあたり: ~0.018 mAh | 1 日あたり: ~2.15 mAh</strong><br/>
-      200mAh バッテリーの場合: 約 93 日</p>
-</div>
-<p>数字がすべてを物語っています。同じ更新間隔と同様のバッテリー容量の場合、LoRa トラッカーは約 <strong>24倍長い</strong> 携帯電話トラッカーよりも。これは特殊なケースではなく、電波物理学の基本的な結果です。</p>
-<p>実際には、Loko のバッテリー容量は 14g 未満のサイズに最適化されており、総容量が制限されます。実際の更新間隔 (ユースケースによって異なります) では、Loko は一貫して最大 1 年を達成します。</p>
+<p>動作中はスリープ時の数千倍の電流を消費します。1秒間隔ではトラッカーはほとんどスリープしないため、バッテリーは数時間で切れます。長い間隔ではほぼ常にスリープしているため、数か月持つこともあります。Lokoの出荷時の送信出力は8 dBmで、上の表の最大22 dBmより低く設定されています。</p>
+<p>Airが位置を取得できない場合、最大60秒間試し続けた後、最後に取得した位置を送信します。そのため、空がよく見えない場所のトラッカーは起動している時間が長くなります。</p>
 </div>
 </div>
-<!-- How Loko achieves up to 1 year -->
 <div class="content-block">
 <div class="container">
-<h2>Loko が最長 1 年のバッテリー寿命を実現する仕組み</h2>
-<p>Loko の並外れたバッテリー寿命は、いくつかのエンジニアリング上の決定が連携して実現された結果です。</p>
-<ul>
-<li><strong>核となる LoRa 無線:</strong> セルラーではなく LoRa を選択するという基本的な選択が、効率向上の大部分を担っています。携帯電話のピーク送信電流が 200 ～ 500mA であるのに対し、20 ～ 40mA では、各送信にかかるエネルギーは数分の 1 で済みます。</li>
-<li><strong>最適化されたディープスリープファームウェア:</strong> Loko Air は時間の大部分をディープ スリープに費やし、消費電力は 1 マイクロアンペア未満です。マイクロコントローラー、GPS チップ、および LoRa 無線機はすべて、更新サイクルの間に最低電力状態に入ります。スリープ電流 1μA は、1mAh のバッテリー容量で 1,000 時間のスリープを意味します。</li>
-<li><strong>効率的な GPS 取得:</strong> Loko は、可能な限り支援 GPS を使用するように構成されており、最初の修正にかかる時間を短縮し、GPS チップが高出力取得モードで費やす時間を短縮します。 3 つの衛星コンステレーション (GPS + GLONASS + Galileo) をすべて使用すると、衛星のオーバーヘッドが増加し、修正が高速化されます。</li>
-<li><strong>適応型更新レート:</strong> オープンソース ファームウェアは、トラッカーが (加速度計を介して) 静止していることを検出したときに更新頻度を減らすように構成でき、実際にはバッテリー寿命をさらに延長できます。</li>
-<li><strong>クラウドキープアライブなし:</strong> 携帯電話トラッカーは、何も変更されていない場合でも、接続状態を維持するためにクラウド サーバーに定期的に ping を実行する必要があります。 Loko の P2P 無線アーキテクチャでは、そのようなキープアライブは必要ありません。送信は座標パケットのみです。</li>
-</ul>
+<h2>用途に合わせて間隔を選ぶ</h2>
+<div style="overflow-x:auto;">
+<table class="compare-table">
+<thead><tr><th>用途</th><th>間隔</th><th>目安</th></tr></thead>
+<tbody>
+<tr><td>動いている犬やドローンの飛行をリアルタイムで追う</td><td>秒単位</td><td>稼働時間は数時間。使うたびに充電</td></tr>
+<tr><td>日中に動物や機材の位置を確認する</td><td>分単位</td><td>稼働時間は長め。自分の設定で測定を</td></tr>
+<tr><td>長期間置いたままの機材</td><td>時間単位</td><td>長い側、最大12か月</td></tr>
+</tbody>
+</table>
 </div>
 </div>
-<!-- Tips to extend any GPS tracker battery -->
+</div>
 <div class="content-block">
 <div class="container">
-<h2>GPS トラッカーのバッテリー寿命を延ばすためのヒント</h2>
-<p>使用するトラッカーに関係なく、次のことを実践するとバッテリー寿命を最大限に延ばすことができます。</p>
-<ul>
-<li><strong>更新頻度を減らす:</strong> 30 秒ごとではなく 5 分ごとに更新すると、バッテリーの使用量が大幅に減ります。ゆっくりと移動する資産 (家畜、保管機器) の場合、多くの場合、低い更新レートで完全に適切です。</li>
-<li><strong>モーショントリガーアップデートを使用します。</strong> 多くのトラッカーは、動きが検出された場合にのみ高頻度更新をアクティブにすることをサポートしています。これは、駐車中の車両や保管されている機器を追跡するのに最適です。</li>
-<li><strong>GPS の修正時間を最適化します。</strong> 複数の衛星コンステレーション (GPS + GLONASS + Galileo) をサポートするトラッカーを使用すると、修正が速くなり、GPS チップをフルパワーで使用する時間が短縮されます。</li>
-<li><strong>極端な温度を避けてください。</strong> リチウム電池は低温では著しく容量が減少します。特に保管中は、トラッカーを可能な限り適度な温度に保ちます。</li>
-<li><strong>導入前に完全に充電してください。</strong> 100% で長時間の展開を開始することは明らかですが、言及する価値があります。部分的な充電は数週間に渡って急速に増加します。</li>
-<li><strong>特に Loko の場合:</strong> 使用事例に合わせてファームウェアの更新間隔を調整します。動きの遅いアセットの場合は、2 ～ 5 分ごとに更新することで、バッテリー寿命が数か月の領域に延長されます。</li>
-</ul>
+<h2>実際の稼働時間を測る</h2>
+<ol>
+<li>Airをフル充電します。</li>
+<li>使う予定の間隔に設定します。</li>
+<li>実際に使う場所に、同じくらい空が見える状態で置きます。</li>
+<li>位置が届かなくなった時刻を記録します。</li>
+<li>コンフィギュレーターでUSB経由で本体のログを読み、最後に記録された位置を確認します。Airは最大3,100件の位置を保存します。</li>
+</ol>
 </div>
 </div>
-<!-- FAQ -->
 <div class="content-block">
 <div class="container">
-<h2>GPS トラッカーのバッテリー寿命: FAQ</h2>
+<h2>他のトラッカーとの比較</h2>
+<p>バッテリーの数値は、同じ更新頻度でなければ比較できません。日数や週数で表示されているトラッカーは、長い間隔や省電力ゾーン、低消費電力モードを前提にしている場合があります。比較するときは、実際に使う間隔での各メーカーの数値を確認してください。</p>
+</div>
+</div>
+<div class="content-block">
+<div class="container">
+<h2>関連するLokoガイド</h2>
+<p><a href="/ja/specifications/">Lokoの仕様</a>、<a href="/ja/lora-gps-tracker/">LoRa GPSトラッカーガイド</a>、<a href="/ja/setup-guides/">セットアップガイド</a>もご覧ください。</p>
+</div>
+</div>
+<div class="content-block">
+<div class="container">
+<h2>よくある質問</h2>
 <div class="faq-item">
-<h3>ほとんどの GPS トラッカーのバッテリー寿命がこれほど短いのはなぜですか?</h3>
-<p>ほとんどの GPS トラッカーは、セルラー (4G/LTE) 無線を使用して位置データを送信します。セルラー モデムは、アクティブな送信中に 200 ～ 500 ミリアンペアを消費します。これは、小型バッテリーを急速に消耗させる膨大な電流です。積極的なスリープ モードであっても、セルラーが定期的にウェイクアップするため、ポケットサイズのデバイスでは数週間のバッテリー寿命は不可能です。</p>
+<h3>Lokoのバッテリーはどれくらい持ちますか？</h3>
+<p>更新間隔によります。200 mAhのバッテリーは1秒間隔で約2時間、長い間隔なら最大12か月持ちます。その間は設定次第なので、使い方に合わせて測定してください。</p>
 </div>
 <div class="faq-item">
-<h3>Loko はどのようにして最長 1 年のバッテリー寿命を実現しているのですか?</h3>
-<p>Loko は、携帯電話の代わりに LoRa 無線を使用します。 LoRa は、携帯電話の 200 ～ 500 mA と比較して、わずか 20 ～ 40 ミリアンペアのピークで送信します。送信電流はおよそ 10 分の 1 です。送信間の消費電力が 1 マイクロアンペア未満のディープ スリープ モードと組み合わせることで、Loko の合計平均電流消費量は、どのセルラー トラッカーよりも劇的に低くなります。その結果、小型の充電式バッテリーで最長 1 年間使用できます。</p>
+<h3>なぜ更新間隔がそれほど重要なのですか？</h3>
+<p>更新のたびにGPSと無線が起動し、数十ミリアンペアを消費します。一方、スリープ時は10マイクロアンペア未満です。頻繁に更新するとトラッカーはほぼ起動したままになり、長い間隔ならほぼスリープしたままになります。</p>
 </div>
 <div class="faq-item">
-<h3>Loko GPS Air はどのくらいの頻度で充電する必要がありますか?</h3>
-<p>通常のアップデート間隔では、Loko Air はおよそ月に 1 回再充電する必要があります。毎日または毎週の充電が必要なセルラー トラッカーと比較すると、これは使いやすさの根本的な違いです。特に、犬の首輪、農場の車両、またはリモートで展開されたセンサーなど、トラッカーに頻繁にアクセスすることが不便な展開の場合に当てはまります。</p>
+<h3>充電にはどれくらいかかりますか？</h3>
+<p>USB-Cで約60分です。</p>
 </div>
 <div class="faq-item">
-<h3>Loko のバッテリー寿命をさらに延ばすことはできますか?</h3>
-<p>はい。オープンソース ファームウェアを使用すると、GPS アップデートの間隔を長く設定できます。たとえば、30 秒ごとではなく 5 分ごとに送信すると、バッテリー寿命が数か月の領域に劇的に延長されます。更新頻度とバッテリー寿命の間のこのトレードオフは、完全にユーザーの制御下にあります。</p>
+<h3>Loko Groundも同じバッテリーを使いますか？</h3>
+<p>いいえ。Loko Groundは18650バッテリーで動作します（別売）。</p>
 </div>
 <div class="faq-item">
-<h3>寒さは GPS トラッカーのバッテリー寿命に影響しますか?</h3>
-<p>はい。リチウム電池の容量は低温では減少します。0℃では約 20 ～ 30%、-20℃以下では 50% 以上減少すると予想されます。これは、すべての GPS トラッカーに同様に影響します。寒い天候で使用する場合は、トラッカーをできるだけ体温に近づけてください (アクティブにトラッキングしていないときはジャケットのポケットに入れるなど)。</p>
+<h3>長時間の外出中にバッテリーが切れるとどうなりますか？</h3>
+<p>バッテリーが切れるとトラッカーは送信を停止します。Lokoアプリは最後に受信した位置を受信時刻とともに保持しますが、古い位置であることは警告しないため、時刻を確認してください。</p>
 </div>
 </div>
 </div>
-<!-- CTA -->
-<div class="content-block" style="border-bottom: none; padding-bottom: var(--spacing-xl);">
+<div class="content-block" style="border-bottom:0;">
 <div class="container">
 <div class="cta-block">
-<p>充電間隔は最大 1 年です。 14g未満。月額料金ゼロ。 LoRa 無線のおかげで、セルラー トラッカーではできないことを Loko で行うことができます。</p>
-<p><strong>Loko GPS トラッカー: このサイズと価格のリアルタイム GPS トラッカーの中で最長のバッテリー寿命を実現します。</strong></p>
-<p>製品の詳細については、次の URL をご覧ください。 <a href="https://www.nolilab.com" style="color: var(--accent); font-weight: 500;">nolilab.com</a></p>
-<br/>
-<a class="cta-btn" href="/ja/#shop">Loko を購入 →</a>
+<p><strong>Lokoは無線の届く範囲で犬、ドローン、機材を追跡します。SIMも月額料金も不要です。</strong></p>
+<a class="cta-btn" href="/ja/#pricing">Lokoを購入</a>
 </div>
 </div>
 </div>

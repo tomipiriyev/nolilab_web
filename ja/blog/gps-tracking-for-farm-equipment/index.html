@@ -6,7 +6,7 @@
 <link href="/css/blog-article.css?v=20261004b" rel="stylesheet"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>GPS 農機具および車両の追跡</title>
+<title>農機のGPS追跡：選び方とLokoが合う場面 | nolilab</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link crossorigin="" href="https://cdnjs.cloudflare.com" rel="preconnect"/>
@@ -16,7 +16,7 @@
 <link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/fa-subset.css" rel="stylesheet"/>
-<meta content="農機具の GPS 追跡に関する完全ガイド。 LoRa でトラクターと車両を監視 — 携帯電話サービスやサブスクリプション料金は不要です。" name="description"/>
+<meta content="農機用トラッカーは電源と携帯電話の電波で選びます。メーカー価格で選択肢を比較し、トラッカーでは守れないもの、Lokoが合う場面を確認します。" name="description"/>
 <link href="https://www.nolilab.com/ja/blog/gps-tracking-for-farm-equipment/" rel="canonical"/>
 <link href="https://www.nolilab.com/blog/gps-tracking-for-farm-equipment/" hreflang="en" rel="alternate"/>
 <link href="https://www.nolilab.com/es/blog/gps-tracking-for-farm-equipment/" hreflang="es" rel="alternate"/>
@@ -26,14 +26,15 @@
 <link href="https://www.nolilab.com/zh/blog/gps-tracking-for-farm-equipment/" hreflang="zh" rel="alternate"/>
 <link href="https://www.nolilab.com/blog/gps-tracking-for-farm-equipment/" hreflang="x-default" rel="alternate"/>
 <script defer="" src="/js/layout.js?v=20261110"></script>
-<script type="application/ld+json">{
+<script type="application/ld+json">
+{
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "name": "家",
+      "name": "ホーム",
       "item": "https://www.nolilab.com"
     },
     {
@@ -45,67 +46,76 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "GPS 農機具および車両の追跡",
+      "name": "農機のGPS追跡",
       "item": "https://www.nolilab.com/blog/gps-tracking-for-farm-equipment/"
     }
   ]
-}</script>
-<script type="application/ld+json">{
+}
+</script>
+<script type="application/ld+json">
+{
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "農機具用の GPS トラッカーには月々のサブスクリプションが必要ですか?",
+      "name": "農機用GPSトラッカーには月額のサブスクリプションが必要ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "それはテクノロジーによって異なります。 GSM/セルラーベースの GPS トラッカーには、月額データ プラン (通常、デバイスあたり月額 5 ～ 20 ドル) が必要です。 Loko などの LoRa ベースの GPS トラッカーには月額料金がありません。デバイスを一度購入すれば、携帯電話ネットワークを介さずにトラッカーと自分のベース ステーション間で直接通信できます。"
+        "text": "セルラーと衛星のトラッカーは必要です。どこからでも位置を届けるためにネットワークに料金を払うからです。Lokoのようなローカル無線トラッカーは、農場に置いた受信機に位置を直接送るためプランは不要ですが、その受信機の無線範囲内でしか使えません。"
       }
     },
     {
       "@type": "Question",
-      "name": "GPS トラッカーは携帯電話サービスのないファームでも動作できますか?",
+      "name": "GPSトラッカーでトラクターのGPS盗難を防げますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。 LoRa (長距離) GPS トラッカーは、携帯電話ネットワークから完全に独立して動作します。トラッカーと敷地内に設置した基地局との間のプライベート無線リンクを使用します。そのため、GSM 信号が弱いか存在しない遠隔地の農場、畑、農村地域に最適です。"
+        "text": "いいえ。泥棒が持ち去るガイダンス用アンテナや画面はトラッカーではなく、トラクターにトラッカーを付けても守れません。駐機中は外して施錠保管し、PIN機能があれば使い、印を付けてシリアル番号を記録してください。"
       }
     },
     {
       "@type": "Question",
-      "name": "LoRa GPS トラッカーはファームでどこまで動作しますか?",
+      "name": "機械が盗まれたらLokoで通知を受けられますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "開けた農業地帯では、LoRa GPS トラッカーは、最大 15 ～ 20 km 離れたベース ステーションと通信できます。到達範囲は地形、アンテナの高さ、障害物によって異なります。ほとんどの農場運営では、高台 (納屋の屋根またはサイロ) に設置された単一の基地局が敷地全体をカバーします。"
+        "text": "いいえ。Lokoは盗難防止システムではありません。電話もメッセージもせず、Loko Groundの無線範囲内でしか届かないため、農場から運び出された機械はすぐに範囲外になります。"
       }
     },
     {
       "@type": "Question",
-      "name": "GPS で追跡できる農機具は何ですか?",
+      "name": "農場でLokoはどこまで届きますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "トラクター、収穫機、ATV、トレーラー、灌漑ポンプ、発電機、器具など、移動する資産や盗難の可能性のある資産はすべて追跡できます。 Loko のような小型のバッテリー駆動の GPS トラッカーは、電源接続を必要とせずに、ほとんどすべての機器に目立たずに取り付けることができます。"
+        "text": "トラッカーとGroundの間の見通しがよい開けた場所で20 km以上、木々や丘、納屋、建物の多い場所ではずっと短くなります。頼る前に自分の土地で試してください。"
       }
     },
     {
       "@type": "Question",
-      "name": "GPS トラッカーのバッテリーは農機具でどのくらい持続しますか?",
+      "name": "機械10台でLokoの費用はいくらですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "バッテリー寿命はトラッカーとレポート間隔によって異なります。 LoRa ベースの GPS トラッカーは、低消費電力向けに設計されています。Loko GPS トラッカーは、数分ごとに位置を送信する場合、最長 1 年間のバッテリー寿命を実現します。 GSM トラッカーは通常、携帯電話の活動に応じて数日から数週間持続します。"
+        "text": "650ドルです。Air 1台とGround 1台の119ドルのキットに、1台59ドルの追加Airを9台加えた金額で、その後のプラン料金はかかりません。付属しないGround用の18650バッテリーが別途必要です。Ground 1台で最大30台のトラッカーを追跡できます。"
       }
     }
   ]
-}</script>
+}
+</script>
+
+
+
+
+
+
 <link href="/css/blog-covers.css?v=20261004" rel="stylesheet"/>
 <meta property="og:type" content="article"/>
-<meta property="og:title" content="GPS 農機具および車両の追跡"/>
-<meta property="og:description" content="農機具の GPS 追跡に関する完全ガイド。 LoRa でトラクターと車両を監視 — 携帯電話サービスやサブスクリプション料金は不要です。"/>
+<meta property="og:title" content="農機のGPS追跡：選び方とLokoが合う場面"/>
+<meta property="og:description" content="農機用トラッカーは電源と携帯電話の電波で選びます。メーカー価格で選択肢を比較し、トラッカーでは守れないもの、Lokoが合う場面を確認します。"/>
 <meta property="og:url" content="https://www.nolilab.com/ja/blog/gps-tracking-for-farm-equipment/"/>
 <meta property="og:site_name" content="nolilab"/>
-<meta name="twitter:title" content="GPS 農機具および車両の追跡"/>
-<meta name="twitter:description" content="農機具の GPS 追跡に関する完全ガイド。 LoRa でトラクターと車両を監視 — 携帯電話サービスやサブスクリプション料金は不要です。"/>
+<meta name="twitter:title" content="農機のGPS追跡：選び方とLokoが合う場面"/>
+<meta name="twitter:description" content="農機用トラッカーは電源と携帯電話の電波で選びます。メーカー価格で選択肢を比較し、トラッカーでは守れないもの、Lokoが合う場面を確認します。"/>
 <meta property="og:image" content="https://www.nolilab.com/images/blog-covers/gps-tracking-for-farm-equipment.webp"/>
-<meta property="og:image:alt" content="農機具と車両の GPS 追跡に関する究極のガイド"/>
+<meta property="og:image:alt" content="畑のあちこちに置かれた農機と控えめな地図ピン。"/>
 <meta name="twitter:image" content="https://www.nolilab.com/images/blog-covers/gps-tracking-for-farm-equipment.webp"/>
 <meta name="twitter:card" content="summary_large_image"/>
 </head>
@@ -118,83 +128,85 @@
     </a>
 <div class="article-header">
 <div class="article-meta">
-<span><i class="far fa-calendar"></i> 2025年3月30日</span>
-<span><i class="far fa-user"></i> タムリーカ・ピリエフ</span>
+<span><i class="far fa-calendar"></i> 2025年3月30日 · 2026年11月25日更新</span>
+<span><i class="far fa-user"></i> Tamleykha Piriyev</span>
 </div>
-<h1 class="article-title">農機具と車両の GPS 追跡に関する究極のガイド</h1>
+<h1 class="article-title">農機のGPS追跡：選び方とLokoが合う場面</h1>
 </div>
-<img alt="農機具と車両の GPS 追跡に関する究極のガイド" class="article-image blog-cover-image" width="1200" height="800" loading="eager" decoding="async" src="/images/blog-covers/gps-tracking-for-farm-equipment.webp" srcset="/images/blog-covers/gps-tracking-for-farm-equipment-thumb.webp 600w, /images/blog-covers/gps-tracking-for-farm-equipment.webp 1200w" sizes="(max-width: 800px) 100vw, 800px"/>
+<img alt="畑のあちこちに置かれた農機と控えめな地図ピン。" class="article-image blog-cover-image" width="1200" height="800" loading="eager" decoding="async" src="/images/blog-covers/gps-tracking-for-farm-equipment.webp" srcset="/images/blog-covers/gps-tracking-for-farm-equipment-thumb.webp 600w, /images/blog-covers/gps-tracking-for-farm-equipment.webp 1200w" sizes="(max-width: 800px) 100vw, 800px"/>
 <div class="article-content">
-<p>現代の農業では、生産性を維持するために効率と安全性が求められます。 GPS 追跡テクノロジーにより、農家は設備や車両を監視および管理できるようになり、セキュリティが強化され、業務が合理化され、経費が削減されます。このガイドでは、農業用途に適した GPS トラッカーの種類、適切なシステムの選択方法、セットアップ時に何を期待するかについて説明します。</p>
-<h2>農業において GPS 追跡が重要な理由</h2>
-<p>トラクター、収穫機、灌漑システムなどの農業機械には、多額の設備投資が必要です。単一の機器の損失により、業務が大幅に中断されます。 GPS 追跡により、農家は次のことが可能になります。</p>
+<p><strong>要点：</strong>農機用トラッカーは2つの点で選びます。電源の取り方と、機械を置く場所に携帯電話の電波があるかどうかです。セルラーや衛星のトラッカーはどこからでも機械を確認できますが、料金プランがかかります。Lokoは、農場に置いたLoko Groundの無線範囲内で、駐機中の作業機、トレーラー、ATVを表示します。SIMも料金プランも不要です。盗難防止システムではありません。</p>
+<p style="font-size:0.8125rem;">2026年11月25日更新。SpytecとLandAirSeaの価格は同日に各メーカーのサイトで確認しました。価格は変わるため、購入前に再度ご確認ください。</p>
+<h2>2種類の「農業用GPS」</h2>
+<p>トラクターのGPSガイダンス用アンテナや画面は、圃場で機械を操舵するためのものです。トラッカーではなく、窃盗のよくある標的でもあります。トラクターにトラッカーを付けても、これらは守れません。農村犯罪対策の一般的な助言は、駐機中はガイダンス機器を外して施錠保管し、PIN機能があれば使い、機器に印を付けてシリアル番号を記録することです。</p>
+<p>このガイドの残りはトラッカー、つまり機械の居場所を知らせる機器についてです。</p>
+<h2>電源と電波で選ぶ</h2>
 <ul>
-<li><strong>盗難防止</strong> – 位置を監視し、機器が許可されたゾーンを離れるとアラートをトリガーするジオフェンスを確立します。</li>
-<li><strong>効率の向上</strong> – 燃料使用量、稼働時間、移動パターンを追跡して、リソース利用率を最大化します</li>
-<li><strong>運用コストの削減</strong> – 無駄な行為を検出し、不必要な燃料消費やアイドル時間を最小限に抑えます。</li>
+<li><strong>電源：</strong>配線式のトラッカーは機械のバッテリーで動き、頻繁に位置を送れます。バッテリー式は配線不要で機械間を付け替えられますが、バッテリーを持たせるために送信頻度は少なくなります。</li>
+<li><strong>電波：</strong>セルラートラッカーは携帯電話の電波がある場所でしか位置を送れません。衛星トラッカーには開けた空が必要です。Lokoのようなローカル無線トラッカーは、機械が受信機の範囲内にある必要があります。</li>
 </ul>
-<p>適切な GPS ソリューションの選択は、接続の可用性、運用コスト、および既存のファーム管理システムとの統合互換性によって決まります。</p>
-<h2>農機具用 GPS トラッカーの種類</h2>
-<h3>1. GSM ベースの GPS トラッカー</h3>
-<p>市販の GPS トラッカーは通常、GSM ネットワークを使用して位置データを基地局に中継します。 GSM ベースのシステムは人口密集地域では機能しますが、次の理由から農場では問題があることが判明しています。</p>
+<h2>選択肢とメーカー価格</h2>
+<div class="table-wrapper">
+<table>
+<thead><tr><th>トラッカー</th><th>位置の送り方</th><th>価格</th></tr></thead>
+<tbody>
+<tr><td>Spytec Atlas XL（バッテリー式、配線不要）</td><td>携帯電話網。電波が必要</td><td>プラン加入で本体無料。年間プランで月17.95ドル、月ごとなら24.95ドル</td></tr>
+<tr><td>LandAirSea 54（バッテリー式。配線用ケーブルは別売）</td><td>携帯電話網。電波が必要</td><td>セール価格29.95ドル（通常39.95ドル）、プランは月19.95ドルから</td></tr>
+
+<tr><td>Loko</td><td>LoRa無線で自分のLoko Groundへ、その後Bluetoothでスマートフォンへ</td><td>Air 1台とGround 1台で119ドル、追加のAirは1台59ドル。プランなし</td></tr>
+</tbody>
+</table>
+</div>
+<h2>農機でLokoが合う場面</h2>
 <ul>
-<li><strong>限られたネットワーク範囲</strong> – 遠隔地の農場では、適切な GSM 信号強度が不足していることがよくあります</li>
-<li><strong>継続的なコスト</strong> – 毎月の携帯電話ネットワークのサブスクリプションにより長期的な出費が増加する</li>
+<li>農場のあちこちに<strong>駐機している作業機やトレーラー</strong>がどこに置かれたかを確認。</li>
+<li>敷地内を移動する<strong>ATVや作業車</strong>。</li>
+<li><strong>多数の機械を1画面で：</strong>Ground 1台で最大30台のトラッカーを追跡でき、1台ごとのプランは不要。</li>
 </ul>
-<p>GSM トラッカーは、リアルタイムの追跡とクラウド ソフトウェアの統合を提供しますが、多くの地方での運用には不足しているセルラー インフラストラクチャに依存しています。</p>
-<h3>2. LoRa および RF ベースの GPS トラッカー</h3>
-<p>長距離 (LoRa) および無線周波数 (RF) GPS トラッカーは、GSM インフラストラクチャから独立して機能するため、農業環境に適しています。これらのシステムは以下を提供します。</p>
+<h3>合わない場面</h3>
 <ul>
-<li><strong>月額料金なし</strong> – 定期的なネットワーク料金なしの単一デバイスの購入</li>
-<li><strong>GSMの独立性</strong> – 携帯電話の通信範囲が不十分または存在しない遠隔地の農場に適しています</li>
-<li><strong>開発者のアクセシビリティ</strong> – オープンソースの LoRa オプションは、カスタマイズされたファーム ソフトウェアと統合されます</li>
+<li><strong>盗難防止：</strong>下記をご覧ください。</li>
+<li><strong>自宅や町から確認する：</strong>Groundの無線範囲を超えると、最後に受信した位置しか表示されません。</li>
+<li><strong>強い雨にさらされる場所：</strong>Lokoは防水ではない（小雨程度まで）ので、雨のかからない場所に取り付けてください。</li>
 </ul>
-<h4>LoRa および RF システムの制限:</h4>
-<ul>
-<li><strong>限られた範囲</strong> – 送信機と受信機は定義された距離内で動作する必要があります (晴天の場合、約 20 km)。</li>
-<li><strong>セットアップ要件</strong> – プラグアンドプレイ GSM ソリューションとは異なり、LoRa および RF システムには専用の受信機ハードウェアが必要です</li>
-</ul>
-<p>遠隔地での農業作業の場合、Loko などの LoRa ベースのトラッカーは、インターネットに依存せずに長距離通信を提供します。</p>
-<h2>農場に最適な GPS トラッカーを選択する方法</h2>
-<p>すべての農業作業に適合する単一の GPS ソリューションはありません。正しい選択は、次の 4 つの重要な要素によって決まります。</p>
-<ul>
-<li><strong>携帯電話のカバー範囲</strong> – フィールドに一貫した LTE/4G 信号がある場合、GSM トラッカーは管理するインフラストラクチャなしでインスタント クラウド アクセスを提供します。カバレッジにむらがある場合、またはカバレッジが欠けている場合は、LoRa が信頼できる選択肢です。</li>
-<li><strong>資産数</strong> – LoRa は効率的に拡張できます。1 つのベースステーションで施設全体をカバーし、追加のトラッカーごとにかかる費用はデバイス価格のみで、追加のサブスクリプションは必要ありません。 GSM コストはユニットごとに増加します。</li>
-<li><strong>予算</strong> – GSM トラッカーには継続的なコストがかかります (デバイスあたり月額 5 ～ 20 ドル)。 Loko のような LoRa トラッカーは、定期的な料金なしで 1 回限りの購入です。GSM サブスクリプションと比較して、損益分岐点は通常、最初の 1 年以内に発生します。</li>
-<li><strong>リアルタイム要件</strong> – 電話を介して世界中のどこからでもライブ追跡が必要な場合は、そのまま使用できる GSM の方が便利です。 LoRa は範囲内にローカル ベース ステーションを必要としますが、完全にオフラインでプライベートに動作します。</li>
-</ul>
-<h2>ファームでの GPS トラッキングのセットアップ: 期待されること</h2>
-<p>LoRa ベースの GPS 追跡システムを農場に設置するのは簡単で、専門家による設置は必要ありません。</p>
+<h2>Lokoは盗難防止システムではありません</h2>
+<p>Lokoは電話もメッセージもせず、Groundの無線範囲内でしか届きません。農場から運び出された機械はすぐに範囲外になり、泥棒がトラッカーを見つけて外すこともできます。Lokoにできるのは、自分の土地で機械が最後に確認された場所を、位置の受信時刻とともに表示することです。</p>
+<h2>Lokoのしくみ</h2>
+<p>14 gのLoko AirはGPSで位置を取得し、LoRa無線でLoko Groundに送ります。GroundはBluetoothでスマートフォンのLokoアプリに位置を渡します。Airが60秒以内に測位できない場合は、最後にわかっている位置を送ります。トラッカーが範囲外のとき、アプリは最後の位置を受信時刻とともに保持しますが、古い位置であることは警告しません。Airは最大3,100件の位置を記録し続け、後でUSBで読み出せます。無線周波数は地域に合わせて設定します。<a href="/lora-frequency/">LoRa周波数ガイド</a>をご覧ください。</p>
+<p>バッテリー寿命は更新間隔によります。長い間隔なら最大12か月、短い間隔ではずっと短くなります。長期間駐機する機械には長い間隔が適しています。</p>
+<h2>自分の土地で範囲を試す</h2>
 <ol>
-<li><strong>基地局を設置する</strong> – 範囲を最大化するには、LoRa ゲートウェイまたは受信機を中央の高い場所 (納屋の屋根、サイロ、丘の頂上) に配置します。通常、単一のゲートウェイは、開けた地形で km 半径 10 ～ 20 をカバーします。</li>
-<li><strong>トラッカーを機器に取り付ける</strong> – Loko のようなコンパクト トラッカーは、あらゆる資産に目立たずに取り付けることができます。内蔵の充電式バッテリーで動作し (1 回の充電で最大 1 年間)、配線は必要ありません。</li>
-<li><strong>ソフトウェア経由で監視する</strong> – 位置はローカルマップ上にリアルタイムで表示されます。ジオフェンス アラートを設定すると、機器が定義された境界の外に移動した場合にすぐに通知されるようになります。</li>
+<li>Airを機械の実際に使う位置、雨のかからない場所に取り付けます。</li>
+<li>Groundを持って農場を車で回るか歩き、特に丘の陰、木々の中、建物の近くで更新が止まる地点を記録します。</li>
+<li>作業場の近くで、Groundから土地を広く見渡せる高い場所を探します。</li>
 </ol>
-<p>システム全体は独自のプライベート無線ネットワーク上で動作します。トラッカー自体にインターネット接続は必要なく、サードパーティのサーバーへの依存もありません。</p>
+<h2>機械10台でのLokoの費用</h2>
+<p>定価での目安：119ドルのキットに59ドルの追加Airを9台加えて650ドル、このほかGround用の18650バッテリーが必要で、年ごとのプラン料金はかかりません。セルラーや衛星のトラッカーは本体に加えて機械ごとにプランがかかるため、使う予定の年数での総額を比較してください。</p>
 <h2>よくある質問</h2>
-<h3>農機具用の GPS トラッカーには月々のサブスクリプションが必要ですか?</h3>
-<p>GSM/セルラー トラッカーには月額データ プラン (デバイスあたり 5 ～ 20 ドル) が必要です。 LoRa ベースのトラッカーには月額料金がありません。インフラストラクチャはお客様が所有します。複数の資産を持つ農場の場合、この違いは時間の経過とともに急速に拡大します。</p>
-<h3>GPS トラッカーは携帯電話サービスのないファームでも動作できますか?</h3>
-<p>はい。 LoRa GPS トラッカーは、携帯電話ネットワークを完全にバイパスして、敷地内の基地局と直接通信します。これらは、GSM カバレッジが信頼できない遠隔地や田舎の環境向けに特別に設計されています。</p>
-<h3>LoRa GPS トラッカーは農場でどこまで到達できますか?</h3>
-<p>開けた農業地帯では、LoRa トラッカーは最大 15 ～ 20 離れた km のベース ステーションと確実に通信できます。ほとんどのファームでは、戦略的に配置された 1 つのゲートウェイで運用全体をカバーできます。</p>
-<h3>どのような機器を追跡できますか?</h3>
-<p>トラクター、ハーベスター、トレーラー、ATV、発電機、灌漑ポンプ、その他の動産。バッテリー駆動のトラッカーは配線なしで取り付けられ、ほとんどの機器に隠れるほど小さいです。</p>
-<h2>結論</h2>
-<p>GPS 追跡テクノロジーは、現代の農業経営に大きなメリットをもたらします。 GSM ベースのシステムと LoRa/RF システムのどちらを選択するかは、携帯電話の通信可能範囲、資産の数、予算によって異なります。信頼性の高い携帯電話カバレッジのない遠隔地にある農場にとって、LoRa ベースのソリューションは、月額料金がかからず、単一の基地局から施設全体をカバーする範囲を備えた、コスト効率が高く、インフラストラクチャに依存しない代替手段を提供します。</p>
+<h3>農機用GPSトラッカーには月額のサブスクリプションが必要ですか？</h3>
+<p>セルラーと衛星のトラッカーは必要です。どこからでも位置を届けるためにネットワークに料金を払うからです。Lokoのようなローカル無線トラッカーは、農場に置いた受信機に位置を直接送るためプランは不要ですが、その受信機の無線範囲内でしか使えません。</p>
+<h3>GPSトラッカーでトラクターのGPS盗難を防げますか？</h3>
+<p>いいえ。泥棒が持ち去るガイダンス用アンテナや画面はトラッカーではなく、トラクターにトラッカーを付けても守れません。駐機中は外して施錠保管し、PIN機能があれば使い、印を付けてシリアル番号を記録してください。</p>
+<h3>機械が盗まれたらLokoで通知を受けられますか？</h3>
+<p>いいえ。Lokoは盗難防止システムではありません。電話もメッセージもせず、Loko Groundの無線範囲内でしか届かないため、農場から運び出された機械はすぐに範囲外になります。</p>
+<h3>農場でLokoはどこまで届きますか？</h3>
+<p>トラッカーとGroundの間の見通しがよい開けた場所で20 km以上、木々や丘、納屋、建物の多い場所ではずっと短くなります。頼る前に自分の土地で試してください。</p>
+<h3>機械10台でLokoの費用はいくらですか？</h3>
+<p>650ドルです。Air 1台とGround 1台の119ドルのキットに、1台59ドルの追加Airを9台加えた金額で、その後のプラン料金はかかりません。付属しないGround用の18650バッテリーが別途必要です。Ground 1台で最大30台のトラッカーを追跡できます。</p>
+<p>農場全般については<a href="/ja/farms/">農場向けGPSトラッカーガイド</a>、電波については<a href="/ja/gps-tracker-without-cell-service/">電波なしで使えるトラッカーガイド</a>をご覧ください。</p>
 <div class="references">
-<h3>参考文献</h3>
+<h3>参考資料</h3>
 <ul>
-<li><a href="https://www.ers.usda.gov/amber-waves/2016/december/precision-agriculture-technologies-and-factors-affecting-their-adoption" target="_blank">USDA: 精密農業技術</a></li>
-<li><a href="https://www.gps.gov/applications/agriculture/" target="_blank">GPS.gov: 農業アプリケーション</a></li>
+<li><a href="https://www.ers.usda.gov/amber-waves/2016/december/precision-agriculture-technologies-and-factors-affecting-their-adoption" target="_blank">USDA：精密農業技術（英語）</a></li>
+<li><a href="https://www.gps.gov/applications/agriculture/" target="_blank">GPS.gov：農業での活用（英語）</a></li>
 </ul>
 </div>
 </div>
 </article>
 <div class="product-cta">
-<p class="product-cta-heading">Loko GPS トラッカーを詳しく見る</p>
+<p class="product-cta-heading">Loko GPSトラッカーを見る</p>
 <div class="product-cta-links">
-<a class="product-cta-link primary" href="/ja/lora-gps-tracker/">Loko GPS トラッカーを参照</a>
+<a class="product-cta-link primary" href="/ja/lora-gps-tracker/">Loko GPSトラッカーを見る</a>
 <a class="product-cta-link" href="/ja/specifications/">Lokoの仕様</a>
 <a class="product-cta-link" href="/ja/software/">Lokoアプリをダウンロード</a>
 <a class="product-cta-link" href="/ja/setup-guides/">クイックスタートガイド</a>
