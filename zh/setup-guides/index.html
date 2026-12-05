@@ -699,7 +699,7 @@
 <h2>第 2 步 — 为两台设备充电</h2>
 <ol class="step-list" start="5">
 <li>用 USB-C 线将 Loko Air 连接到 5 V USB 充电器。充电自动开始。电池充满后,红色 LED 常亮。</li>
-<li>用同样的方法为 Loko Ground 充电。Loko Ground 没有充电指示灯。</li>
+<li>用同样的方法为 Loko Ground 充电。如果 Loko Ground 已开机,电池充满时红色 LED 常亮。关机时仍会充电,但 LED 不亮。</li>
 </ol>
 <div class="note-box"><span class="note-label">注意:</span> 如果 Loko Air 在充电时处于开机状态,LED 会每 5 秒短闪一次,直到电池充满。这是正常现象。</div>
 </section>
@@ -707,7 +707,7 @@
 <section class="sg-section" id="connect-phone">
 <h2>第 3 步 — 将 Loko Ground 连接到手机</h2>
 <ol class="step-list" start="7">
-<li>开启 Loko Ground:按住 <strong>Power</strong>。LED 依次亮绿、红、蓝,然后熄灭。LED 熄灭时松开按钮。随后 LED 开始<strong>蓝色闪烁</strong>:Loko Ground 已准备好连接。</li>
+<li>开启 Loko Ground:按住 <strong>Power</strong>。LED 依次闪烁蓝、红、绿作为自检,然后熄灭。LED 熄灭时松开按钮。随后 LED 开始<strong>蓝色闪烁</strong>:Loko Ground 已准备好连接。</li>
 <li>打开 Loko 应用并授予其请求的权限。<strong>位置</strong>用于显示您自己的位置。<strong>蓝牙</strong>(Android 上称为<strong>附近的设备</strong>)让应用找到 Loko Ground。如果希望在应用关闭时收到地理围栏提醒和提示音,请允许<strong>通知</strong>。</li>
 <li>点按左上角的菜单图标(☰)。菜单打开。</li>
 <li>点按 <strong>Bluetooth</strong>,然后点按 <strong>Scan</strong>。</li>
@@ -772,14 +772,34 @@
 <tr><td class="wrap">Loko Air</td><td>按住按钮关机时</td><td>红色闪烁,然后熄灭</td><td>Loko Air 已关机。松开按钮。</td></tr>
 <tr><td class="wrap">Loko Air</td><td>短按(1–2 秒)后</td><td>红色闪烁</td><td>Loko Air 处于开机状态。</td></tr>
 <tr><td class="wrap">Loko Air</td><td>短按(1–2 秒)后</td><td>红色常亮</td><td>Loko Air 处于关机状态。</td></tr>
-<tr><td class="wrap">Loko Ground</td><td>按住 Power 开机时</td><td>绿、红、蓝,然后熄灭</td><td>正在启动。LED 熄灭时松开按钮。</td></tr>
+<tr><td class="wrap">Loko Ground</td><td>按住 Power 开机时</td><td>蓝、红、绿,然后熄灭</td><td>正在启动。LED 熄灭时松开按钮。</td></tr>
 <tr><td class="wrap">Loko Ground</td><td>启动后</td><td>蓝色闪烁</td><td>已开机,可连接 Loko 应用。</td></tr>
 <tr><td class="wrap">Loko Ground</td><td>在应用中点按 Connect 后</td><td>蓝色常亮</td><td>已通过蓝牙连接到手机。</td></tr>
 <tr><td class="wrap">Loko Ground</td><td>按住 Power 关机时</td><td>红色</td><td>松开按钮,Loko Ground 关机。</td></tr>
-<tr><td class="wrap">Loko Ground</td><td>充电时</td><td>不亮</td><td>Loko Ground 没有充电指示灯。</td></tr>
+<tr><td class="wrap">Loko Ground</td><td>已连接 USB 且已开机</td><td>绿色(取代蓝色)</td><td>含义与蓝色相同:闪烁表示等待手机,常亮表示已连接。</td></tr>
+<tr><td class="wrap">Loko Ground</td><td>已连接 USB 且已开机</td><td>红色常亮</td><td>电池已充满。参见 <a href="#led-ground">Loko Ground LED 指示灯</a>。</td></tr>
 </tbody>
 </table>
 </div>
+<h3 id="led-ground">Loko Ground LED 指示灯</h3>
+<p><strong>蓝色:</strong>蓝牙状态(电池供电)</p>
+<ul class="bullet-list">
+<li>闪烁:等待手机连接。</li>
+<li>常亮:手机已连接。</li>
+</ul>
+<p><strong>绿色:</strong>蓝牙状态(已接通 USB 电源)</p>
+<ul class="bullet-list">
+<li>插入 USB 时,由绿色取代蓝色。</li>
+<li>闪烁:等待手机连接。</li>
+<li>常亮:手机已连接。</li>
+</ul>
+<p><strong>红色:</strong>电池已充满(仅限连接 USB 时)</p>
+<ul class="bullet-list">
+<li>常亮:电池电压达到 4.0 V 或以上,或充电器报告充电完成。</li>
+<li>熄灭:电池仍在充电,或 USB 已拔出。</li>
+</ul>
+<p>开机时,LED 会依次闪烁蓝 → 红 → 绿一次作为自检,然后开始正常指示。</p>
+<div class="note-box"><span class="note-label">注意:</span> LED 仅在设备开机时工作。如果在关机状态下插入 USB,电池仍会充电,但不会有任何指示灯亮起。</div>
 </section>
 <!-- Troubleshooting -->
 <section class="sg-section" id="troubleshooting">
@@ -791,7 +811,7 @@
 <tr><th>现象</th><th>检查内容</th></tr>
 </thead>
 <tbody>
-<tr><td class="wrap">蓝牙扫描中找不到 Loko Ground</td><td>1. Loko Ground 已开机:LED 蓝色闪烁。<br/>2. 手机蓝牙已打开。<br/>3. 已允许 Loko 应用使用蓝牙(Android 上为附近的设备)。<br/>4. Loko Ground 有电。它没有充电指示灯,不确定时请充电。</td></tr>
+<tr><td class="wrap">蓝牙扫描中找不到 Loko Ground</td><td>1. Loko Ground 已开机:LED 蓝色闪烁。<br/>2. 手机蓝牙已打开。<br/>3. 已允许 Loko 应用使用蓝牙(Android 上为附近的设备)。<br/>4. Loko Ground 有电。开机并连接 USB:电池充满时红色 LED 常亮。</td></tr>
 <tr><td class="wrap">Loko Ground 已连接(蓝色常亮),但地图上没有 Loko Air</td><td>1. Loko Air 已开机:短按时 LED 闪烁。<br/>2. Loko Air 位于能清楚看到天空的户外;首次定位可能需要更长时间。<br/>3. 已经过足够时间完成发送:Loko Air 每第 N 次唤醒发送一次(Send Mult),且 Send Mult 不为 0。<br/>4. Daily Sleep Window 当前未生效(时间为 UTC)。<br/>5. Transmit Mode 为 P2P。<br/>6. 两台设备的频率、ID2 和加密密钥一致。</td></tr>
 <tr><td class="wrap">离线时地图一片空白</td><td>1. 离线前已下载该区域。<br/>2. Map Style 与所下载的地图源一致。<br/>3. 如果下载后应用提示缺少瓦片,请重新下载同一区域。</td></tr>
 <tr><td class="wrap">应用关闭时收不到地理围栏提醒</td><td>已允许 Loko 应用发送通知。</td></tr>

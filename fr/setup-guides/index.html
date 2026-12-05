@@ -699,7 +699,7 @@
 <h2>Étape 2 — Charger les deux unités</h2>
 <ol class="step-list" start="5">
 <li>Branchez Loko Air sur un chargeur USB 5 V avec un câble USB-C. La charge démarre automatiquement. Quand la batterie est pleine, la LED rouge reste allumée fixe.</li>
-<li>Chargez Loko Ground de la même façon. Loko Ground n'a pas de témoin de charge.</li>
+<li>Chargez Loko Ground de la même façon. Si Loko Ground est allumé, sa LED rouge devient fixe quand la batterie est pleine. S'il est éteint, il se charge quand même mais aucune LED ne s'allume.</li>
 </ol>
 <div class="note-box"><span class="note-label">Remarque :</span> Si Loko Air est allumé pendant la charge, la LED clignote brièvement toutes les 5 secondes jusqu'à ce que la batterie soit pleine. C'est normal.</div>
 </section>
@@ -707,7 +707,7 @@
 <section class="sg-section" id="connect-phone">
 <h2>Étape 3 — Connecter Loko Ground à votre téléphone</h2>
 <ol class="step-list" start="7">
-<li>Allumez Loko Ground : maintenez <strong>Power</strong> enfoncé. La LED s'allume en vert, puis rouge, puis bleu, puis s'éteint. Relâchez le bouton quand la LED s'éteint. La LED se met ensuite à <strong>clignoter en bleu</strong> : Loko Ground est prêt à se connecter.</li>
+<li>Allumez Loko Ground : maintenez <strong>Power</strong> enfoncé. Les LED clignotent en bleu, rouge puis vert pour un autotest, puis s'éteignent. Relâchez le bouton quand la LED s'éteint. La LED se met ensuite à <strong>clignoter en bleu</strong> : Loko Ground est prêt à se connecter.</li>
 <li>Ouvrez l'application Loko et accordez les autorisations demandées. <strong>Localisation</strong> affiche votre propre position. <strong>Bluetooth</strong> (appelé <strong>Appareils à proximité</strong> sur Android) permet à l'application de trouver Loko Ground. Autorisez les <strong>Notifications</strong> pour recevoir les alertes de géobarrière et les carillons application fermée.</li>
 <li>Touchez l'icône de menu (☰) en haut à gauche. Le menu s'ouvre.</li>
 <li>Touchez <strong>Bluetooth</strong>, puis <strong>Scan</strong>.</li>
@@ -772,14 +772,34 @@
 <tr><td class="wrap">Loko Air</td><td>En maintenant le bouton pour éteindre</td><td>Rouge clignotant, puis s'éteint</td><td>Loko Air est éteint. Relâchez le bouton.</td></tr>
 <tr><td class="wrap">Loko Air</td><td>Après un appui bref (1–2 s)</td><td>Rouge clignotant</td><td>Loko Air est allumé.</td></tr>
 <tr><td class="wrap">Loko Air</td><td>Après un appui bref (1–2 s)</td><td>Rouge fixe</td><td>Loko Air est éteint.</td></tr>
-<tr><td class="wrap">Loko Ground</td><td>En maintenant Power pour allumer</td><td>Vert, rouge, bleu, puis éteint</td><td>Démarrage. Relâchez le bouton quand la LED s'éteint.</td></tr>
+<tr><td class="wrap">Loko Ground</td><td>En maintenant Power pour allumer</td><td>Bleu, rouge, vert, puis éteint</td><td>Démarrage. Relâchez le bouton quand la LED s'éteint.</td></tr>
 <tr><td class="wrap">Loko Ground</td><td>Après le démarrage</td><td>Bleu clignotant</td><td>Allumé et prêt à se connecter à l'application Loko.</td></tr>
 <tr><td class="wrap">Loko Ground</td><td>Après avoir touché Connect dans l'application</td><td>Bleu fixe</td><td>Connecté à votre téléphone en Bluetooth.</td></tr>
 <tr><td class="wrap">Loko Ground</td><td>En maintenant Power pour éteindre</td><td>Rouge</td><td>Relâchez le bouton ; Loko Ground s'éteint.</td></tr>
-<tr><td class="wrap">Loko Ground</td><td>Pendant la charge</td><td>Aucune lumière</td><td>Loko Ground n'a pas de témoin de charge.</td></tr>
+<tr><td class="wrap">Loko Ground</td><td>USB branché, allumé</td><td>Vert au lieu de bleu</td><td>Même sens que le bleu : clignotant attend un téléphone, fixe signifie connecté.</td></tr>
+<tr><td class="wrap">Loko Ground</td><td>USB branché, allumé</td><td>Rouge fixe</td><td>La batterie est pleine. Voir <a href="#led-ground">Témoins LED de Loko Ground</a>.</td></tr>
 </tbody>
 </table>
 </div>
+<h3 id="led-ground">Témoins LED de Loko Ground</h3>
+<p><strong>Bleu :</strong> état du Bluetooth (fonctionnement sur batterie)</p>
+<ul class="bullet-list">
+<li>Clignotant : en attente de connexion d'un téléphone.</li>
+<li>Fixe : téléphone connecté.</li>
+</ul>
+<p><strong>Vert :</strong> état du Bluetooth (alimentation USB branchée)</p>
+<ul class="bullet-list">
+<li>Remplace le bleu dès que l'USB est branché.</li>
+<li>Clignotant : en attente de connexion d'un téléphone.</li>
+<li>Fixe : téléphone connecté.</li>
+</ul>
+<p><strong>Rouge :</strong> batterie pleine (USB branché uniquement)</p>
+<ul class="bullet-list">
+<li>Fixe : la batterie est à 4,0 V ou plus, ou le chargeur indique que la charge est terminée.</li>
+<li>Éteint : la batterie est encore en charge, ou l'USB est débranché.</li>
+</ul>
+<p>À la mise sous tension, les LED clignotent une fois en bleu → rouge → vert pour un autotest, avant le début de l'indication normale.</p>
+<div class="note-box"><span class="note-label">Remarque :</span> les LED ne fonctionnent que lorsque l'appareil est allumé. Si vous branchez l'USB alors qu'il est éteint, la batterie se charge quand même, mais rien ne s'allume.</div>
 </section>
 <!-- Troubleshooting -->
 <section class="sg-section" id="troubleshooting">
@@ -791,7 +811,7 @@
 <tr><th>Ce que vous voyez</th><th>À vérifier</th></tr>
 </thead>
 <tbody>
-<tr><td class="wrap">Loko Ground n'apparaît pas dans la recherche Bluetooth</td><td>1. Loko Ground est allumé : sa LED clignote en bleu.<br/>2. Le Bluetooth du téléphone est activé.<br/>3. L'application Loko est autorisée à utiliser le Bluetooth (Appareils à proximité sur Android).<br/>4. Loko Ground est chargé. Il n'a pas de témoin de charge, chargez-le en cas de doute.</td></tr>
+<tr><td class="wrap">Loko Ground n'apparaît pas dans la recherche Bluetooth</td><td>1. Loko Ground est allumé : sa LED clignote en bleu.<br/>2. Le Bluetooth du téléphone est activé.<br/>3. L'application Loko est autorisée à utiliser le Bluetooth (Appareils à proximité sur Android).<br/>4. Loko Ground est chargé. Allumez-le et branchez l'USB : la LED rouge devient fixe quand la batterie est pleine.</td></tr>
 <tr><td class="wrap">Loko Ground est connecté (bleu fixe) mais Loko Air n'apparaît pas sur la carte</td><td>1. Loko Air est allumé : un appui bref fait clignoter sa LED.<br/>2. Loko Air est dehors avec une vue dégagée sur le ciel ; la première position peut prendre plus de temps.<br/>3. Assez de temps s'est écoulé pour un envoi : Loko Air envoie tous les N réveils (Send Mult), et Send Mult n'est pas à 0.<br/>4. La Daily Sleep Window n'est pas active en ce moment (heures en UTC).<br/>5. Transmit Mode est en P2P.<br/>6. La fréquence, l'ID2 et la clé de chiffrement sont identiques sur les deux unités.</td></tr>
 <tr><td class="wrap">La carte est vide hors ligne</td><td>1. Vous avez téléchargé cette zone avant de passer hors ligne.<br/>2. Map Style correspond à la source de carte téléchargée.<br/>3. Si l'application a signalé des tuiles manquantes après le téléchargement, téléchargez à nouveau la même zone.</td></tr>
 <tr><td class="wrap">Les alertes de géobarrière n'arrivent pas application fermée</td><td>Les notifications sont autorisées pour l'application Loko.</td></tr>

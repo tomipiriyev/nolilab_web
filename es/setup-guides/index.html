@@ -699,7 +699,7 @@
 <h2>Paso 2 — Carga ambas unidades</h2>
 <ol class="step-list" start="5">
 <li>Conecta Loko Air a un cargador USB de 5 V con un cable USB-C. La carga empieza automáticamente. Cuando la batería está llena, el LED rojo queda fijo.</li>
-<li>Carga Loko Ground de la misma forma. Loko Ground no tiene indicador de carga.</li>
+<li>Carga Loko Ground de la misma forma. Si Loko Ground está encendido, su LED rojo queda fijo cuando la batería está llena. Si está apagado, se carga igualmente pero no se enciende ningún LED.</li>
 </ol>
 <div class="note-box"><span class="note-label">Nota:</span> Si Loko Air está encendido mientras se carga, el LED da un parpadeo corto cada 5 segundos hasta que la batería está llena. Es normal.</div>
 </section>
@@ -707,7 +707,7 @@
 <section class="sg-section" id="connect-phone">
 <h2>Paso 3 — Conecta Loko Ground a tu teléfono</h2>
 <ol class="step-list" start="7">
-<li>Enciende Loko Ground: mantén pulsado <strong>Power</strong>. El LED se enciende en verde, luego rojo, luego azul y se apaga. Suelta el botón cuando el LED se apague. Después el LED empieza a <strong>parpadear en azul</strong>: Loko Ground está listo para conectarse.</li>
+<li>Enciende Loko Ground: mantén pulsado <strong>Power</strong>. Los LED parpadean en azul, rojo y verde como autocomprobación y se apagan. Suelta el botón cuando el LED se apague. Después el LED empieza a <strong>parpadear en azul</strong>: Loko Ground está listo para conectarse.</li>
 <li>Abre la app Loko y concede los permisos que pide. <strong>Ubicación</strong> muestra tu propia posición. <strong>Bluetooth</strong> (llamado <strong>Dispositivos cercanos</strong> en Android) permite que la app encuentre Loko Ground. Permite las <strong>Notificaciones</strong> si quieres alertas de geocercas y sonidos con la app cerrada.</li>
 <li>Toca el icono de menú (☰) en la esquina superior izquierda. Se abre el menú.</li>
 <li>Toca <strong>Bluetooth</strong> y después <strong>Scan</strong>.</li>
@@ -772,14 +772,34 @@
 <tr><td class="wrap">Loko Air</td><td>Al mantener el botón para apagar</td><td>Rojo parpadeante y luego se apaga</td><td>Loko Air se ha apagado. Suelta el botón.</td></tr>
 <tr><td class="wrap">Loko Air</td><td>Tras una pulsación corta (1–2 s)</td><td>Rojo parpadeante</td><td>Loko Air está encendido.</td></tr>
 <tr><td class="wrap">Loko Air</td><td>Tras una pulsación corta (1–2 s)</td><td>Rojo fijo</td><td>Loko Air está apagado.</td></tr>
-<tr><td class="wrap">Loko Ground</td><td>Al mantener Power para encender</td><td>Verde, rojo, azul y se apaga</td><td>Arrancando. Suelta el botón cuando el LED se apague.</td></tr>
+<tr><td class="wrap">Loko Ground</td><td>Al mantener Power para encender</td><td>Azul, rojo, verde y se apaga</td><td>Arrancando. Suelta el botón cuando el LED se apague.</td></tr>
 <tr><td class="wrap">Loko Ground</td><td>Después de arrancar</td><td>Azul parpadeante</td><td>Encendido y listo para conectarse a la app Loko.</td></tr>
 <tr><td class="wrap">Loko Ground</td><td>Tras tocar Connect en la app</td><td>Azul fijo</td><td>Conectado a tu teléfono por Bluetooth.</td></tr>
 <tr><td class="wrap">Loko Ground</td><td>Al mantener Power para apagar</td><td>Rojo</td><td>Suelta el botón; Loko Ground se apaga.</td></tr>
-<tr><td class="wrap">Loko Ground</td><td>Durante la carga</td><td>Sin luz</td><td>Loko Ground no tiene indicador de carga.</td></tr>
+<tr><td class="wrap">Loko Ground</td><td>Con USB conectado y encendido</td><td>Verde en lugar de azul</td><td>Igual que el azul: parpadeante espera un teléfono, fijo significa conectado.</td></tr>
+<tr><td class="wrap">Loko Ground</td><td>Con USB conectado y encendido</td><td>Rojo fijo</td><td>La batería está llena. Consulta <a href="#led-ground">Indicadores LED de Loko Ground</a>.</td></tr>
 </tbody>
 </table>
 </div>
+<h3 id="led-ground">Indicadores LED de Loko Ground</h3>
+<p><strong>Azul:</strong> estado de Bluetooth (funcionando con batería)</p>
+<ul class="bullet-list">
+<li>Parpadeante: esperando a que se conecte un teléfono.</li>
+<li>Fijo: teléfono conectado.</li>
+</ul>
+<p><strong>Verde:</strong> estado de Bluetooth (alimentación USB conectada)</p>
+<ul class="bullet-list">
+<li>Sustituye al azul siempre que el USB está conectado.</li>
+<li>Parpadeante: esperando a que se conecte un teléfono.</li>
+<li>Fijo: teléfono conectado.</li>
+</ul>
+<p><strong>Rojo:</strong> batería llena (solo con USB conectado)</p>
+<ul class="bullet-list">
+<li>Fijo: la batería está a 4,0 V o más, o el cargador indica que la carga ha terminado.</li>
+<li>Apagado: la batería aún se está cargando o el USB está desconectado.</li>
+</ul>
+<p>Al encender, los LED parpadean una vez en azul → rojo → verde como autocomprobación antes de que empiece la indicación normal.</p>
+<div class="note-box"><span class="note-label">Nota:</span> los LED solo funcionan con el dispositivo encendido. Si conectas el USB con el dispositivo apagado, la batería se carga igualmente, pero no se enciende ninguna luz.</div>
 </section>
 <!-- Troubleshooting -->
 <section class="sg-section" id="troubleshooting">
@@ -791,7 +811,7 @@
 <tr><th>Lo que ves</th><th>Qué comprobar</th></tr>
 </thead>
 <tbody>
-<tr><td class="wrap">Loko Ground no aparece en la búsqueda Bluetooth</td><td>1. Loko Ground está encendido: su LED parpadea en azul.<br/>2. El Bluetooth del teléfono está activado.<br/>3. La app Loko tiene permiso para usar Bluetooth (Dispositivos cercanos en Android).<br/>4. Loko Ground está cargado. No tiene indicador de carga, así que cárgalo si tienes dudas.</td></tr>
+<tr><td class="wrap">Loko Ground no aparece en la búsqueda Bluetooth</td><td>1. Loko Ground está encendido: su LED parpadea en azul.<br/>2. El Bluetooth del teléfono está activado.<br/>3. La app Loko tiene permiso para usar Bluetooth (Dispositivos cercanos en Android).<br/>4. Loko Ground está cargado. Enciéndelo y conecta el USB: el LED rojo queda fijo cuando la batería está llena.</td></tr>
 <tr><td class="wrap">Loko Ground está conectado (azul fijo) pero Loko Air no aparece en el mapa</td><td>1. Loko Air está encendido: una pulsación corta hace parpadear su LED.<br/>2. Loko Air está al aire libre con el cielo despejado; la primera posición puede tardar más.<br/>3. Ha pasado tiempo suficiente para un envío: Loko Air envía cada N activaciones (Send Mult), y Send Mult no es 0.<br/>4. La Daily Sleep Window no está activa ahora mismo (las horas están en UTC).<br/>5. Transmit Mode está en P2P.<br/>6. La frecuencia, el ID2 y la clave de cifrado coinciden en ambas unidades.</td></tr>
 <tr><td class="wrap">El mapa aparece en blanco sin conexión</td><td>1. Descargaste esta zona antes de quedarte sin conexión.<br/>2. Map Style coincide con la fuente de mapa descargada.<br/>3. Si la app avisó de teselas que faltan tras la descarga, descarga de nuevo la misma zona.</td></tr>
 <tr><td class="wrap">Las alertas de geocercas no llegan con la app cerrada</td><td>Las notificaciones están permitidas para la app Loko.</td></tr>
