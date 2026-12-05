@@ -5,7 +5,7 @@
 <link href="/css/partials.css?v=20260906" rel="stylesheet"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=5" name="viewport"/>
-<title>Loko GPS 追踪器续航：最长 1 年</title>
+<title>GPS定位器电池续航：Loko在不同更新间隔下的运行时间 | nolilab</title>
 <link href="https://fonts.googleapis.com" rel="dns-prefetch"/>
 <link href="https://fonts.gstatic.com" rel="dns-prefetch"/>
 <link href="https://cdnjs.cloudflare.com" rel="dns-prefetch"/>
@@ -18,22 +18,22 @@
 <link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/fa-subset.css" rel="stylesheet"/>
-<meta content="比较 GPS 跟踪器的电池寿命：蜂窝跟踪器可持续 1-7 天，而 Loko 的 LoRa GPS 跟踪器可以运行长达 1 年，无需 SIM 卡或月费。" name="description"/>
+<meta content="Loko的200 mAh电池在1秒间隔下约2小时，长间隔下最长12个月。了解更新间隔为何决定续航，以及如何测量你的续航。" name="description"/>
 <meta content="#ffffff" name="theme-color"/>
 <meta content="website" property="og:type"/>
-<meta content="Loko GPS 追踪器续航：最长 1 年" property="og:title"/>
-<meta content="比较 GPS 跟踪器的电池寿命：蜂窝跟踪器可持续 1-7 天，而 Loko 的 LoRa GPS 跟踪器可以运行长达 1 年，无需 SIM 卡或月费。" property="og:description"/>
+<meta content="GPS定位器电池续航：Loko在不同更新间隔下的运行时间" property="og:title"/>
+<meta content="Loko的200 mAh电池在1秒间隔下约2小时，长间隔下最长12个月。了解更新间隔为何决定续航，以及如何测量你的续航。" property="og:description"/>
 <meta content="https://www.nolilab.com/zh/battery-life/" property="og:url"/>
 <meta content="https://www.nolilab.com/images/optimized/loko-gps-tracker-red-transparent.png" property="og:image"/>
-<meta content="GPS Tracker Battery Life Comparison" property="og:image:alt"/>
+<meta content="GPS定位器电池续航" property="og:image:alt"/>
 <meta content="nolilab" property="og:site_name"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Loko GPS 追踪器续航：最长 1 年" name="twitter:title"/>
-<meta content="比较 GPS 跟踪器的电池寿命：蜂窝跟踪器可持续 1-7 天，而 Loko 的 LoRa GPS 跟踪器可以运行长达 1 年，无需 SIM 卡或月费。" name="twitter:description"/>
+<meta content="GPS定位器电池续航：Loko在不同更新间隔下的运行时间" name="twitter:title"/>
+<meta content="Loko的200 mAh电池在1秒间隔下约2小时，长间隔下最长12个月。了解更新间隔为何决定续航，以及如何测量你的续航。" name="twitter:description"/>
 <meta content="https://www.nolilab.com/images/optimized/loko-gps-tracker-red-transparent.png" name="twitter:image"/>
 <meta content="@nolilab" name="twitter:site"/>
-<meta content="GPS tracker battery life, longest battery GPS tracker, GPS tracker 1 year battery, LoRa GPS battery comparison" name="keywords"/>
+<meta content="GPS tracker battery life, GPS tracker update interval, LoRa GPS tracker battery" name="keywords"/>
 <meta content="nolilab" name="author"/>
 <meta content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" name="robots"/>
 <link href="https://www.nolilab.com/zh/battery-life/" rel="canonical"/>
@@ -44,70 +44,81 @@
 <link href="https://www.nolilab.com/ru/battery-life/" hreflang="ru" rel="alternate"/>
 <link href="https://www.nolilab.com/zh/battery-life/" hreflang="zh" rel="alternate"/>
 <link href="https://www.nolilab.com/battery-life/" hreflang="x-default" rel="alternate"/>
-<script type="application/ld+json">{
+
+
+
+
+
+
+
+<script type="application/ld+json">
+{
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "为什么大多数 GPS 追踪器的电池寿命如此短？",
+      "name": "Loko电池能用多久？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "大多数 GPS 跟踪器使用蜂窝 (4G/LTE) 无线电来传输位置数据。蜂窝调制解调器在主动传输期间消耗 200-500 毫安的电流，这是一个巨大的电流消耗，会迅速耗尽小电池。即使采用积极的睡眠模式，周期性的蜂窝唤醒也会使袖珍设备无法实现数周的电池寿命。"
+        "text": "取决于更新间隔。200 mAh电池在1秒间隔下约2小时，长间隔下最长12个月。两者之间取决于你的设置，请按实际用途测量。"
       }
     },
     {
       "@type": "Question",
-      "name": "Loko如何实现长达1年的电池寿命？",
+      "name": "为什么更新间隔这么重要？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Loko 使用 LoRa 无线电而不是蜂窝网络。 LoRa 的传输峰值电流仅为 20-40 毫安，而蜂窝网络的传输电流为 200-500mA，传输电流大约减少了 10 倍。结合深度睡眠模式（两次传输之间消耗的电流小于 1 微安），Loko 的总平均电流消耗大大低于任何蜂窝跟踪器。小型充电电池的使用寿命长达 1 年。"
+        "text": "每次更新都会唤醒GPS和无线电，耗电数十毫安，而休眠时低于10微安。频繁更新让定位器几乎一直处于工作状态；长间隔让它几乎一直休眠。"
       }
     },
     {
       "@type": "Question",
-      "name": "Loko GPS Air 需要多久充电一次？",
+      "name": "充电需要多长时间？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "在正常的更新间隔下，Loko Air 大约每月需要充电一次。与需要每天或每周充电的蜂窝跟踪器相比，这是可用性方面的根本区别 - 特别是对于频繁访问跟踪器不方便的部署，例如狗项圈、农用车辆或远程部署的传感器。"
+        "text": "通过USB-C约60分钟。"
       }
     },
     {
       "@type": "Question",
-      "name": "我可以进一步延长 Loko 的电池寿命吗？",
+      "name": "Loko Ground用同样的电池吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "是的。开源固件允许您配置更长的 GPS 更新间隔 - 例如，每 5 分钟而不是每 30 秒传输一次，从而将电池寿命显着延长到几个月。更新频率和电池寿命之间的权衡完全由用户控制。"
+        "text": "不。Loko Ground使用18650电池，不含在包装内。"
       }
     },
     {
       "@type": "Question",
-      "name": "寒冷天气会影响 GPS 追踪器的电池寿命吗？",
+      "name": "长途外出时电池耗尽会怎样？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "是的。锂电池容量在低温下会降低——预计在 0°C 时大约会降低 20-30%，在 -20°C 以下则降低 50% 或更多。这同样会影响所有 GPS 跟踪器。对于寒冷天气使用，请使智能设备尽可能接近体温（例如在不主动跟踪时将其放在夹克口袋中）。"
+        "text": "电池耗尽后定位器停止发送。Loko应用会保留最后收到的位置及其到达时间，但不会提示位置已过时，请注意查看时间。"
       }
     }
   ]
-}</script>
-<script type="application/ld+json">{
+}
+</script>
+<script type="application/ld+json">
+{
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
-      "name": "家",
+      "name": "首页",
       "item": "https://www.nolilab.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "GPS 跟踪器电池寿命比较",
+      "name": "GPS定位器电池续航",
       "item": "https://www.nolilab.com/battery-life/"
     }
   ]
-}</script>
+}
+</script>
 <style>
   :root {
     --bg-primary: #ffffff;
@@ -231,203 +242,127 @@
   }
 </style>
 <script defer="" src="/js/layout.js?v=20261110"></script>
+
+
+
+
+
 </head>
 <body>
 <div id="site-header"></div>
 <main>
-<!-- Hero -->
 <div class="page-hero">
 <div class="container">
-<h1>Loko GPS 跟踪器电池寿命：1 年离线 LoRa 跟踪</h1>
-<p class="subtitle">为什么 Loko GPS 跟踪器可持续使用长达 1 年，而蜂窝 GPS 跟踪器通常可持续使用 1-7 天。</p>
-<p>如果您要比较 GPS 跟踪器的电池寿命，有用的问题不仅仅是电池尺寸。这取决于跟踪器是否使用蜂窝数据或低功耗 LoRa 无线电。 Loko GPS 跟踪器专为离线 LoRa 跟踪而设计，因此可以运行长达 1 年，无需 SIM 卡，无需蜂窝网络套餐，也无需支付月费。</p>
-<p><strong>蜂窝 GPS 追踪器可持续 1-7 天。</strong> LoRa GPS 追踪器（如 Loko）的使用寿命长达 1 年。差异归结为一个因素：无线电发射器消耗多少功率。</p>
-<p>本页解释了 GPS 追踪器电池寿命背后的物理和工程原理，展示了真实的比较数据，并准确地告诉您 Loko 如何在 14g 设备中实现长达 1 年的电池寿命。</p>
-<div class="cta-block">
-<p><strong>正在寻找真正的追踪器？</strong> 在深入研究电池数学之前，请参阅 Loko 的 LoRa GPS 硬件、软件下载和设置流程。</p>
-<a class="cta-btn" href="/zh/lora-gps-tracker/">请参阅 Loko GPS 跟踪器 →</a>
+<h1>GPS定位器电池续航：Loko在不同更新间隔下的运行时间</h1>
+<p class="subtitle">1秒间隔约2小时，长间隔最长12个月。两者之间几乎完全取决于更新间隔。</p>
+<p>Loko Air内置200 mAh可充电电池。它能用多久，主要取决于发送位置的频率，而不是其他因素。本页解释原因，帮你按用途选择间隔，并介绍如何测量实际续航。</p>
+<p style="font-size:0.8125rem;">2026年12月2日更新。数据来自<a href="/zh/specifications/">Loko技术规格</a>。</p>
 </div>
 </div>
-</div>
-<!-- Why battery life varies so much -->
 <div class="content-block">
 <div class="container">
-<h2>为什么追踪器之间的电池寿命差异如此之大</h2>
-<p>GPS 跟踪器有两个主要功耗：GPS 接收器芯片和无线电发射器。其中，无线电发射器在总功耗中占主导地位。</p>
-<p>GPS 芯片本身效率相对较高——现代多星座接收器在活动位置计算期间消耗约 15-30mA 的电流，并且在修复之间可以降至微安级睡眠电流。 GPS 本身并不是问题。</p>
-<p>问题是计算 GPS 修复后会发生什么：坐标需要传输到您的手机。传输无线电技术的选择比其他任何因素都更能决定电池寿命。</p>
-<p><strong>蜂窝（4G/LTE）传输：</strong></p>
-<ul>
-<li>必须连接到蜂窝网络，这需要握手和身份验证</li>
-<li>有源传输期间的典型电流消耗： <strong>200–500 毫安 (mA)</strong></li>
-<li>即使在低端 (200mA)，蜂窝调制解调器消耗的电流也与同时运行 200 个典型 LED 一样多</li>
-<li>每个连接周期（唤醒、连接、验证、传输、断开连接）需要几秒钟的高电流消耗</li>
-<li>如果更新频繁（每 30 秒一次），小电池会在 1-3 天内耗尽</li>
-</ul>
-<p><strong>LoRa无线电传输：</strong></p>
-<ul>
-<li>无需网络连接——直接广播，就像对讲机一样</li>
-<li>传输期间的典型电流消耗： <strong>20–40 毫安 (mA)</strong></li>
-<li>传输之间的休眠电流： <strong>小于 1 微安 (μA)</strong> — 实际上为零</li>
-<li>每次传输需要毫秒，而不是秒</li>
-<li>功率预算效率比蜂窝网络高 10-25 倍</li>
-</ul>
-<p>这可不是一个小差别。这是一到两个数量级的差异。它直接转化为电池寿命。</p>
-</div>
-</div>
-<!-- Battery comparison table -->
-<div class="content-block">
-<div class="container">
-<h2>GPS 跟踪器电池寿命比较</h2>
+<h2>Loko电池一览</h2>
+<div style="overflow-x:auto;">
 <table class="compare-table">
-<thead>
-<tr>
-<th>追踪器</th>
-<th>电池寿命</th>
-<th>无线电技术</th>
-<th>每年费用</th>
-<th>月费</th>
-</tr>
-</thead>
 <tbody>
-<tr class="highlight-row">
-<td>Loko Air (nolilab)</td>
-<td>长达 1 年</td>
-<td>LoRa（LPWAN）</td>
-<td>〜12</td>
-<td>$0</td>
-</tr>
-<tr>
-<td>牵引狗 LTE</td>
-<td>2–7 天</td>
-<td>4G LTE 蜂窝网络</td>
-<td>52–180</td>
-<td>9.99 美元</td>
-</tr>
-<tr>
-<td>Garmin Alpha TT15 迷你</td>
-<td>~20 小时（活动）</td>
-<td>MURS 甚高频无线电</td>
-<td>〜180</td>
-<td>$0</td>
-</tr>
-<tr>
-<td>苹果 AirTag*</td>
-<td>〜12个月</td>
-<td>蓝牙低功耗蓝牙</td>
-<td>~1（电池更换）</td>
-<td>$0</td>
-</tr>
-<tr>
-<td>瓷砖伴侣*</td>
-<td>〜36个月</td>
-<td>蓝牙低功耗蓝牙</td>
-<td>~0.3（电池更换）</td>
-<td>$0 / $3</td>
-</tr>
-<tr>
-<td>Garmin inReach Mini 2</td>
-<td>14 天（1 分钟曲目）</td>
-<td>铱卫星</td>
-<td>〜26</td>
-<td>$15–$65</td>
-</tr>
+<tr><td>电池</td><td>200 mAh锂离子，可充电</td></tr>
+<tr><td>1秒间隔续航</td><td>约2小时</td></tr>
+<tr><td>长间隔续航</td><td>最长12个月</td></tr>
+<tr><td>充电</td><td>USB-C，约60分钟</td></tr>
+<tr><td>Loko Ground供电</td><td>18650电池，不含在包装内</td></tr>
 </tbody>
 </table>
-<p>*AirTag 和 Tile Mate 使用蓝牙信标 - 它们不是 GPS 跟踪器，并且不具备独立于附近手机的实时定位功能。它们的长电池寿命反映了蓝牙极低的功耗，但它们无法在偏远地区进行跟踪。</p>
-<p>Garmin inReach Mini 2 使用铱星卫星通信，提供全球覆盖，但订阅费为 15-65 美元/月，跟踪模式电池续航时间为 2 周。</p>
-<p><strong>在真正的实时 GPS 跟踪器中，Loko 长达 1 年的电池寿命在这个价格和尺寸上是无与伦比的。</strong></p>
 </div>
 </div>
-<!-- The math: cellular vs LoRa power -->
+</div>
 <div class="content-block">
 <div class="container">
-<h2>数学：蜂窝网络与 LoRa 功耗</h2>
-<p>让我们用具体的数字来进行比较。这些数字基于跟踪器硬件的典型实际测量结果：</p>
-<div class="power-callout">
-<p><strong>蜂窝 GPS 跟踪器，每 30 秒更新一次：</strong><br/>
-      GPS 采集：~20mA × 3 秒 = 0.0167 mAh<br/>
-      蜂窝连接 + 传输：~300mA × 5 秒 = 0.417 mAh<br/>
-      周期之间的睡眠：~0.1mA × 22 秒 = 0.00061 mAh<br/>
-<strong>每 30 秒周期：~0.43 mAh |每天：~51.8 mAh</strong><br/>
-      使用 200mAh 电池：大约 3.9 天</p>
+<h2>为什么更新间隔决定续航</h2>
+<p>在两次更新之间，定位器大部分时间处于休眠状态。每次更新时它会唤醒，获取GPS定位并通过无线电发送。公布的功耗数据显示了这些状态的差别：</p>
+<div style="overflow-x:auto;">
+<table class="compare-table">
+<thead><tr><th>状态</th><th>电流</th></tr></thead>
+<tbody>
+<tr><td>休眠</td><td>低于10 µA</td></tr>
+<tr><td>GPS工作</td><td>约35 mA</td></tr>
+<tr><td>LoRa接收</td><td>约15 mA</td></tr>
+<tr><td>LoRa发射（22 dBm，最大）</td><td>约100 mA</td></tr>
+</tbody>
+</table>
 </div>
-<div class="power-callout">
-<p><strong>Loko LoRa GPS 跟踪器，每 30 秒更新一次：</strong><br/>
-      GPS 采集：~20mA × 3 秒 = 0.0167 mAh<br/>
-      LoRa 传输：~35mA × 0.1 秒 = 0.001 mAh<br/>
-      周期之间的深度睡眠：~0.001mA × 26.9 秒 = 0.0000075 mAh<br/>
-<strong>每 30 秒周期：~0.018 mAh |每天：~2.15 mAh</strong><br/>
-      使用 200mAh 电池：大约 93 天</p>
-</div>
-<p>数字不言而喻。在相同的更新间隔和相似的电池容量下，LoRa跟踪器的续航时间约为 <strong>长 24 倍</strong> 比蜂窝跟踪器。这不是一个极端情况——它是无线电物理学的基本结果。</p>
-<p>实际上，Loko 的电池容量针对 14g 以下的尺寸进行了优化，这限制了总容量。在实际更新间隔（因使用案例而异）下，Loko 的持续更新时间长达 1 年。</p>
+<p>工作状态的耗电是休眠的数千倍。1秒间隔时定位器几乎不休眠，所以电池只能用几小时。长间隔时它几乎一直在休眠，所以可以用几个月。Loko出厂发射功率为8 dBm，低于上表中的最大值22 dBm。</p>
+<p>如果Air无法定位，它会持续尝试最多60秒，然后发送最后已知位置，因此看不到开阔天空的定位器唤醒时间更长。</p>
 </div>
 </div>
-<!-- How Loko achieves up to 1 year -->
 <div class="content-block">
 <div class="container">
-<h2>Loko 如何实现长达 1 年的电池寿命</h2>
-<p>Loko 卓越的电池寿命是多项工程决策共同作用的结果：</p>
-<ul>
-<li><strong>LoRa 无线电的核心：</strong> LoRa 相对于蜂窝网络的基本选择决定了大部分效率增益。峰值传输电流为 20–40mA，而蜂窝传输电流为 200–500mA，每次传输只消耗一小部分能量。</li>
-<li><strong>优化深度睡眠固件：</strong> Loko Air 的大部分时间都处于深度睡眠状态，消耗的电流小于 1 微安。微控制器、GPS 芯片和 LoRa 无线电均在更新周期之间进入最低功耗状态。 1μA 的睡眠电流意味着 1mAh 电池容量可睡眠 1,000 小时。</li>
-<li><strong>高效的 GPS 采集：</strong> Loko 配置为在可能的情况下使用辅助 GPS，从而减少首次定位时间，从而减少 GPS 芯片在高功率采集模式下花费的时间。使用全部三个卫星星座（GPS + GLONASS + Galileo）可提供更多卫星开销，从而加快修复速度。</li>
-<li><strong>自适应更新率：</strong> 开源固件可以配置为当跟踪器检测到其静止时（通过加速计）降低更新频率，从而在实践中进一步延长电池寿命。</li>
-<li><strong>无云保持活动：</strong> 蜂窝跟踪器必须定期 ping 云服务器以维持连接状态，即使没有任何变化。 Loko 的 P2P 无线电架构不需要此类保持活动 — 唯一的传输是协调数据包。</li>
-</ul>
+<h2>按用途选择间隔</h2>
+<div style="overflow-x:auto;">
+<table class="compare-table">
+<thead><tr><th>用途</th><th>间隔</th><th>预期</th></tr></thead>
+<tbody>
+<tr><td>实时跟踪奔跑的狗或无人机飞行</td><td>秒级</td><td>续航数小时；每次外出后充电</td></tr>
+<tr><td>白天查看动物或设备的位置</td><td>分钟级</td><td>续航更长；请按你的设置实测</td></tr>
+<tr><td>长期停放的设备</td><td>小时级</td><td>接近上限，最长12个月</td></tr>
+</tbody>
+</table>
 </div>
 </div>
-<!-- Tips to extend any GPS tracker battery -->
+</div>
 <div class="content-block">
 <div class="container">
-<h2>延长 GPS 跟踪器电池寿命的技巧</h2>
-<p>无论您使用哪种追踪器，这些做法都可以帮助最大限度地延长电池寿命：</p>
-<ul>
-<li><strong>降低更新频率：</strong> 每 5 分钟更新一次而不是每 30 秒更新一次，可大大减少电池消耗。对于移动缓慢的资产（牲畜、存储设备），低更新率通常就足够了。</li>
-<li><strong>使用运动触发的更新：</strong> 许多跟踪器仅在检测到移动时才支持激活高频更新。这非常适合跟踪停放的车辆或存储的设备。</li>
-<li><strong>优化 GPS 修复时间：</strong> 使用支持多个卫星星座 (GPS + GLONASS + Galileo) 的跟踪器可以加快修复速度，这意味着 GPS 芯片全功率运行的时间更短。</li>
-<li><strong>避免极端温度：</strong> 锂电池在低温下会损失大量容量。尽可能将追踪器保持在适中的温度下，尤其是在存放时。</li>
-<li><strong>部署前充满电：</strong> 以 100% 的电量开始长期部署是显而易见的，但值得一提的是，部分电量会在数周内迅速复合。</li>
-<li><strong>特别是对于 Loko：</strong> 调整固件更新间隔以匹配您的使用案例。对于移动缓慢的资产，每 2-5 分钟更新一次可将电池寿命延长至数月。</li>
-</ul>
+<h2>实测你的续航</h2>
+<ol>
+<li>将Air充满电。</li>
+<li>设置你打算使用的间隔。</li>
+<li>放在实际使用的位置，天空视野相近。</li>
+<li>记录位置停止到达的时间。</li>
+<li>用配置工具通过USB读取设备日志，查看最后记录的位置；Air最多保存3,100个位置点。</li>
+</ol>
 </div>
 </div>
-<!-- FAQ -->
 <div class="content-block">
 <div class="container">
-<h2>GPS 跟踪器电池寿命：常见问题解答</h2>
+<h2>与其他定位器比较</h2>
+<p>电池数据只有在相同更新频率下才能比较。以天或周标注续航的定位器，可能假设了较长间隔、省电区域或低功耗模式。比较时，请查找各厂商在你实际使用间隔下的数据。</p>
+</div>
+</div>
+<div class="content-block">
+<div class="container">
+<h2>相关Loko指南</h2>
+<p>阅读<a href="/zh/specifications/">Loko技术规格</a>、<a href="/zh/lora-gps-tracker/">LoRa GPS定位器指南</a>和<a href="/zh/setup-guides/">设置指南</a>。</p>
+</div>
+</div>
+<div class="content-block">
+<div class="container">
+<h2>常见问题</h2>
 <div class="faq-item">
-<h3>为什么大多数 GPS 追踪器的电池寿命如此短？</h3>
-<p>大多数 GPS 跟踪器使用蜂窝 (4G/LTE) 无线电来传输位置数据。蜂窝调制解调器在主动传输期间消耗 200-500 毫安的电流，这是一个巨大的电流消耗，会迅速耗尽小电池。即使采用积极的睡眠模式，周期性的蜂窝唤醒也会使袖珍设备无法实现数周的电池寿命。</p>
+<h3>Loko电池能用多久？</h3>
+<p>取决于更新间隔。200 mAh电池在1秒间隔下约2小时，长间隔下最长12个月。两者之间取决于你的设置，请按实际用途测量。</p>
 </div>
 <div class="faq-item">
-<h3>Loko如何实现长达1年的电池寿命？</h3>
-<p>Loko 使用 LoRa 无线电而不是蜂窝网络。 LoRa 的传输峰值电流仅为 20-40 毫安，而蜂窝网络的传输电流为 200-500mA，传输电流大约减少了 10 倍。结合深度睡眠模式（两次传输之间消耗的电流小于 1 微安），Loko 的总平均电流消耗大大低于任何蜂窝跟踪器。小型充电电池的使用寿命长达 1 年。</p>
+<h3>为什么更新间隔这么重要？</h3>
+<p>每次更新都会唤醒GPS和无线电，耗电数十毫安，而休眠时低于10微安。频繁更新让定位器几乎一直处于工作状态；长间隔让它几乎一直休眠。</p>
 </div>
 <div class="faq-item">
-<h3>Loko GPS Air 需要多久充电一次？</h3>
-<p>在正常的更新间隔下，Loko Air 大约每月需要充电一次。与需要每天或每周充电的蜂窝跟踪器相比，这是可用性方面的根本区别 - 特别是对于频繁访问跟踪器不方便的部署，例如狗项圈、农用车辆或远程部署的传感器。</p>
+<h3>充电需要多长时间？</h3>
+<p>通过USB-C约60分钟。</p>
 </div>
 <div class="faq-item">
-<h3>我可以进一步延长 Loko 的电池寿命吗？</h3>
-<p>是的。开源固件允许您配置更长的 GPS 更新间隔 - 例如，每 5 分钟而不是每 30 秒传输一次，从而将电池寿命显着延长到几个月。更新频率和电池寿命之间的权衡完全由用户控制。</p>
+<h3>Loko Ground用同样的电池吗？</h3>
+<p>不。Loko Ground使用18650电池，不含在包装内。</p>
 </div>
 <div class="faq-item">
-<h3>寒冷天气会影响 GPS 追踪器的电池寿命吗？</h3>
-<p>是的。锂电池容量在低温下会降低——预计在 0°C 时大约会降低 20-30%，在 -20°C 以下则降低 50% 或更多。这同样会影响所有 GPS 跟踪器。对于寒冷天气使用，请使智能设备尽可能接近体温（例如在不主动跟踪时将其放在夹克口袋中）。</p>
+<h3>长途外出时电池耗尽会怎样？</h3>
+<p>电池耗尽后定位器停止发送。Loko应用会保留最后收到的位置及其到达时间，但不会提示位置已过时，请注意查看时间。</p>
 </div>
 </div>
 </div>
-<!-- CTA -->
-<div class="content-block" style="border-bottom: none; padding-bottom: var(--spacing-xl);">
+<div class="content-block" style="border-bottom:0;">
 <div class="container">
 <div class="cta-block">
-<p>两次充电之间最长可达 1 年。 14 克以下。零月费。 LoRa 无线电是 Loko 能够完成蜂窝跟踪器无法完成的任务的原因。</p>
-<p><strong>Loko GPS 跟踪器：同等尺寸和价格的任何实时 GPS 跟踪器中电池寿命最长的。</strong></p>
-<p>了解完整的产品详细信息，请访问 <a href="https://www.nolilab.com" style="color: var(--accent); font-weight: 500;">nolilab.com</a></p>
-<br/>
-<a class="cta-btn" href="/zh/#shop">店铺 Loko →</a>
+<p><strong>Loko在无线电范围内追踪狗、无人机或设备，无需SIM卡，没有月费。</strong></p>
+<a class="cta-btn" href="/zh/#pricing">购买Loko</a>
 </div>
 </div>
 </div>
