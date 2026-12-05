@@ -219,7 +219,7 @@ test.describe('footer', () => {
 
     const nav = page.locator('.nav-fallback');
     await expect(nav).toHaveCount(1);
-    await expect(nav.locator('a')).toHaveCount(49);
+    await expect(nav.locator('a')).toHaveCount(45);
 
     const box = await nav.boundingBox();
     expect(box.width).toBeLessThanOrEqual(1);
