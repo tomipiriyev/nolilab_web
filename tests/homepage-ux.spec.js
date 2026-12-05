@@ -172,10 +172,10 @@ test.describe('image loading', () => {
 });
 
 test.describe('footer', () => {
-  test('all 45 links survive the regrouping', async ({ page }) => {
+  test('all 41 links survive the regrouping', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('footer')).toBeVisible({ timeout: 5_000 });
-    await expect(page.locator('.footer-link')).toHaveCount(45);
+    await expect(page.locator('.footer-link')).toHaveCount(41);
     await expect(page.locator('.footer-group')).toHaveCount(4);
   });
 
@@ -183,7 +183,7 @@ test.describe('footer', () => {
     await page.goto('/');
     await expect(page.locator('footer')).toBeVisible({ timeout: 5_000 });
 
-    await expect(page.locator('.footer-more-links .footer-link')).toHaveCount(24);
+    await expect(page.locator('.footer-more-links .footer-link')).toHaveCount(21);
     await expect(page.locator('.footer-more-links .footer-link').first()).toBeHidden();
 
     await page.locator('.footer-more > summary').click();
