@@ -23,3 +23,10 @@
 
 /
   Cache-Control: public, max-age=0, must-revalidate
+
+# Keep the pages.dev copies out of search results. Search engines were listing
+# nolilab-web.pages.dev URLs in place of www.nolilab.com. Branch previews too.
+https://nolilab-web.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.nolilab-web.pages.dev/*
+  X-Robots-Tag: noindex

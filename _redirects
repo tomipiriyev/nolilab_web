@@ -1,11 +1,7 @@
 # ── Canonical host and protocol ───────────────────────────────────────────────
 # Preferred origin is https://www.nolilab.com/. Keep all crawlers on one host.
-http://nolilab.com/         https://www.nolilab.com/ 301!
-https://nolilab.com/        https://www.nolilab.com/ 301!
-http://www.nolilab.com/     https://www.nolilab.com/ 301!
-http://nolilab.com/*        https://www.nolilab.com/:splat 301!
-https://nolilab.com/*       https://www.nolilab.com/:splat 301!
-http://www.nolilab.com/*    https://www.nolilab.com/:splat 301!
+# Pages _redirects only accepts relative paths, so apex/http -> https://www
+# must be a Cloudflare Redirect Rule (dashboard), not lines in this file.
 
 # ── Trailing slash normalization for directory pages ─────────────────────────
 # Canonicals and sitemap entries use trailing slashes for HTML directory URLs.
@@ -143,22 +139,10 @@ http://www.nolilab.com/*    https://www.nolilab.com/:splat 301!
 /blog/ultra-compact-gps-tracker-recommended.html   /smallest-gps-tracker/             301
 
 # EN blog posts: slug.html → slug/
-/blog/:slug.html            /blog/:slug/        301
 
 # Language blog posts: slug.html → slug/
-/es/blog/:slug.html         /es/blog/:slug/     301
-/fr/blog/:slug.html         /fr/blog/:slug/     301
-/ja/blog/:slug.html         /ja/blog/:slug/     301
-/ru/blog/:slug.html         /ru/blog/:slug/     301
-/zh/blog/:slug.html         /zh/blog/:slug/     301
 
 # Blog post URLs also canonicalize to trailing-slash directory URLs.
-/blog/:slug                  /blog/:slug/        301
-/es/blog/:slug               /es/blog/:slug/     301
-/fr/blog/:slug               /fr/blog/:slug/     301
-/ja/blog/:slug               /ja/blog/:slug/     301
-/ru/blog/:slug               /ru/blog/:slug/     301
-/zh/blog/:slug               /zh/blog/:slug/     301
 
 # ── Legacy Shopify product URLs ────────────────────────────────────────────────
 /products/loko              /lora-gps-tracker/  301
@@ -177,10 +161,6 @@ http://www.nolilab.com/*    https://www.nolilab.com/:splat 301!
 /product/loko/              /lora-gps-tracker/  301
 /product/loko-bundle        /lora-gps-tracker/  301
 /product/loko-bundle/       /lora-gps-tracker/  301
-/:lang/product/loko         /:lang/lora-gps-tracker/ 301
-/:lang/product/loko/        /:lang/lora-gps-tracker/ 301
-/:lang/product/loko-bundle  /:lang/lora-gps-tracker/ 301
-/:lang/product/loko-bundle/ /:lang/lora-gps-tracker/ 301
 
 # ── Legacy Shopify blog URLs (/blogs/news/* → /blog/*) ─────────────────────────
 # Renamed/merged posts — must match before the generic splat rule below,
@@ -194,27 +174,21 @@ http://www.nolilab.com/*    https://www.nolilab.com/:splat 301!
 
 /blogs/news                 /blog/              301
 /blogs/news/                /blog/              301
-/blogs/news/*               /blog/:splat/       301
 
 /ja/blogs/news              /ja/blog/           301
 /ja/blogs/news/             /ja/blog/           301
-/ja/blogs/news/*            /ja/blog/:splat/    301
 
 /es/blogs/news              /es/blog/           301
 /es/blogs/news/             /es/blog/           301
-/es/blogs/news/*            /es/blog/:splat/    301
 
 /ru/blogs/news              /ru/blog/           301
 /ru/blogs/news/             /ru/blog/           301
-/ru/blogs/news/*            /ru/blog/:splat/    301
 
 /fr/blogs/news              /fr/blog/           301
 /fr/blogs/news/             /fr/blog/           301
-/fr/blogs/news/*            /fr/blog/:splat/    301
 
 /zh/blogs/news              /zh/blog/           301
 /zh/blogs/news/             /zh/blog/           301
-/zh/blogs/news/*            /zh/blog/:splat/    301
 
 # ── Legacy Shopify /pages/* URLs ───────────────────────────────────────────────
 /pages/software             /software/          301
@@ -227,32 +201,20 @@ http://www.nolilab.com/*    https://www.nolilab.com/:splat 301!
 /pages/loko-hub             /lora-gps-tracker/  301
 
 # Language-prefixed /pages/* — exceptions (slug ≠ destination) come first
-/:lang/pages/specs                    /:lang/specifications/    301
-/:lang/pages/technical-specifications /:lang/specifications/    301
-/:lang/pages/faq                      /:lang/setup-guides/      301
-/:lang/pages/loko-hub                 /:lang/lora-gps-tracker/  301
-/:lang/pages/videos                   /:lang/setup-guides/      301
 # Generic fallback: slug maps directly (software→software, lorawan→lorawan, etc.)
-/:lang/pages/:slug                    /:lang/:slug/             301
 
 # ── Cart ─────────────────────────────────────────────────────────────────────
 /cart                                 /                         301
-/cart/*                               /                         301
-/:lang/cart                           /:lang/                   301
-/:lang/cart/*                         /:lang/                   301
 
 # ── Stale root-level tool files ───────────────────────────────────────────────
 /LokoConfigTool.html                  /loko-config-tool/        301
 
 # ── Shop ─────────────────────────────────────────────────────────────────────
 /shop                                 /lora-gps-tracker/        301
-/:lang/shop                           /:lang/lora-gps-tracker/  301
 
 # ── Search and locale endpoints ──────────────────────────────────────────────
 /search                               /                         301
-/:lang/search                         /:lang/                   301
 /localization                         /                         301
-/:lang/localization                   /:lang/                   301
 
 # ── Policies ─────────────────────────────────────────────────────────────────
 /privacy-policy                       /privacy/                 301
@@ -260,27 +222,14 @@ http://www.nolilab.com/*    https://www.nolilab.com/:splat 301!
 /policies/contact-information         /contact/                 301
 /policies/refund-policy               /contact/                 301
 /policies/terms-of-service            /privacy/                 301
-/policies/*                           /privacy/                 301
-/:lang/privacy-policy                 /:lang/privacy/           301
-/:lang/policies/privacy-policy        /:lang/privacy/           301
-/:lang/policies/contact-information   /:lang/contact/           301
-/:lang/policies/refund-policy         /:lang/contact/           301
-/:lang/policies/terms-of-service      /:lang/privacy/           301
-/:lang/policies/*                     /:lang/privacy/           301
 
 # ── Collections ──────────────────────────────────────────────────────────────
 /collections/drone                    /drone-recovery-gps-tracker/ 301
 /collections/drone/                   /drone-recovery-gps-tracker/ 301
 /collections/drone.atom               /drone-recovery-gps-tracker/ 301
-/collections/*                        /lora-gps-tracker/        301
-/:lang/collections/drone              /:lang/drone-recovery-gps-tracker/ 301
-/:lang/collections/drone/             /:lang/drone-recovery-gps-tracker/ 301
-/:lang/collections/drone.atom         /:lang/drone-recovery-gps-tracker/ 301
-/:lang/collections/*                  /:lang/lora-gps-tracker/  301
 
 # ── Legacy atom feed ─────────────────────────────────────────────────────────
 /blogs/news.atom                      /blog/                    301
-/:lang/blogs/news.atom                /:lang/blog/              301
 
 # ── Cannibalization consolidation (English-only; translations kept) ──────────
 # Thin duplicate landing pages 301'd into their stronger siblings to consolidate
@@ -299,13 +248,10 @@ http://www.nolilab.com/*    https://www.nolilab.com/:splat 301!
 # ── /jp/ alias → /ja/ ────────────────────────────────────────────────────────
 /jp                                   /ja/                      301
 /jp/                                  /ja/                      301
-/jp/*                                 /ja/:splat                301
 
 # ── /[lang]/nolilab → /[lang]/ ───────────────────────────────────────────────
-/:lang/nolilab                        /:lang/                   301
 
 # ── Double /blog/blog/ path bug (group 3) ────────────────────────────────────
-/:lang/blog/blog/:slug                /:lang/blog/:slug/        301
 
 # ── ChirpStack guide renamed 2026-07-26 ──────────────────────────────────────
 # Cloudflare ignores this file, so physical stub pages exist too.
@@ -315,3 +261,82 @@ http://www.nolilab.com/*    https://www.nolilab.com/:splat 301!
 /ja/lorawan-chirpstack/               /ja/chirpstack/           301
 /ru/lorawan-chirpstack/               /ru/chirpstack/           301
 /zh/lorawan-chirpstack/               /zh/chirpstack/           301
+
+# Trailing-slash twins: Pages matches the source path exactly, so
+# /pages/specs/ is not caught by a /pages/specs rule.
+/nolilab/                               /                         301
+/blog/loko-gps-tracker-firmware-update-v1-3-0/ /blog/how-to-upgrade-loko-firmware/ 301
+/blog/loko-gps-tracker-firmware-update-v1-4-0/ /blog/how-to-upgrade-loko-firmware/ 301
+/blog/ultra-compact-gps-tracker-recommended/ /smallest-gps-tracker/ 301
+/pages/software/                        /software/                301
+/pages/contact/                         /contact/                 301
+/pages/lorawan/                         /lorawan/                 301
+/pages/specs/                           /specifications/          301
+/pages/technical-specifications/        /specifications/          301
+/pages/videos/                          /blog/                    301
+/pages/faq/                             /setup-guides/            301
+/pages/loko-hub/                        /lora-gps-tracker/        301
+/cart/                                  /                         301
+/search/                                /                         301
+/localization/                          /                         301
+/privacy-policy/                        /privacy/                 301
+/policies/privacy-policy/               /privacy/                 301
+/policies/contact-information/          /contact/                 301
+/policies/refund-policy/                /contact/                 301
+/policies/terms-of-service/             /privacy/                 301
+
+# ── Dynamic rules (placeholders and splats) ─────────────────────────────────
+# Keep every dynamic rule BELOW all static rules. Cloudflare Pages allows 100
+# dynamic rules, and once one appears, every later line counts against that
+# limit. With dynamic rules near the top, Pages skipped everything after
+# rule ~100, including the old-URL 301s.
+/blog/:slug.html            /blog/:slug/        301
+/es/blog/:slug.html         /es/blog/:slug/     301
+/fr/blog/:slug.html         /fr/blog/:slug/     301
+/ja/blog/:slug.html         /ja/blog/:slug/     301
+/ru/blog/:slug.html         /ru/blog/:slug/     301
+/zh/blog/:slug.html         /zh/blog/:slug/     301
+/blog/:slug                  /blog/:slug/        301
+/es/blog/:slug               /es/blog/:slug/     301
+/fr/blog/:slug               /fr/blog/:slug/     301
+/ja/blog/:slug               /ja/blog/:slug/     301
+/ru/blog/:slug               /ru/blog/:slug/     301
+/zh/blog/:slug               /zh/blog/:slug/     301
+/:lang/product/loko         /:lang/lora-gps-tracker/ 301
+/:lang/product/loko/        /:lang/lora-gps-tracker/ 301
+/:lang/product/loko-bundle  /:lang/lora-gps-tracker/ 301
+/:lang/product/loko-bundle/ /:lang/lora-gps-tracker/ 301
+/blogs/news/*               /blog/:splat/       301
+/ja/blogs/news/*            /ja/blog/:splat/    301
+/es/blogs/news/*            /es/blog/:splat/    301
+/ru/blogs/news/*            /ru/blog/:splat/    301
+/fr/blogs/news/*            /fr/blog/:splat/    301
+/zh/blogs/news/*            /zh/blog/:splat/    301
+/:lang/pages/specs                    /:lang/specifications/    301
+/:lang/pages/technical-specifications /:lang/specifications/    301
+/:lang/pages/faq                      /:lang/setup-guides/      301
+/:lang/pages/loko-hub                 /:lang/lora-gps-tracker/  301
+/:lang/pages/videos                   /:lang/setup-guides/      301
+/:lang/pages/:slug                    /:lang/:slug/             301
+/cart/*                               /                         301
+/:lang/cart                           /:lang/                   301
+/:lang/cart/*                         /:lang/                   301
+/:lang/shop                           /:lang/lora-gps-tracker/  301
+/:lang/search                         /:lang/                   301
+/:lang/localization                   /:lang/                   301
+/policies/*                           /privacy/                 301
+/:lang/privacy-policy                 /:lang/privacy/           301
+/:lang/policies/privacy-policy        /:lang/privacy/           301
+/:lang/policies/contact-information   /:lang/contact/           301
+/:lang/policies/refund-policy         /:lang/contact/           301
+/:lang/policies/terms-of-service      /:lang/privacy/           301
+/:lang/policies/*                     /:lang/privacy/           301
+/collections/*                        /lora-gps-tracker/        301
+/:lang/collections/drone              /:lang/drone-recovery-gps-tracker/ 301
+/:lang/collections/drone/             /:lang/drone-recovery-gps-tracker/ 301
+/:lang/collections/drone.atom         /:lang/drone-recovery-gps-tracker/ 301
+/:lang/collections/*                  /:lang/lora-gps-tracker/  301
+/:lang/blogs/news.atom                /:lang/blog/              301
+/jp/*                                 /ja/:splat                301
+/:lang/nolilab                        /:lang/                   301
+/:lang/blog/blog/:slug                /:lang/blog/:slug/        301
