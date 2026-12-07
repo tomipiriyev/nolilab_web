@@ -40,3 +40,30 @@ for (const lang of LANGS) {
     }
   });
 }
+
+// Language switcher: every option must point at a real equivalent page.
+// /<lang>/meshtastic/ carries in-content [data-langlink] links, which used to
+// crash layout.js before the switcher was initialised (all options stayed "#").
+for (const lang of LANGS.filter((l) => l.code !== 'en')) {
+  test(`${lang.code}: language switcher works on a page with in-content lang links`, async ({ page }) => {
+    await page.goto(`/${lang.code}/meshtastic/`);
+    await expect(page.locator('.current-lang')).toHaveText(lang.label, { timeout: 5_000 });
+    const hrefs = await page.locator('.language-option').evaluateAll((els) =>
+      Object.fromEntries(els.map((e) => [e.dataset.lang, e.getAttribute('href')])));
+    expect(hrefs.en).toBe('/meshtastic/');
+    for (const l of LANGS.filter((x) => x.code !== 'en')) {
+      expect(hrefs[l.code]).toBe(`/${l.code}/meshtastic/`);
+    }
+  });
+}
+
+test('language switcher on an English-only page goes to each language homepage', async ({ page }) => {
+  await page.goto('/loko-config-tool/');
+  await expect(page.locator('header')).toBeVisible({ timeout: 5_000 });
+  const hrefs = await page.locator('.language-option').evaluateAll((els) =>
+    Object.fromEntries(els.map((e) => [e.dataset.lang, e.getAttribute('href')])));
+  expect(hrefs.en).toBe('/loko-config-tool/');
+  for (const l of LANGS.filter((x) => x.code !== 'en')) {
+    expect(hrefs[l.code]).toBe(`/${l.code}/`);
+  }
+});
