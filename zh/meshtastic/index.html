@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+
+<html lang="zh">
+<head>
+<link href="/css/partials.css?v=20260906" rel="stylesheet"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5" name="viewport"/>
+<title>如何将 Loko 连接到 Meshtastic | 设置指南 | nolilab</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link crossorigin="" href="https://cdnjs.cloudflare.com" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/></noscript>
+<link as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/></noscript>
+<link as="font" crossorigin="anonymous" href="https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.woff2" rel="preload" type="font/woff2"/>
+<link href="/css/fa-subset.css" rel="stylesheet"/>
+<meta content="将 Loko Air 的 GPS 位置发送到 Meshtastic 网状网络：刷写实验版固件，使地区、预设、信道和密钥与你的节点一致，然后在 Meshtastic 应用中找到追踪器。" name="description"/>
+<meta content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" name="robots"/>
+<link href="https://www.nolilab.com/zh/meshtastic/" rel="canonical"/>
+<link href="https://www.nolilab.com/meshtastic/" hreflang="en" rel="alternate"/>
+<link href="https://www.nolilab.com/es/meshtastic/" hreflang="es" rel="alternate"/>
+<link href="https://www.nolilab.com/fr/meshtastic/" hreflang="fr" rel="alternate"/>
+<link href="https://www.nolilab.com/ja/meshtastic/" hreflang="ja" rel="alternate"/>
+<link href="https://www.nolilab.com/ru/meshtastic/" hreflang="ru" rel="alternate"/>
+<link href="https://www.nolilab.com/zh/meshtastic/" hreflang="zh" rel="alternate"/>
+<link href="https://www.nolilab.com/meshtastic/" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="如何将 Loko 连接到 Meshtastic | 设置指南 | nolilab" property="og:title"/>
+<meta content="让你的 GPS 追踪器 Loko Air 加入 Meshtastic 网状网络：实验版固件、一致的无线设置和 Meshtastic 应用，五个步骤即可完成。" property="og:description"/>
+<meta content="https://www.nolilab.com/zh/meshtastic/" property="og:url"/>
+<meta content="https://www.nolilab.com/images/meshtastic/config-tool-meshtastic-tab.png" property="og:image"/>
+<meta content="nolilab" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="如何将 Loko 连接到 Meshtastic | 设置指南 | nolilab" name="twitter:title"/>
+<meta content="让你的 GPS 追踪器 Loko Air 加入 Meshtastic 网状网络：实验版固件、一致的无线设置和 Meshtastic 应用，五个步骤即可完成。" name="twitter:description"/>
+<meta content="https://www.nolilab.com/images/meshtastic/config-tool-meshtastic-tab.png" name="twitter:image"/>
+<style>
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f6f8fa;
+      --text-primary: #24292e;
+      --text-secondary: #57606a;
+      --accent: #238636;
+      --accent-hover: #2ea043;
+      --border: #d0d7de;
+      --font-mono: 'IBM Plex Mono', 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', monospace;
+      --font-sans: 'IBM Plex Sans', 'Inter', 'Inter-fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --spacing-xs: 0.5rem;
+      --spacing-sm: 1rem;
+      --spacing-md: 1.5rem;
+      --spacing-lg: 2rem;
+      --spacing-xl: 3rem;
+      --radius-sm: 0.25rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px rgba(0,0,0,0.08);
+      --shadow-lg: 0 10px 15px rgba(0,0,0,0.12);
+      /* annotation-only colours for the numbered callouts drawn over screenshots */
+      --hl: #d29922;
+      --hl-red: #cf222e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    /* ---------- layout ---------- */
+    .lorawan-container {
+      padding: var(--spacing-xl) 0;
+      background-color: var(--bg-primary);
+      overflow-x: hidden;
+    }
+
+    .lorawan-content {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 var(--spacing-md);
+    }
+
+    .lorawan-content > p {
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .lorawan-content b,
+    .lorawan-content strong { color: var(--text-primary); font-weight: 600; }
+
+    .lorawan-content a { color: var(--accent); text-decoration: none; }
+    .lorawan-content a:hover { text-decoration: underline; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px 7px;
+      color: var(--text-primary);
+    }
+
+    /* ---------- hero ---------- */
+    .lorawan-hero {
+      text-align: center;
+      padding: 0 var(--spacing-md) var(--spacing-lg);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: var(--spacing-xl);
+      max-width: 1120px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .lorawan-hero .kicker {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 3px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .lorawan-hero h1 {
+      font-family: var(--font-sans);
+      font-size: 2.5rem;
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .lorawan-hero p {
+      color: var(--text-secondary);
+      font-size: 1.125rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .lorawan-hero .meta {
+      margin-top: var(--spacing-md);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    /* ---------- requirements box ---------- */
+    .req {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-lg);
+      margin: 0 0 var(--spacing-md);
+    }
+
+    .req h3 {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 2px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .req ul { list-style: none; }
+
+    .req li {
+      display: flex;
+      gap: 12px;
+      padding: 9px 0;
+      align-items: flex-start;
+    }
+
+    .req li:not(:last-child) { border-bottom: 1px solid var(--border); }
+    .req li .dot { flex: 0 0 auto; color: var(--accent); font-weight: 700; }
+    .req li > div > b { display: block; }
+    .req li span { color: var(--text-secondary); font-size: 0.9375rem; }
+
+    /* ---------- step badge ---------- */
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: var(--spacing-xl) 0 var(--spacing-xs);
+      scroll-margin-top: 24px;
+    }
+
+    .step .num {
+      flex: 0 0 auto;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: rgba(35, 134, 54, 0.08);
+      border: 1px solid rgba(35, 134, 54, 0.25);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 1.125rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step h2 {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .lead {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      margin: 0 0 var(--spacing-md);
+    }
+
+    /* ---------- field list ---------- */
+    .fields {
+      list-style: none;
+      margin: var(--spacing-md) 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-secondary);
+      padding: var(--spacing-xs) var(--spacing-md);
+    }
+    .fields li {
+      padding: 10px 0;
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+    }
+    .fields li:not(:last-child) { border-bottom: 1px solid var(--border); }
+
+    /* ---------- figure + overlay highlights ---------- */
+    figure { margin: var(--spacing-md) 0 var(--spacing-sm); }
+
+    .shot {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .shot img { display: block; width: 100%; height: auto; }
+
+    /* highlight ring drawn over a region (positioned in %) */
+    .hl {
+      position: absolute;
+      border: 3px solid var(--hl);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 0 0 2px rgba(255,255,255,.6), 0 0 18px 3px rgba(210,153,34,.4);
+      pointer-events: none;
+    }
+    .hl.red {
+      border-color: var(--hl-red);
+      box-shadow: 0 0 0 2px rgba(255,255,255,.6), 0 0 18px 3px rgba(207,34,46,.4);
+    }
+    .hl.green {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(255,255,255,.6), 0 0 18px 3px rgba(35,134,54,.4);
+    }
+
+    /* little numbered tag attached to a highlight */
+    .tag {
+      position: absolute;
+      z-index: 5;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--hl);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+      transform: translate(-50%,-50%);
+    }
+    .tag.red { background: var(--hl-red); }
+    .tag.green { background: var(--accent); }
+
+    figcaption {
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      margin-top: var(--spacing-sm);
+      font-family: var(--font-mono);
+    }
+
+    /* ---------- callout / note ---------- */
+    .note {
+      display: flex;
+      gap: 14px;
+      border-radius: var(--radius-md);
+      padding: var(--spacing-md);
+      margin: var(--spacing-md) 0;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      background: rgba(35, 134, 54, 0.06);
+    }
+    .note .ic { flex: 0 0 auto; font-size: 20px; line-height: 1.3; }
+    .note .bd { font-size: 0.9375rem; color: var(--text-secondary); }
+    .note .bd b { color: var(--text-primary); }
+    .note.warn { border-left-color: var(--hl); background: rgba(210,153,34,.07); }
+    .note.crit { border-left-color: var(--hl-red); background: rgba(207,34,46,.06); }
+
+    /* ---------- checklist ---------- */
+    .checklist {
+      margin: var(--spacing-md) 0;
+      padding: var(--spacing-lg);
+      border: 1px dashed var(--accent);
+      border-radius: var(--radius-md);
+      background: rgba(35, 134, 54, 0.05);
+    }
+    .checklist h3 {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 2px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: var(--spacing-sm);
+    }
+    .checklist ul { list-style: none; }
+    .checklist li {
+      display: flex;
+      gap: 10px;
+      padding: 7px 0;
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+    }
+    .checklist li .box { flex: 0 0 auto; color: var(--accent); font-weight: 700; font-family: var(--font-mono); }
+
+    /* ---------- finish ---------- */
+    .done {
+      margin-top: var(--spacing-xl);
+      padding: var(--spacing-xl);
+      text-align: center;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+    }
+    .done h2 { margin: 0 0 var(--spacing-xs); font-family: var(--font-sans); font-size: 1.5rem; font-weight: 600; }
+    .done p { color: var(--text-secondary); max-width: 520px; margin: 0 auto; }
+
+    /* ---------- next guide link ---------- */
+    .next-guide {
+      display: block;
+      margin: var(--spacing-lg) 0 0;
+      padding: var(--spacing-md) var(--spacing-lg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--bg-secondary);
+      text-decoration: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .next-guide:hover { border-color: var(--accent); box-shadow: var(--shadow-md); text-decoration: none; }
+    .next-guide .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .next-guide .title {
+      display: block;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--text-primary);
+      margin: 4px 0 2px;
+    }
+    .next-guide .sub { font-size: 0.9375rem; color: var(--text-secondary); }
+
+    /* ---------- numbered sub-steps ---------- */
+    .substeps {
+      margin: var(--spacing-sm) 0 var(--spacing-md) 1.5rem;
+      color: var(--text-secondary);
+    }
+    .substeps li { padding: 4px 0 4px 4px; }
+    .shot.narrow { max-width: 820px; margin: 0 auto; }
+    .shot.tiny { max-width: 300px; margin: 0 auto; }
+    @media (max-width: 600px) {
+      .lorawan-container { padding: var(--spacing-lg) 0; }
+      .lorawan-hero h1 { font-size: 1.75rem; }
+      .step .num { width: 40px; height: 40px; font-size: 1.125rem; }
+      .step h2 { font-size: 1.25rem; }
+    }
+  </style>
+<style>
+  @font-face {
+    font-family: 'Inter-fallback';
+    src: local('Arial');
+    ascent-override: 90.44%;
+    descent-override: 22.52%;
+    line-gap-override: 0%;
+    size-adjust: 107.64%;
+  }
+</style>
+<script defer="" src="/js/layout.js?v=20261110"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "如何将 GPS 追踪器 Loko Air 连接到 Meshtastic 网状网络",
+  "description": "将 Loko Air 的位置发送到 Meshtastic 的分步说明：安装 Loko Air 实验版固件，在 Meshtastic 应用中设置 Meshtastic 节点，将 Loko Air 连接到 Loko 配置工具，把 Transmit Mode 切换为 Meshtastic 并使地区、预设、信道名称和密钥一致，然后在 Meshtastic 的 Nodes 列表和地图上找到追踪器。",
+  "url": "https://www.nolilab.com/zh/meshtastic/",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "totalTime": "PT15M",
+  "image": "https://www.nolilab.com/images/meshtastic/config-tool-meshtastic-tab.png",
+  "author": {
+    "@type": "Person",
+    "name": "Tamleykha Piriyev",
+    "url": "https://www.nolilab.com/author/tamleykha-piriyev/",
+    "sameAs": [
+      "https://www.linkedin.com/in/tomi-piriyev-33593354/",
+      "https://github.com/tomipiriyev"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "nolilab",
+    "url": "https://www.nolilab.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.nolilab.com/images/nolilab-logo-2.png"
+    }
+  },
+  "supply": [
+    {
+      "@type": "HowToSupply",
+      "name": "GPS 追踪器 Loko Air"
+    },
+    {
+      "@type": "HowToSupply",
+      "name": "用于接收位置的 Meshtastic 节点"
+    },
+    {
+      "@type": "HowToSupply",
+      "name": "USB-C 数据线"
+    }
+  ],
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "装有 Chrome 或 Edge 的电脑和 Loko 配置工具"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "手机上的 Meshtastic 应用"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "安装 Loko Air 实验版固件",
+      "text": "打开 Loko 配置工具，依次点击 Firmware Update 和 Loko Air。通过 USB 连接 Loko Air，选择 Experimental (v2.1.14)，点击 Flash Firmware 并等待出现 Flash complete。然后拔下 Loko Air 再重新插上。",
+      "url": "https://www.nolilab.com/zh/meshtastic/#step-1",
+      "image": "https://www.nolilab.com/images/meshtastic/config-tool-flash-experimental.png"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "设置你的 Meshtastic 节点",
+      "text": "通过蓝牙将 Meshtastic 应用连接到你的节点，并设置其 LoRa 地区。记下预设、主信道名称和信道密钥，并将 frequency slot 保持为 0。",
+      "url": "https://www.nolilab.com/zh/meshtastic/#step-2"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "将 Loko Air 连接到配置工具",
+      "text": "依次点击 Configuration、Loko Air 和 Connect，然后选择 Loko Air 的端口。工具连接后，按钮变为绿色并显示 Disconnect。",
+      "url": "https://www.nolilab.com/zh/meshtastic/#step-3"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "将 Loko Air 切换到 Meshtastic 模式",
+      "text": "将 Transmit Mode 设为 Meshtastic。在 Meshtastic Mode 选项卡中，选择与节点相同的地区和预设，输入相同的信道名称和信道密钥，然后点击 Save Changes。",
+      "url": "https://www.nolilab.com/zh/meshtastic/#step-4",
+      "image": "https://www.nolilab.com/images/meshtastic/config-tool-meshtastic-tab.png"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "在网状网络上找到 Loko Air",
+      "text": "将 Loko Air 带到户外并开机。获得 GPS 定位后，它会以 Loko 加节点 ID 中四个字符的名称出现在 Meshtastic 的 Nodes 列表中，并显示在地图上。",
+      "url": "https://www.nolilab.com/zh/meshtastic/#step-5"
+    }
+  ],
+  "inLanguage": "zh"
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://www.nolilab.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "设置指南",
+      "item": "https://www.nolilab.com/zh/setup-guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Meshtastic",
+      "item": "https://www.nolilab.com/zh/meshtastic/"
+    }
+  ],
+  "inLanguage": "zh"
+}</script>
+</head>
+<body>
+<div id="site-header"></div>
+<main class="lorawan-container">
+<!-- ============================ HERO ============================ -->
+<header class="lorawan-hero">
+<div class="kicker">Loko · 设置指南</div>
+<h1>将 Loko 连接到 Meshtastic</h1>
+<p>Loko Air 可以把位置直接发送到<b>Meshtastic</b>网状网络。安装实验版固件，让几项无线设置与你的 Meshtastic 节点一致，追踪器就会像其他节点一样出现在 Meshtastic 应用中，只需五个步骤。</p>
+<div class="meta">约 15 分钟 · 实验版固件</div>
+</header>
+<div class="lorawan-content">
+<!-- ============================ INTRO ============================ -->
+<p><a href="https://meshtastic.org/" rel="noopener" target="_blank">Meshtastic</a>是一个开源、离网的网状网络，基于低成本的 LoRa 无线电。在<b>Meshtastic 模式</b>下，Loko Air 会发送标准的 Meshtastic 位置包和节点信息包。范围内的任何 Meshtastic 节点都能接收，网状网络还会把它们转发给更远的节点。</p>
+<p>Meshtastic 是第三种<b>Transmit Mode</b>，另外两种是<b>P2P</b>和<b>LoRaWAN</b>，同一时间只有一种模式生效。Loko Air 处于 Meshtastic 模式时，Loko Ground 和 Loko 应用不会收到它的位置。你可以随时在配置工具中切换回 P2P。</p>
+<div class="note crit">
+<span class="ic">🧪</span>
+<div class="bd"><b>实验功能。</b> Meshtastic 模式仅包含在 Loko Air 实验版固件<b>v2.1.14</b>中，当前正式版不包含。请用于测试，并<a href="/zh/contact/">告诉我们</a>哪些可用、哪些不可用。</div>
+</div>
+<!-- ============================ REQUIREMENTS ============================ -->
+<div class="req">
+<h3>你需要准备</h3>
+<ul>
+<li><span class="dot">▸</span><div><b>一台 Loko Air 追踪器</b><span>已充电，USB-C 接口空闲。</span></div></li>
+<li><span class="dot">▸</span><div><b>装有 Chrome 或 Edge 的电脑</b><span>macOS、Windows 或 Linux 均可，另需一根<b>USB-C 数据线</b>。仅充电的线缆无法传输数据。</span></div></li>
+<li><span class="dot">▸</span><div><b>你自己的 Meshtastic 节点</b><span>任何标准 Meshtastic 开发板均可。Loko Air 只发射，因此你需要一个节点来接收它的位置。</span></div></li>
+<li><span class="dot">▸</span><div><b>Meshtastic 应用</b><span>Android 或 iPhone 应用，或<a href="https://client.meshtastic.org/" rel="noopener" target="_blank">Meshtastic 网页客户端</a>。</span></div></li>
+</ul>
+</div>
+<div class="note">
+<span class="ic">🎯</span>
+<div class="bd">完成后，Loko Air 会出现在你的 Meshtastic <b>Nodes</b>列表中，名称为<b>Loko</b>加四个字符，其位置显示在 Meshtastic <b>地图</b>。</div>
+</div>
+<!-- ============================ STEP 1 ============================ -->
+<div class="step" id="step-1"><div class="num">1</div><h2>安装实验版固件</h2></div>
+<p class="lead">打开<a href="/loko-config-tool/">Loko 配置工具</a>，用 USB-C 数据线将 Loko Air 连接到电脑。点击<b>Firmware Update</b>，然后点击<b>Loko Air</b>。</p>
+<ol class="substeps">
+<li>点击<b>Connect</b>，然后在弹出的窗口中选择 Loko Air 的端口。</li>
+<li>在<b>Flash</b>中选择<b>Experimental (v2.1.14) – Meshtastic connectivity</b>，然后点击<b>Flash Firmware</b>。</li>
+<li>等待进度条达到 100%，并且工具显示<b>Flash complete</b>。在此之前不要拔下 Loko Air。</li>
+<li>拔下 Loko Air 再重新插上，使其重启。</li>
+</ol>
+<figure>
+<div class="shot">
+<picture>
+<source srcset="/images/meshtastic/config-tool-flash-experimental.webp" type="image/webp"/>
+<img alt="Firmware Update tab of the Loko Configuration Tool with Experimental v2.1.14, Meshtastic connectivity, selected" height="474" loading="lazy" src="/images/meshtastic/config-tool-flash-experimental.png" width="2060"/>
+</picture>
+</div>
+<figcaption>Firmware Update → Loko Air：选择 Experimental (v2.1.14)，然后点击 Flash Firmware</figcaption>
+</figure>
+<div class="note">
+<span class="ic">💾</span>
+<div class="bd"><b>设置会保留。</b>追踪器 ID、频率和 P2P 密钥会保留到实验版固件中。如需恢复，请用同样的方法刷写<b>Latest (v2.1.11)</b>。恢复后，Loko Air 的设置会重置为默认值。</div>
+</div>
+<!-- ============================ STEP 2 ============================ -->
+<div class="step" id="step-2"><div class="num">2</div><h2>设置你的 Meshtastic 节点</h2></div>
+<p class="lead">Loko Air 必须使用与接收节点相同的<b>地区</b>、<b>预设</b>、<b>信道名称</b>和<b>信道密钥</b>。请先在 Meshtastic 应用中设置节点，并记下这四项设置。</p>
+<ul class="fields">
+<li><b>连接。</b>在 Meshtastic 应用中，通过蓝牙连接到你的节点。带屏幕的节点会显示 6 位配对 PIN；不带屏幕的节点使用<code>123456</code>。</li>
+<li><b>地区。</b>新节点在设置地区之前不会发射。请在<b>Settings → LoRa</b>（Android）或<b>Settings → Radio Configuration → LoRa</b>（iPhone）中设置，例如欧洲选择<code>EU_868</code>，北美选择<code>US</code>。</li>
+<li><b>预设。</b>保留默认的<b>LongFast</b>，除非你所在的本地网状网络使用其他预设。在自身屏幕上设置地区的美国节点可能会以<b>LongTurbo</b>启动，请检查一下。</li>
+<li><b>Frequency slot。</b>保持为<code>0</code>（默认值）。这样节点会像 Loko Air 一样，根据信道名称确定频率。</li>
+<li><b>信道名称和密钥。</b> Loko Air 在节点的<b>主信道</b>上发送。默认情况下它没有名称（应用显示为<b>LongFast</b>），使用公开密钥<code>AQ==</code>。如需私有信道，请为其设置名称和新的随机密钥，并复制 base64 格式的密钥。</li>
+</ul>
+<p>Meshtastic 的<a href="https://meshtastic.org/docs/getting-started/initial-config/" rel="noopener" target="_blank">初始配置官方指南</a>详细介绍了该应用（英文）。</p>
+<!-- ============================ STEP 3 ============================ -->
+<div class="step" id="step-3"><div class="num">3</div><h2>将 Loko Air 连接到配置工具</h2></div>
+<p class="lead">在<a href="/loko-config-tool/">配置工具</a>中，点击<b>Configuration</b>，然后点击<b>Loko Air</b>。点击<b>Connect</b>并选择 Loko Air 的端口。按钮变为绿色并显示<b>Disconnect</b>，表示工具已连接并读取了追踪器的设置。</p>
+<div class="note warn">
+<span class="ic">🔎</span>
+<div class="bd"><b>没有 Meshtastic 选项？</b>只有当 Loko Air 运行支持 Meshtastic 模式的固件时，工具才会显示该模式。如果只看到 P2P 和 LoRaWAN，请重复<a href="#step-1">第 1 步</a>。</div>
+</div>
+<!-- ============================ STEP 4 ============================ -->
+<div class="step" id="step-4"><div class="num">4</div><h2>将 Loko Air 切换到 Meshtastic 模式</h2></div>
+<p class="lead">在<b>Transmit Mode</b>中选择<b>Meshtastic</b>。然后在<b>Meshtastic Mode</b>选项卡中填写节点的设置。</p>
+<figure>
+<div class="shot tiny">
+<picture>
+<source srcset="/images/meshtastic/config-tool-transmit-mode.webp" type="image/webp"/>
+<img alt="Transmit Mode switch with P2P, LoRaWAN and Meshtastic, Meshtastic selected" height="116" loading="lazy" src="/images/meshtastic/config-tool-transmit-mode.png" width="520"/>
+</picture>
+</div>
+<figcaption>Transmit Mode：选择 Meshtastic</figcaption>
+</figure>
+<ul class="fields">
+<li><b>Region</b>：与节点相同的地区。列表包含 Loko Air 860–926 MHz 频段内的 Meshtastic 地区。</li>
+<li><b>Preset</b>：与节点相同的预设，通常为<b>LongFast</b>。</li>
+<li><b>Frequency</b>：由工具根据地区、预设和信道名称计算，与 frequency slot 为 0 的 Meshtastic 节点的计算方式相同。无需自行设置。</li>
+<li><b>Channel Name</b>：节点主信道的名称，大小写必须一致。使用默认信道时留空。</li>
+<li><b>Hop Limit</b>：Meshtastic 节点转发每个位置的次数。默认为 3。</li>
+<li><b>TX Power</b>：与 P2P 模式共用同一设置。超过该地区的上限时，工具会发出警告。请确保所选功率在你使用 Loko 的地方是允许的。</li>
+<li><b>Channel Key</b>：节点的信道密钥，base64 格式。<code>AQ==</code>是默认密钥。</li>
+<li><b>Node ID</b>：由追踪器的芯片决定。Meshtastic 应用将追踪器命名为<b>Loko</b>加上该 ID 的最后四个字符。</li>
+</ul>
+<p>点击<b>Save Changes</b>。Loko Air 会重启，工具会重新读取设置。</p>
+<figure>
+<div class="shot narrow">
+<picture>
+<source srcset="/images/meshtastic/config-tool-meshtastic-tab.webp" type="image/webp"/>
+<img alt="Meshtastic Mode tab of the Loko Configuration Tool with region EU_868, preset LongFast, hop limit 3 and the default channel key" height="1420" loading="lazy" src="/images/meshtastic/config-tool-meshtastic-tab.png" width="2044"/>
+</picture>
+</div>
+<figcaption>默认设置下的 Meshtastic Mode 选项卡：EU_868、LongFast、默认信道和密钥</figcaption>
+</figure>
+<div class="note crit">
+<span class="ic">🔒</span>
+<div class="bd"><b>默认密钥是公开的。</b>使用<code>AQ==</code>时，范围内任何使用 Meshtastic 的人都能读取你的追踪器位置，而且 Loko Air 以完整精度发送位置。若只想让自己的节点看到，请在节点和 Loko Air 上都使用带有专用密钥的私有信道。在此之前，请确认你所在国家允许对无线链路加密。</div>
+</div>
+<!-- ============================ STEP 5 ============================ -->
+<div class="step" id="step-5"><div class="num">5</div><h2>在网状网络上找到 Loko Air</h2></div>
+<p class="lead">将 Loko Air 带到户外视野开阔、能看到天空的地方并开机：按住按钮约 4 秒，直到常亮的红色 LED 熄灭。Loko Air 只有在获得 GPS 定位后才会发送。</p>
+<ul class="fields">
+<li><b>首次出现。</b> Loko Air 先发送名称，再发送位置。它会出现在 Meshtastic 的<b>Nodes</b>列表中，名称为<b>Loko</b>加四个字符，角色为<b>Tracker</b>，并显示在<b>Map</b>。</li>
+<li><b>之后。</b> Loko Air 会在任何模式下本应发送的时候发送位置（由<b>Wake Up Period</b>和<b>Send Mult</b>设置），但最多每 30 秒发送一次，以节省网状网络的通话时间。它每 3 小时重复发送一次名称。</li>
+<li><b>仅发射。</b> Loko Air 不会转发其他节点的数据包，也不会接收 Meshtastic 消息。</li>
+</ul>
+<div class="note warn">
+<span class="ic">📡</span>
+<div class="bd"><b>在桌前测试？</b>没有 GPS 定位时，即使使用 USB 供电，Loko Air 也不会发送任何内容。请在户外，或在能清楚看到天空的窗边测试。</div>
+</div>
+<!-- ============================ CHECKLIST ============================ -->
+<div class="checklist">
+<h3>没有出现？请检查以下各项</h3>
+<ul>
+<li><span class="box">☐</span><div>Loko Air 运行实验版固件<b>v2.1.14</b>和<b>Transmit Mode</b>为<b>Meshtastic</b></div></li>
+<li><span class="box">☐</span><div>相同的<b>地区</b>和<b>预设</b>在节点和 Loko Air 上一致</div></li>
+<li><span class="box">☐</span><div>相同的<b>信道名称</b>，逐字一致；使用默认信道时两边都留空</div></li>
+<li><span class="box">☐</span><div>相同的<b>信道密钥</b>（两边）</div></li>
+<li><span class="box">☐</span><div>节点的<b>frequency slot</b>为<code>0</code></div></li>
+<li><span class="box">☐</span><div>Loko Air 位于户外，已获得<b>GPS 定位</b>，并处于至少一个节点的无线电范围内</div></li>
+</ul>
+</div>
+<!-- ============================ DONE ============================ -->
+<div class="done">
+<h2>🎉 你的 Loko 已加入网状网络！</h2>
+<p>现在 Loko Air 会向你信道上的所有 Meshtastic 节点报告位置。用同样的方法添加更多追踪器，每个都会以自己的名称显示。</p>
+</div>
+<a class="next-guide" data-langlink="" href="/zh/lorawan/">
+<span class="eyebrow">更喜欢 LoRaWAN 网络？</span>
+<span class="title">将 Loko 连接到 The Things Network →</span>
+<span class="sub">四步完成 TTN 设置：创建应用、注册设备、生成 API 密钥，并从 Loko 应用连接。</span>
+</a>
+<div class="note">
+<span class="ic">💬</span>
+<div class="bd"><b>需要帮助？</b> Meshtastic 模式是新功能，你的反馈会帮助我们改进它。<a href="/zh/contact/">联系我们</a>，并告诉我们你的节点型号、地区和预设，我们会帮你完成连接。</div>
+</div>
+</div>
+</main>
+<div id="site-footer"><nav class="nav-fallback" aria-label="Site links" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0"><ul><li><a href="/zh/">Home</a></li><li><a href="/zh/about/">About</a></li><li><a href="/zh/accessories/">Accessories</a></li><li><a href="/zh/airtag-alternative-for-dogs/">AirTag Dog Alternative</a></li><li><a href="/zh/airtag-vs-lora/">AirTag vs LoRa</a></li><li><a href="/zh/battery-life/">Battery Life</a></li><li><a href="/zh/blog/">Blog</a></li><li><a href="/zh/blog/how-offline-gps-tracking-works/">How Offline Tracking Works</a></li><li><a href="/zh/blog/lora-gps-tracker-for-dogs/">GPS for Dogs</a></li><li><a href="/zh/chirpstack/">ChirpStack</a></li><li><a href="/zh/contact/">Contact</a></li><li><a href="/zh/dog-gps-tracker-no-subscription/">Dog GPS No Fee</a></li><li><a href="/zh/drone-recovery-gps-tracker/">Drone Recovery GPS</a></li><li><a href="/zh/farms/">Farm GPS</a></li><li><a href="/zh/garmin-inreach-alternative/">inReach Alternative</a></li><li><a href="/zh/gps-tracker-no-sim-card/">No SIM GPS</a></li><li><a href="/zh/gps-tracker-without-internet/">No Internet GPS</a></li><li><a href="/zh/gps/">GPS & LoRa</a></li><li><a href="/zh/hiking-gps-tracker-no-cell-service/">No Cell Hiking GPS</a></li><li><a href="/zh/hiking/">Hiking GPS</a></li><li><a href="/zh/how-gps-works/">How GPS Works</a></li><li><a href="/zh/hunting-dogs/">Hunting Dogs</a></li><li><a href="/zh/livestock-gps-tracker/">Livestock GPS</a></li><li><a href="/zh/lora-gps-tracker/">LoRa GPS</a></li><li><a href="/zh/lora-vs-cellular-gps-tracker/">LoRa vs Cellular</a></li><li><a href="/zh/lorawan/">LoRaWAN</a></li><li><a href="/zh/no-monthly-fee/">No Monthly Fee</a></li><li><a href="/zh/open-source/">Open Source</a></li><li><a href="/zh/privacy/">Privacy</a></li><li><a href="/zh/search-rescue/">Search & Rescue</a></li><li><a href="/zh/setup-guides/">Setup</a></li><li><a href="/zh/smallest-gps-tracker/">Smallest Tracker</a></li><li><a href="/zh/software/">Software</a></li><li><a href="/zh/specifications/">Specs</a></li><li><a href="/zh/tractive-alternative/">Tractive Alternative</a></li><li><a href="/uk/">GPS Tracker UK</a></li><li><a href="/uk/farms/">UK Farm GPS</a></li><li><a href="/uk/hunting-dogs/">UK Hunting Dog GPS</a></li><li><a href="/usa/">GPS Tracker USA</a></li><li><a href="/zh/wildlife-gps-tracker/">Wildlife GPS</a></li></ul><ul><li><a href="/es/">Spanish</a></li><li><a href="/fr/">French</a></li><li><a href="/ja/">Japanese</a></li><li><a href="/ru/">Russian</a></li><li><a href="/zh/">Chinese (Simplified)</a></li><li><a href="/">English</a></li></ul></nav></div>
+<script defer="" src="/js/analytics.js"></script>
+</body>
+</html>

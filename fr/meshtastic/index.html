@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<link href="/css/partials.css?v=20260906" rel="stylesheet"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5" name="viewport"/>
+<title>Comment connecter Loko à Meshtastic | Guide de configuration | nolilab</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link crossorigin="" href="https://cdnjs.cloudflare.com" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/></noscript>
+<link as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/></noscript>
+<link as="font" crossorigin="anonymous" href="https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.woff2" rel="preload" type="font/woff2"/>
+<link href="/css/fa-subset.css" rel="stylesheet"/>
+<meta content="Envoyez les positions GPS de Loko Air sur un réseau Meshtastic : installez le firmware expérimental, alignez région, preset, canal et clé sur votre nœud, et retrouvez le traceur dans l'app Meshtastic." name="description"/>
+<meta content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" name="robots"/>
+<link href="https://www.nolilab.com/fr/meshtastic/" rel="canonical"/>
+<link href="https://www.nolilab.com/meshtastic/" hreflang="en" rel="alternate"/>
+<link href="https://www.nolilab.com/es/meshtastic/" hreflang="es" rel="alternate"/>
+<link href="https://www.nolilab.com/fr/meshtastic/" hreflang="fr" rel="alternate"/>
+<link href="https://www.nolilab.com/ja/meshtastic/" hreflang="ja" rel="alternate"/>
+<link href="https://www.nolilab.com/ru/meshtastic/" hreflang="ru" rel="alternate"/>
+<link href="https://www.nolilab.com/zh/meshtastic/" hreflang="zh" rel="alternate"/>
+<link href="https://www.nolilab.com/meshtastic/" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="Comment connecter Loko à Meshtastic | Guide de configuration | nolilab" property="og:title"/>
+<meta content="Placez votre traceur GPS Loko Air sur un réseau Meshtastic : firmware expérimental, réglages radio identiques et app Meshtastic, en cinq étapes." property="og:description"/>
+<meta content="https://www.nolilab.com/fr/meshtastic/" property="og:url"/>
+<meta content="https://www.nolilab.com/images/meshtastic/config-tool-meshtastic-tab.png" property="og:image"/>
+<meta content="nolilab" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Comment connecter Loko à Meshtastic | Guide de configuration | nolilab" name="twitter:title"/>
+<meta content="Placez votre traceur GPS Loko Air sur un réseau Meshtastic : firmware expérimental, réglages radio identiques et app Meshtastic, en cinq étapes." name="twitter:description"/>
+<meta content="https://www.nolilab.com/images/meshtastic/config-tool-meshtastic-tab.png" name="twitter:image"/>
+<style>
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f6f8fa;
+      --text-primary: #24292e;
+      --text-secondary: #57606a;
+      --accent: #238636;
+      --accent-hover: #2ea043;
+      --border: #d0d7de;
+      --font-mono: 'IBM Plex Mono', 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', monospace;
+      --font-sans: 'IBM Plex Sans', 'Inter', 'Inter-fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --spacing-xs: 0.5rem;
+      --spacing-sm: 1rem;
+      --spacing-md: 1.5rem;
+      --spacing-lg: 2rem;
+      --spacing-xl: 3rem;
+      --radius-sm: 0.25rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px rgba(0,0,0,0.08);
+      --shadow-lg: 0 10px 15px rgba(0,0,0,0.12);
+      /* annotation-only colours for the numbered callouts drawn over screenshots */
+      --hl: #d29922;
+      --hl-red: #cf222e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    /* ---------- layout ---------- */
+    .lorawan-container {
+      padding: var(--spacing-xl) 0;
+      background-color: var(--bg-primary);
+      overflow-x: hidden;
+    }
+
+    .lorawan-content {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 var(--spacing-md);
+    }
+
+    .lorawan-content > p {
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .lorawan-content b,
+    .lorawan-content strong { color: var(--text-primary); font-weight: 600; }
+
+    .lorawan-content a { color: var(--accent); text-decoration: none; }
+    .lorawan-content a:hover { text-decoration: underline; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px 7px;
+      color: var(--text-primary);
+    }
+
+    /* ---------- hero ---------- */
+    .lorawan-hero {
+      text-align: center;
+      padding: 0 var(--spacing-md) var(--spacing-lg);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: var(--spacing-xl);
+      max-width: 1120px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .lorawan-hero .kicker {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 3px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .lorawan-hero h1 {
+      font-family: var(--font-sans);
+      font-size: 2.5rem;
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .lorawan-hero p {
+      color: var(--text-secondary);
+      font-size: 1.125rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .lorawan-hero .meta {
+      margin-top: var(--spacing-md);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    /* ---------- requirements box ---------- */
+    .req {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-lg);
+      margin: 0 0 var(--spacing-md);
+    }
+
+    .req h3 {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 2px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .req ul { list-style: none; }
+
+    .req li {
+      display: flex;
+      gap: 12px;
+      padding: 9px 0;
+      align-items: flex-start;
+    }
+
+    .req li:not(:last-child) { border-bottom: 1px solid var(--border); }
+    .req li .dot { flex: 0 0 auto; color: var(--accent); font-weight: 700; }
+    .req li > div > b { display: block; }
+    .req li span { color: var(--text-secondary); font-size: 0.9375rem; }
+
+    /* ---------- step badge ---------- */
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: var(--spacing-xl) 0 var(--spacing-xs);
+      scroll-margin-top: 24px;
+    }
+
+    .step .num {
+      flex: 0 0 auto;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: rgba(35, 134, 54, 0.08);
+      border: 1px solid rgba(35, 134, 54, 0.25);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 1.125rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step h2 {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .lead {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      margin: 0 0 var(--spacing-md);
+    }
+
+    /* ---------- field list ---------- */
+    .fields {
+      list-style: none;
+      margin: var(--spacing-md) 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-secondary);
+      padding: var(--spacing-xs) var(--spacing-md);
+    }
+    .fields li {
+      padding: 10px 0;
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+    }
+    .fields li:not(:last-child) { border-bottom: 1px solid var(--border); }
+
+    /* ---------- figure + overlay highlights ---------- */
+    figure { margin: var(--spacing-md) 0 var(--spacing-sm); }
+
+    .shot {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .shot img { display: block; width: 100%; height: auto; }
+
+    /* highlight ring drawn over a region (positioned in %) */
+    .hl {
+      position: absolute;
+      border: 3px solid var(--hl);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 0 0 2px rgba(255,255,255,.6), 0 0 18px 3px rgba(210,153,34,.4);
+      pointer-events: none;
+    }
+    .hl.red {
+      border-color: var(--hl-red);
+      box-shadow: 0 0 0 2px rgba(255,255,255,.6), 0 0 18px 3px rgba(207,34,46,.4);
+    }
+    .hl.green {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(255,255,255,.6), 0 0 18px 3px rgba(35,134,54,.4);
+    }
+
+    /* little numbered tag attached to a highlight */
+    .tag {
+      position: absolute;
+      z-index: 5;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--hl);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+      transform: translate(-50%,-50%);
+    }
+    .tag.red { background: var(--hl-red); }
+    .tag.green { background: var(--accent); }
+
+    figcaption {
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      margin-top: var(--spacing-sm);
+      font-family: var(--font-mono);
+    }
+
+    /* ---------- callout / note ---------- */
+    .note {
+      display: flex;
+      gap: 14px;
+      border-radius: var(--radius-md);
+      padding: var(--spacing-md);
+      margin: var(--spacing-md) 0;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      background: rgba(35, 134, 54, 0.06);
+    }
+    .note .ic { flex: 0 0 auto; font-size: 20px; line-height: 1.3; }
+    .note .bd { font-size: 0.9375rem; color: var(--text-secondary); }
+    .note .bd b { color: var(--text-primary); }
+    .note.warn { border-left-color: var(--hl); background: rgba(210,153,34,.07); }
+    .note.crit { border-left-color: var(--hl-red); background: rgba(207,34,46,.06); }
+
+    /* ---------- checklist ---------- */
+    .checklist {
+      margin: var(--spacing-md) 0;
+      padding: var(--spacing-lg);
+      border: 1px dashed var(--accent);
+      border-radius: var(--radius-md);
+      background: rgba(35, 134, 54, 0.05);
+    }
+    .checklist h3 {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 2px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: var(--spacing-sm);
+    }
+    .checklist ul { list-style: none; }
+    .checklist li {
+      display: flex;
+      gap: 10px;
+      padding: 7px 0;
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+    }
+    .checklist li .box { flex: 0 0 auto; color: var(--accent); font-weight: 700; font-family: var(--font-mono); }
+
+    /* ---------- finish ---------- */
+    .done {
+      margin-top: var(--spacing-xl);
+      padding: var(--spacing-xl);
+      text-align: center;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+    }
+    .done h2 { margin: 0 0 var(--spacing-xs); font-family: var(--font-sans); font-size: 1.5rem; font-weight: 600; }
+    .done p { color: var(--text-secondary); max-width: 520px; margin: 0 auto; }
+
+    /* ---------- next guide link ---------- */
+    .next-guide {
+      display: block;
+      margin: var(--spacing-lg) 0 0;
+      padding: var(--spacing-md) var(--spacing-lg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--bg-secondary);
+      text-decoration: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .next-guide:hover { border-color: var(--accent); box-shadow: var(--shadow-md); text-decoration: none; }
+    .next-guide .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .next-guide .title {
+      display: block;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--text-primary);
+      margin: 4px 0 2px;
+    }
+    .next-guide .sub { font-size: 0.9375rem; color: var(--text-secondary); }
+
+    /* ---------- numbered sub-steps ---------- */
+    .substeps {
+      margin: var(--spacing-sm) 0 var(--spacing-md) 1.5rem;
+      color: var(--text-secondary);
+    }
+    .substeps li { padding: 4px 0 4px 4px; }
+    .shot.narrow { max-width: 820px; margin: 0 auto; }
+    .shot.tiny { max-width: 300px; margin: 0 auto; }
+    @media (max-width: 600px) {
+      .lorawan-container { padding: var(--spacing-lg) 0; }
+      .lorawan-hero h1 { font-size: 1.75rem; }
+      .step .num { width: 40px; height: 40px; font-size: 1.125rem; }
+      .step h2 { font-size: 1.25rem; }
+    }
+  </style>
+<style>
+  @font-face {
+    font-family: 'Inter-fallback';
+    src: local('Arial');
+    ascent-override: 90.44%;
+    descent-override: 22.52%;
+    line-gap-override: 0%;
+    size-adjust: 107.64%;
+  }
+</style>
+<script defer="" src="/js/layout.js?v=20261110"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Comment connecter un traceur GPS Loko Air à un réseau Meshtastic",
+  "description": "Instructions pas à pas pour envoyer les positions de Loko Air vers Meshtastic : installer le firmware expérimental de Loko Air, configurer un nœud Meshtastic dans l'app Meshtastic, connecter Loko Air à l'outil de configuration Loko, passer le Transmit Mode sur Meshtastic avec la même région, le même preset, le même nom de canal et la même clé, puis retrouver le traceur dans la liste Nodes et sur la carte Meshtastic.",
+  "url": "https://www.nolilab.com/fr/meshtastic/",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "totalTime": "PT15M",
+  "image": "https://www.nolilab.com/images/meshtastic/config-tool-meshtastic-tab.png",
+  "author": {
+    "@type": "Person",
+    "name": "Tamleykha Piriyev",
+    "url": "https://www.nolilab.com/author/tamleykha-piriyev/",
+    "sameAs": [
+      "https://www.linkedin.com/in/tomi-piriyev-33593354/",
+      "https://github.com/tomipiriyev"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "nolilab",
+    "url": "https://www.nolilab.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.nolilab.com/images/nolilab-logo-2.png"
+    }
+  },
+  "supply": [
+    {
+      "@type": "HowToSupply",
+      "name": "Traceur GPS Loko Air"
+    },
+    {
+      "@type": "HowToSupply",
+      "name": "Un nœud Meshtastic pour recevoir les positions"
+    },
+    {
+      "@type": "HowToSupply",
+      "name": "Câble de données USB-C"
+    }
+  ],
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "Un ordinateur avec Chrome ou Edge et l'outil de configuration Loko"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "L'app Meshtastic sur un téléphone"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Installer le firmware expérimental de Loko Air",
+      "text": "Ouvrez l'outil de configuration Loko, cliquez sur Firmware Update, puis sur Loko Air. Branchez Loko Air en USB, sélectionnez Experimental (v2.1.14), cliquez sur Flash Firmware et attendez Flash complete. Débranchez ensuite Loko Air et rebranchez-le.",
+      "url": "https://www.nolilab.com/fr/meshtastic/#step-1",
+      "image": "https://www.nolilab.com/images/meshtastic/config-tool-flash-experimental.png"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Configurer votre nœud Meshtastic",
+      "text": "Connectez l'app Meshtastic à votre nœud en Bluetooth et réglez sa région LoRa. Notez le preset, le nom du canal principal et la clé du canal, et laissez le frequency slot à 0.",
+      "url": "https://www.nolilab.com/fr/meshtastic/#step-2"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Connecter Loko Air à l'outil de configuration",
+      "text": "Cliquez sur Configuration, puis sur Loko Air, puis sur Connect, et sélectionnez le port de Loko Air. Le bouton passe au vert et affiche Disconnect lorsque l'outil est connecté.",
+      "url": "https://www.nolilab.com/fr/meshtastic/#step-3"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Passer Loko Air en mode Meshtastic",
+      "text": "Réglez Transmit Mode sur Meshtastic. Dans l'onglet Meshtastic Mode, choisissez la même région et le même preset que votre nœud, saisissez le même nom de canal et la même clé de canal, puis cliquez sur Save Changes.",
+      "url": "https://www.nolilab.com/fr/meshtastic/#step-4",
+      "image": "https://www.nolilab.com/images/meshtastic/config-tool-meshtastic-tab.png"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Retrouver Loko Air sur le réseau",
+      "text": "Sortez Loko Air à l'extérieur et allumez-le. Dès qu'il a une position GPS, il apparaît dans la liste Nodes de Meshtastic sous le nom Loko suivi de quatre caractères de son ID de nœud, ainsi que sur la carte.",
+      "url": "https://www.nolilab.com/fr/meshtastic/#step-5"
+    }
+  ],
+  "inLanguage": "fr"
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://www.nolilab.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides de configuration",
+      "item": "https://www.nolilab.com/fr/setup-guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Meshtastic",
+      "item": "https://www.nolilab.com/fr/meshtastic/"
+    }
+  ],
+  "inLanguage": "fr"
+}</script>
+</head>
+<body>
+<div id="site-header"></div>
+<main class="lorawan-container">
+<!-- ============================ HERO ============================ -->
+<header class="lorawan-hero">
+<div class="kicker">Loko · Guide de configuration</div>
+<h1>Connecter Loko à Meshtastic</h1>
+<p>Loko Air peut envoyer sa position directement sur un réseau <b>Meshtastic</b> . Installez le firmware expérimental, alignez quelques réglages radio sur votre nœud Meshtastic, et le traceur apparaît dans l'app Meshtastic comme n'importe quel autre nœud, en cinq étapes.</p>
+<div class="meta">~15 min · Firmware expérimental</div>
+</header>
+<div class="lorawan-content">
+<!-- ============================ INTRO ============================ -->
+<p><a href="https://meshtastic.org/" rel="noopener" target="_blank">Meshtastic</a> est un réseau maillé open source et autonome, construit sur des radios LoRa peu coûteuses. En <b>mode Meshtastic</b>, Loko Air envoie des paquets Meshtastic standard de position et d'informations de nœud. Tout nœud Meshtastic à portée les reçoit, et le réseau les relaie vers des nœuds plus éloignés.</p>
+<p>Meshtastic est un troisième <b>Transmit Mode</b>, à côté de <b>P2P</b> et <b>LoRaWAN</b>, et un seul mode est actif à la fois. Tant que Loko Air est en mode Meshtastic, Loko Ground et l'app Loko ne reçoivent pas ses positions. Vous pouvez repasser en P2P à tout moment dans l'outil de configuration.</p>
+<div class="note crit">
+<span class="ic">🧪</span>
+<div class="bd"><b>Expérimental.</b> Le mode Meshtastic n'existe que dans le firmware expérimental de Loko Air <b>v2.1.14</b>, pas dans la version actuelle. Utilisez-le pour vos essais et
+        <a href="/fr/contact/">dites-nous</a> ce qui fonctionne et ce qui ne fonctionne pas.</div>
+</div>
+<!-- ============================ REQUIREMENTS ============================ -->
+<div class="req">
+<h3>Ce qu'il vous faut</h3>
+<ul>
+<li><span class="dot">▸</span><div><b>Un traceur Loko Air</b><span>Chargé, avec son port USB-C libre.</span></div></li>
+<li><span class="dot">▸</span><div><b>Un ordinateur avec Chrome ou Edge</b><span>Sous macOS, Windows ou Linux, avec un <b>Câble de données USB-C</b>. Un câble de charge seule ne transfère pas de données.</span></div></li>
+<li><span class="dot">▸</span><div><b>Un nœud Meshtastic à vous</b><span>N'importe quelle carte Meshtastic standard. Loko Air ne fait qu'émettre : il vous faut donc un nœud pour recevoir ses positions.</span></div></li>
+<li><span class="dot">▸</span><div><b>L'app Meshtastic</b><span>Sur Android ou iPhone, ou le <a href="https://client.meshtastic.org/" rel="noopener" target="_blank">client web Meshtastic</a>.</span></div></li>
+</ul>
+</div>
+<div class="note">
+<span class="ic">🎯</span>
+<div class="bd">À la fin, Loko Air apparaît dans votre liste <b>Nodes</b> sous le nom
+        <b>Loko</b> suivi de quatre caractères, avec sa position sur la <b>carte</b>.</div>
+</div>
+<!-- ============================ STEP 1 ============================ -->
+<div class="step" id="step-1"><div class="num">1</div><h2>Installer le firmware expérimental</h2></div>
+<p class="lead">Ouvrez <a href="/loko-config-tool/">l'outil de configuration Loko</a> et branchez Loko Air à l'ordinateur avec le câble de données USB-C. Cliquez sur <b>Firmware Update</b>, puis sur
+       <b>Loko Air</b>.</p>
+<ol class="substeps">
+<li>Cliquez sur <b>Connect</b>, puis sélectionnez le port de Loko Air dans la fenêtre qui s'ouvre.</li>
+<li>Dans <b>Flash</b>, sélectionnez <b>Experimental (v2.1.14) – Meshtastic connectivity</b>, puis cliquez sur <b>Flash Firmware</b>.</li>
+<li>Attendez que la barre de progression atteigne 100 % et que l'outil affiche <b>Flash complete</b>. Ne débranchez pas Loko Air avant.</li>
+<li>Débranchez Loko Air et rebranchez-le pour le redémarrer.</li>
+</ol>
+<figure>
+<div class="shot">
+<picture>
+<source srcset="/images/meshtastic/config-tool-flash-experimental.webp" type="image/webp"/>
+<img alt="Firmware Update tab of the Loko Configuration Tool with Experimental v2.1.14, Meshtastic connectivity, selected" height="474" loading="lazy" src="/images/meshtastic/config-tool-flash-experimental.png" width="2060"/>
+</picture>
+</div>
+<figcaption>Firmware Update → Loko Air : sélectionnez Experimental (v2.1.14), puis Flash Firmware</figcaption>
+</figure>
+<div class="note">
+<span class="ic">💾</span>
+<div class="bd"><b>Vos réglages sont conservés.</b> Les ID du traceur, la fréquence et la clé P2P sont conservés avec le firmware expérimental. Pour revenir en arrière, flashez <b>Latest (v2.1.11)</b> de la même façon. Revenir en arrière rétablit les réglages par défaut de Loko Air.</div>
+</div>
+<!-- ============================ STEP 2 ============================ -->
+<div class="step" id="step-2"><div class="num">2</div><h2>Configurer votre nœud Meshtastic</h2></div>
+<p class="lead">Loko Air doit utiliser la même <b>région</b>, <b>preset</b>, <b>nom de canal</b> et
+       <b>clé de canal</b> que le nœud qui doit le recevoir. Configurez d'abord le nœud dans l'app Meshtastic et notez ces quatre réglages.</p>
+<ul class="fields">
+<li><b>Connexion.</b> Dans l'app Meshtastic, connectez-vous à votre nœud en Bluetooth. Un nœud avec écran affiche un code PIN à six chiffres pour l'appairage ; un nœud sans écran utilise <code>123456</code>.</li>
+<li><b>Région.</b> Un nouveau nœud n'émet pas tant que sa région n'est pas réglée. Réglez-la dans <b>Settings → LoRa</b> sur Android ou <b>Settings → Radio Configuration → LoRa</b> sur iPhone, par exemple <code>EU_868</code> en Europe ou <code>US</code> en Amérique du Nord.</li>
+<li><b>Preset.</b> Gardez le preset par défaut <b>LongFast</b> sauf si votre réseau local utilise un autre preset. Un nœud américain dont la région a été réglée sur son propre écran peut démarrer en <b>LongTurbo</b> à la place, vérifiez-le donc.</li>
+<li><b>Frequency slot.</b> Laissez-le à <code>0</code>, la valeur par défaut. Le nœud choisit alors sa fréquence à partir du nom du canal, comme Loko Air.</li>
+<li><b>Nom et clé du canal.</b> Loko Air émet sur le <b>canal principal</b>. Par défaut, il n'a pas de nom (l'app l'affiche comme <b>LongFast</b>) et la clé publique <code>AQ==</code>. Pour un canal privé, donnez-lui un nom et une nouvelle clé aléatoire, puis copiez la clé sous sa forme base64.</li>
+</ul>
+<p>Le <a href="https://meshtastic.org/docs/getting-started/initial-config/" rel="noopener" target="_blank">guide officiel de configuration initiale de Meshtastic</a>
+       décrit l'app en détail.</p>
+<!-- ============================ STEP 3 ============================ -->
+<div class="step" id="step-3"><div class="num">3</div><h2>Connecter Loko Air à l'outil de configuration</h2></div>
+<p class="lead">Dans <a href="/loko-config-tool/">l'outil de configuration</a>, cliquez sur
+       <b>Configuration</b>, puis sur <b>Loko Air</b>. Cliquez sur <b>Connect</b> et sélectionnez le port de Loko Air. Le bouton passe au vert et affiche <b>Disconnect</b> lorsque l'outil est connecté et a lu les réglages du traceur.</p>
+<div class="note warn">
+<span class="ic">🔎</span>
+<div class="bd"><b>Pas d'option Meshtastic ?</b> L'outil n'affiche le mode Meshtastic que si Loko Air utilise un firmware qui le prend en charge. Si vous ne voyez que P2P et LoRaWAN, recommencez
+        <a href="#step-1">l'étape 1</a>.</div>
+</div>
+<!-- ============================ STEP 4 ============================ -->
+<div class="step" id="step-4"><div class="num">4</div><h2>Passer Loko Air en mode Meshtastic</h2></div>
+<p class="lead">Dans <b>Transmit Mode</b>, sélectionnez <b>Meshtastic</b>. Remplissez ensuite l'onglet
+       <b>Meshtastic Mode</b> avec les réglages de votre nœud.</p>
+<figure>
+<div class="shot tiny">
+<picture>
+<source srcset="/images/meshtastic/config-tool-transmit-mode.webp" type="image/webp"/>
+<img alt="Transmit Mode switch with P2P, LoRaWAN and Meshtastic, Meshtastic selected" height="116" loading="lazy" src="/images/meshtastic/config-tool-transmit-mode.png" width="520"/>
+</picture>
+</div>
+<figcaption>Transmit Mode : sélectionnez Meshtastic</figcaption>
+</figure>
+<ul class="fields">
+<li><b>Region</b>: la même région que votre nœud. La liste contient les régions Meshtastic comprises dans la bande 860–926 MHz de Loko Air.</li>
+<li><b>Preset</b>: le même preset que votre nœud, généralement <b>LongFast</b>.</li>
+<li><b>Frequency</b>: calculée par l'outil à partir de la région, du preset et du nom du canal, comme le fait un nœud Meshtastic avec le frequency slot 0. Vous ne la réglez pas vous-même.</li>
+<li><b>Channel Name</b>: le nom du canal principal de votre nœud, en respectant les majuscules et minuscules. Laissez-le vide pour le canal par défaut.</li>
+<li><b>Hop Limit</b>: le nombre de fois que les nœuds Meshtastic relaient chaque position. La valeur par défaut est 3.</li>
+<li><b>TX Power</b>: le même réglage qu'en mode P2P. L'outil vous avertit s'il dépasse la limite de la région. Assurez-vous que la puissance choisie est autorisée là où vous utilisez Loko.</li>
+<li><b>Channel Key</b>: la clé du canal de votre nœud en base64. <code>AQ==</code> est la clé par défaut.</li>
+<li><b>Node ID</b>: fixé par la puce du traceur. L'app Meshtastic nomme le traceur <b>Loko</b> suivi des quatre derniers caractères de cet ID.</li>
+</ul>
+<p>Cliquez sur <b>Save Changes</b>. Loko Air redémarre et l'outil relit les réglages.</p>
+<figure>
+<div class="shot narrow">
+<picture>
+<source srcset="/images/meshtastic/config-tool-meshtastic-tab.webp" type="image/webp"/>
+<img alt="Meshtastic Mode tab of the Loko Configuration Tool with region EU_868, preset LongFast, hop limit 3 and the default channel key" height="1420" loading="lazy" src="/images/meshtastic/config-tool-meshtastic-tab.png" width="2044"/>
+</picture>
+</div>
+<figcaption>Onglet Meshtastic Mode avec les valeurs par défaut : EU_868, LongFast, canal et clé par défaut</figcaption>
+</figure>
+<div class="note crit">
+<span class="ic">🔒</span>
+<div class="bd"><b>La clé par défaut est publique.</b> Avec <code>AQ==</code>, toute personne utilisant Meshtastic à portée peut lire la position de votre traceur, et Loko Air l'envoie avec une précision maximale. Pour la réserver à vos propres nœuds, utilisez un canal privé avec sa propre clé, à la fois sur le nœud et sur Loko Air. Avant cela, vérifiez que le chiffrement d'une liaison radio est légal dans votre pays.</div>
+</div>
+<!-- ============================ STEP 5 ============================ -->
+<div class="step" id="step-5"><div class="num">5</div><h2>Retrouver Loko Air sur le réseau</h2></div>
+<p class="lead">Sortez Loko Air dans un endroit dégagé avec une vue directe sur le ciel, puis allumez-le : maintenez le bouton enfoncé environ 4 secondes, jusqu'à ce que la LED rouge fixe s'éteigne. Loko Air n'envoie rien tant qu'il n'a pas de position GPS.</p>
+<ul class="fields">
+<li><b>Premier contact.</b> Loko Air envoie d'abord son nom, puis sa position. Il apparaît dans la liste <b>Nodes</b> sous le nom <b>Loko</b> suivi de quatre caractères, avec le rôle <b>Tracker</b>, et sur la <b>Map</b>.</li>
+<li><b>Ensuite.</b> Loko Air envoie sa position chaque fois qu'il enverrait dans n'importe quel mode, selon <b>Wake Up Period</b> et <b>Send Mult</b>, mais au maximum une fois toutes les 30 secondes, pour économiser le temps d'antenne du réseau. Il répète son nom toutes les 3 heures.</li>
+<li><b>Émission seule.</b> Loko Air ne relaie pas les paquets des autres nœuds et ne reçoit pas de messages Meshtastic.</li>
+</ul>
+<div class="note warn">
+<span class="ic">📡</span>
+<div class="bd"><b>Vous testez à votre bureau ?</b> Sans position GPS, Loko Air n'envoie rien, même alimenté en USB. Testez à l'extérieur, ou près d'une fenêtre avec une vue dégagée sur le ciel.</div>
+</div>
+<!-- ============================ CHECKLIST ============================ -->
+<div class="checklist">
+<h3>Il n'apparaît pas ? Vérifiez ces points</h3>
+<ul>
+<li><span class="box">☐</span><div>Loko Air utilise le firmware expérimental <b>v2.1.14</b> et <b>Transmit Mode</b> est sur <b>Meshtastic</b></div></li>
+<li><span class="box">☐</span><div>Même réglage de <b>région</b> et <b>preset</b> sur le nœud et sur Loko Air</div></li>
+<li><span class="box">☐</span><div>Même réglage de <b>nom de canal</b>, lettre pour lettre, ou vide des deux côtés pour le canal par défaut</div></li>
+<li><span class="box">☐</span><div>Même réglage de <b>clé de canal</b> des deux côtés</div></li>
+<li><span class="box">☐</span><div>Le <b>frequency slot</b> est sur <code>0</code></div></li>
+<li><span class="box">☐</span><div>Loko Air est à l'extérieur avec une <b>position GPS</b>, et à portée radio d'au moins un nœud</div></li>
+</ul>
+</div>
+<!-- ============================ DONE ============================ -->
+<div class="done">
+<h2>🎉 Votre Loko est sur le réseau !</h2>
+<p>Loko Air envoie désormais sa position à tous les nœuds Meshtastic de votre canal. Ajoutez d'autres traceurs de la même façon : chacun apparaît sous son propre nom.</p>
+</div>
+<a class="next-guide" data-langlink="" href="/fr/lorawan/">
+<span class="eyebrow">Vous préférez un réseau LoRaWAN ?</span>
+<span class="title">Connecter Loko à The Things Network →</span>
+<span class="sub">La configuration TTN en quatre étapes : créez une application, enregistrez les appareils, générez une clé API et connectez-vous depuis l'app Loko.</span>
+</a>
+<div class="note">
+<span class="ic">💬</span>
+<div class="bd"><b>Besoin d'aide ?</b> Le mode Meshtastic est nouveau, et vos retours le font évoluer.
+        <a href="/fr/contact/">Contactez-nous</a> en indiquant le modèle de votre nœud, la région et le preset, et nous vous aiderons à vous connecter.</div>
+</div>
+</div>
+</main>
+<div id="site-footer"><nav class="nav-fallback" aria-label="Site links" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0"><ul><li><a href="/fr/">Home</a></li><li><a href="/fr/about/">About</a></li><li><a href="/fr/accessories/">Accessories</a></li><li><a href="/fr/airtag-alternative-for-dogs/">AirTag Dog Alternative</a></li><li><a href="/fr/airtag-vs-lora/">AirTag vs LoRa</a></li><li><a href="/fr/battery-life/">Battery Life</a></li><li><a href="/fr/blog/">Blog</a></li><li><a href="/fr/blog/how-offline-gps-tracking-works/">How Offline Tracking Works</a></li><li><a href="/fr/blog/lora-gps-tracker-for-dogs/">GPS for Dogs</a></li><li><a href="/fr/chirpstack/">ChirpStack</a></li><li><a href="/fr/contact/">Contact</a></li><li><a href="/fr/dog-gps-tracker-no-subscription/">Dog GPS No Fee</a></li><li><a href="/fr/drone-recovery-gps-tracker/">Drone Recovery GPS</a></li><li><a href="/fr/farms/">Farm GPS</a></li><li><a href="/fr/garmin-inreach-alternative/">inReach Alternative</a></li><li><a href="/fr/gps-tracker-no-sim-card/">No SIM GPS</a></li><li><a href="/fr/gps-tracker-without-internet/">No Internet GPS</a></li><li><a href="/fr/gps/">GPS & LoRa</a></li><li><a href="/fr/hiking-gps-tracker-no-cell-service/">No Cell Hiking GPS</a></li><li><a href="/fr/hiking/">Hiking GPS</a></li><li><a href="/fr/how-gps-works/">How GPS Works</a></li><li><a href="/fr/hunting-dogs/">Hunting Dogs</a></li><li><a href="/fr/livestock-gps-tracker/">Livestock GPS</a></li><li><a href="/fr/lora-gps-tracker/">LoRa GPS</a></li><li><a href="/fr/lora-vs-cellular-gps-tracker/">LoRa vs Cellular</a></li><li><a href="/fr/lorawan/">LoRaWAN</a></li><li><a href="/fr/no-monthly-fee/">No Monthly Fee</a></li><li><a href="/fr/open-source/">Open Source</a></li><li><a href="/fr/privacy/">Privacy</a></li><li><a href="/fr/search-rescue/">Search & Rescue</a></li><li><a href="/fr/setup-guides/">Setup</a></li><li><a href="/fr/smallest-gps-tracker/">Smallest Tracker</a></li><li><a href="/fr/software/">Software</a></li><li><a href="/fr/specifications/">Specs</a></li><li><a href="/fr/tractive-alternative/">Tractive Alternative</a></li><li><a href="/uk/">GPS Tracker UK</a></li><li><a href="/uk/farms/">UK Farm GPS</a></li><li><a href="/uk/hunting-dogs/">UK Hunting Dog GPS</a></li><li><a href="/usa/">GPS Tracker USA</a></li><li><a href="/fr/wildlife-gps-tracker/">Wildlife GPS</a></li></ul><ul><li><a href="/es/">Spanish</a></li><li><a href="/fr/">French</a></li><li><a href="/ja/">Japanese</a></li><li><a href="/ru/">Russian</a></li><li><a href="/zh/">Chinese (Simplified)</a></li><li><a href="/">English</a></li></ul></nav></div>
+<script defer="" src="/js/analytics.js"></script>
+</body>
+</html>
