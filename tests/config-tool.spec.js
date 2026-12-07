@@ -437,7 +437,7 @@ test('Meshtastic mode stays hidden on firmware without it', async ({ page }) => 
 
 // ── Air firmware sources ─────────────────────────────────────────────────────
 
-test('Air firmware: Experimental downloads v2.1.12, Latest stays on v2.1.11', async ({ page }) => {
+test('Air firmware: Experimental downloads v2.1.14, Latest stays on v2.1.11', async ({ page }) => {
   await page.goto('/loko-config-tool/?map3d=0');
   await page.getByRole('tab', { name: 'Firmware Update' }).click();
   await expect(page.locator('#fw-log-container')).toContainText('Ready');
@@ -471,20 +471,20 @@ test('Air firmware: Experimental downloads v2.1.12, Latest stays on v2.1.11', as
     };
   });
 
-  await page.getByRole('radio', { name: /^Experimental \(v2\.1\.12\)/ }).check();
+  await page.getByRole('radio', { name: /^Experimental \(v2\.1\.14\)/ }).check();
   await expect(page.getByText('Meshtastic connectivity')).toBeVisible();
-  await expect(badge).toHaveText('v2.1.12 experimental');
+  await expect(badge).toHaveText('v2.1.14 experimental');
   await expect(badge).toHaveClass(/is-experimental/);
 
   const experimental = await fetchSelectedFirmware();
-  expect(requested).toEqual(['/air_firmware/loko_v2.1.12-experimental.hex']);
+  expect(requested).toEqual(['/air_firmware/loko_v2.1.14-experimental.hex']);
   expect(experimental.base).toBe(0x08008000);
-  expect(experimental.size).toBe(0x08025B20 - 0x08008000);
+  expect(experimental.size).toBe(0x08025B08 - 0x08008000);
   expect(experimental.stack).toBe(0x20010000);
   expect(experimental.reset).toBeGreaterThan(experimental.base);
   expect(experimental.reset).toBeLessThan(experimental.base + experimental.size);
   expect(experimental.signature).toBe(0x10C0A100);
-  expect(experimental.version).toBe('2.1.12');
+  expect(experimental.version).toBe('2.1.14');
   // The bootloader's "no CRC" marker, as in the public release hex.
   expect(experimental.crcMarker).toBe(0x12345678);
 
