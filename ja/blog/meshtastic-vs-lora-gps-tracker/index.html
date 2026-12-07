@@ -43,7 +43,7 @@
       "name": "LokoはMeshtastic機器ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "いいえ。LokoはLoRaピアツーピアまたはLoRaWANで送信します。Meshtasticの実行、メッシュへの参加、トラフィックの中継はできません。"
+        "text": "一部対応しています。実験版ファームウェアv2.1.14では、Loko Airはトラッカーノードとして自分の位置をMeshtasticメッシュに送信でき、Meshtasticノードがそれを中継します。Loko Airは送信のみで、他のノードのトラフィックの中継やメッセージの送信はしません。標準ファームウェアはLoRaピアツーピアまたはLoRaWANで送信します。"
       }
     },
     {
@@ -79,7 +79,7 @@
   "description": "Meshtasticは中継するメッシュを作り、LoRa P2Pトラッカーは1台の受信機へ直接送信します。距離、バッテリー、設定、向かない用途を比較します。",
   "url": "https://www.nolilab.com/ja/blog/meshtastic-vs-lora-gps-tracker/",
   "datePublished": "2026-11-05",
-  "dateModified": "2026-11-05",
+  "dateModified": "2026-12-07",
   "author": {
     "@type": "Person",
     "name": "Tamleykha Piriyev",
@@ -195,6 +195,7 @@
 <h2>それぞれの位置の届け方</h2>
 <p><strong>Meshtasticはマネージドフラッディングを使います。</strong>パケットを受信したノードは、ホップ上限を1減らして再送信します。ただし、先に他のノードの再送信が聞こえた場合は再送信しません。<a href="https://meshtastic.org/docs/configuration/radio/lora/" rel="noopener">ホップ上限のデフォルトは3、最大は7</a>です。そのため、丘の上のノードが中継すれば、位置情報は丘を回り込んで届きます。</p>
 <p><strong>ポイントツーポイントトラッカーのリンクは1本です。</strong>Loko AirはLoko Groundへ直接送信し、Loko GroundはBluetoothで位置をLokoアプリへ渡します。Lokoに中継機能やリピーター機能はありません。この1本の無線経路が遮られると位置はリアルタイムで届きませんが、Airは内蔵メモリへの記録を続けます。Lokoは<a href="/ja/lorawan/">LoRaWAN</a>でも送信でき、その場合はご自身またはネットワーク事業者のゲートウェイがデータを受信します。これもメッシュではありません。</p>
+<p><strong>Loko AirはMeshtasticメッシュにも参加できます。</strong>実験版ファームウェアv2.1.14では、P2PとLoRaWANに加えて3つ目の送信モードが追加されました。MeshtasticモードのLoko Airは標準のMeshtastic位置パケットとノード情報パケットを送信し、Meshtasticアプリにトラッカーノードとして表示され、ほかのノードがその位置を中継します。送信のみなので、他のノードのトラフィックを中継したり、メッセージを運んだりはしません。Meshtasticモードの間、Loko GroundとLokoアプリは位置を受信しません。設定方法は<a href="/ja/meshtastic/">Meshtastic設定ガイド</a>をご覧ください。</p>
 </div>
 </section>
 <section class="content-block">
@@ -235,7 +236,8 @@
 <ul>
 <li><strong>Meshtasticを選ぶ：</strong>グループで圏外テキストメッセージが必要な場合、中継ノードを設置したい場合、無線の設定を楽しめる場合。低コストで始められる点も魅力です。2026年11月時点で、<a href="https://www.seeedstudio.com/SenseCAP-Card-Tracker-T1000-E-for-Meshtastic-p-5913.html" rel="noopener">SeeedはT1000-Eを</a>39.90ドルで販売していました。</li>
 <li><strong>ポイントツーポイントトラッカーを選ぶ：</strong>ドローンの回収、犬の追跡、ルートの記録が目的で、維持が必要なネットワークより小型トラッカーと受信機1台を選びたい場合。</li>
-<li><strong>Lokoが向かない場合：</strong>メッセージ機能、マルチホップ中継、水没に耐える機器が必要な場合。防水ではなく、耐えられるのは小雨までです。</li>
+<li><strong>すでにMeshtasticメッシュを運用している場合：</strong>MeshtasticモードのLoko Airで14 gのトラッカーを追加でき、位置はお使いのノードが中継します。このモードは実験版なので、頼る前にテストしてください。</li>
+<li><strong>Lokoが向かない場合：</strong>メッセージ機能、他のノードのために中継する機器、水没に耐える機器が必要な場合。防水ではなく、耐えられるのは小雨までです。</li>
 <li><strong>どちらも向かない場合：</strong>近くに受信機がない状態でどこからでも位置を知りたい場合。<a href="/ja/gps-tracker-without-cell-service/">衛星などの選択肢</a>をご検討ください。</li>
 </ul>
 <p>どちらの場合も、各地の無線規則を確認してください。使用できる周波数と送信出力は国によって異なります。</p>
@@ -247,7 +249,7 @@
 <div class="faq-grid">
 <div class="faq-item">
 <h3>LokoはMeshtastic機器ですか？</h3>
-<p>いいえ。LokoはLoRaピアツーピアまたはLoRaWANで送信します。Meshtasticの実行、メッシュへの参加、トラフィックの中継はできません。</p>
+<p>一部対応しています。実験版ファームウェアv2.1.14では、Loko Airはトラッカーノードとして自分の位置をMeshtasticメッシュに送信でき、Meshtasticノードがそれを中継します。Loko Airは送信のみで、他のノードのトラフィックの中継やメッセージの送信はしません。標準ファームウェアはLoRaピアツーピアまたはLoRaWANで送信します。</p>
 </div>
 <div class="faq-item">
 <h3>MeshtasticとLoRaWANは同じですか？</h3>
