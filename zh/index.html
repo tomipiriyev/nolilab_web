@@ -621,7 +621,7 @@
 <div class="container">
 <div style="text-align: center; margin-bottom: var(--spacing-xl);">
 <h2 style="font-size: 2.5rem; font-weight: 500; margin-bottom: var(--spacing-md); color: var(--text-primary);">Loko 的工作原理</h2>
-<p style="font-size: 1.1rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto;">Loko 提供两种强大的通信模式，随时随地跟踪您的目标。</p>
+<p style="font-size: 1.1rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto;">Loko 提供三种通信模式，随时随地跟踪您的目标。</p>
 </div>
 <!-- P2P Communication Block -->
 <div style="margin-bottom: var(--spacing-xl); padding: var(--spacing-xl); background: var(--bg-secondary); border-radius: var(--radius-lg); border: 1px solid var(--border);">
@@ -661,6 +661,26 @@
 <img alt="LoRaWAN 网络流程：从 Loko Air 到网关再到云端" height="941" src="/images/loko_air_lorawan.png" style="width: 100%; height: auto; display: block;" width="1672"/>
 <p style="text-align: center; margin-top: var(--spacing-md); color: var(--text-secondary); font-size: 0.875rem; font-style: italic;">
                   Loko Air 将数据发送到 LoRaWAN 网关，网关转发到云服务器，您的手机从云端访问数据
+                </p>
+</div>
+</div>
+</div>
+<!-- Meshtastic Communication Block -->
+<div style="margin-top: var(--spacing-xl); padding: var(--spacing-xl); background: var(--bg-secondary); border-radius: var(--radius-lg); border: 1px solid var(--border);">
+<div>
+<div style="margin-bottom: var(--spacing-lg);">
+<h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: var(--spacing-md); color: var(--text-primary); font-family: var(--font-mono);">
+<svg aria-hidden="true" class="fa-mesh" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="color: var(--accent); margin-right: var(--spacing-sm);" viewbox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="5" r="2.5"></circle><circle cx="5" cy="18" r="2.5"></circle><circle cx="19" cy="18" r="2.5"></circle><line x1="10.7" x2="6.3" y1="7.2" y2="15.8"></line><line x1="13.3" x2="17.7" y1="7.2" y2="15.8"></line><line x1="7.5" x2="16.5" y1="18" y2="18"></line></svg>
+                  Meshtastic 模式（实验性）
+                </h3>
+<p style="color: var(--text-secondary); margin-bottom: var(--spacing-md); line-height: 1.6;">
+                  把 Loko Air 的位置发送到 Meshtastic 网状网络。附近的 Meshtastic 节点会在网络中中继它，Loko Air 会显示在 Meshtastic 应用的地图上。适用于 Loko Air 实验版固件。<a href="/zh/meshtastic/" style="color: var(--accent);">查看设置指南</a>。
+                </p>
+</div>
+<div style="background: var(--bg-primary); padding: var(--spacing-xs); border-radius: var(--radius-md); border: 2px solid var(--border); width: 100%;">
+<img alt="Meshtastic 流程：从 Loko Air 到 Meshtastic 节点再到 Meshtastic 应用" decoding="async" height="941" loading="lazy" src="/images/loko_air_meshtastic.svg" style="width: 100%; height: auto; display: block;" width="1672"/>
+<p style="text-align: center; margin-top: var(--spacing-md); color: var(--text-secondary); font-size: 0.875rem; font-style: italic;">
+                  Loko Air 通过 Meshtastic 协议发送 GPS 位置，Meshtastic 节点在网状网络中中继，您的手机通过蓝牙在 Meshtastic 应用中显示位置
                 </p>
 </div>
 </div>

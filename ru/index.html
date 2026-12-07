@@ -621,7 +621,7 @@
 <div class="container">
 <div style="text-align: center; margin-bottom: var(--spacing-xl);">
 <h2 style="font-size: 2.5rem; font-weight: 500; margin-bottom: var(--spacing-md); color: var(--text-primary);">Как работает Loko</h2>
-<p style="font-size: 1.1rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto;">Loko предлагает два мощных режима связи для отслеживания ваших объектов в любом месте и в любое время.</p>
+<p style="font-size: 1.1rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto;">Loko предлагает три режима связи для отслеживания ваших объектов в любом месте и в любое время.</p>
 </div>
 <!-- P2P Communication Block -->
 <div style="margin-bottom: var(--spacing-xl); padding: var(--spacing-xl); background: var(--bg-secondary); border-radius: var(--radius-lg); border: 1px solid var(--border);">
@@ -661,6 +661,26 @@
 <img alt="Схема сети LoRaWAN: от Loko Air к шлюзу и облаку" height="941" src="/images/loko_air_lorawan.png" style="width: 100%; height: auto; display: block;" width="1672"/>
 <p style="text-align: center; margin-top: var(--spacing-md); color: var(--text-secondary); font-size: 0.875rem; font-style: italic;">
                   Loko Air передаёт данные на шлюз LoRaWAN, шлюз пересылает их на облачный сервер, а ваш телефон получает данные из облака
+                </p>
+</div>
+</div>
+</div>
+<!-- Meshtastic Communication Block -->
+<div style="margin-top: var(--spacing-xl); padding: var(--spacing-xl); background: var(--bg-secondary); border-radius: var(--radius-lg); border: 1px solid var(--border);">
+<div>
+<div style="margin-bottom: var(--spacing-lg);">
+<h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: var(--spacing-md); color: var(--text-primary); font-family: var(--font-mono);">
+<svg aria-hidden="true" class="fa-mesh" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="color: var(--accent); margin-right: var(--spacing-sm);" viewbox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="5" r="2.5"></circle><circle cx="5" cy="18" r="2.5"></circle><circle cx="19" cy="18" r="2.5"></circle><line x1="10.7" x2="6.3" y1="7.2" y2="15.8"></line><line x1="13.3" x2="17.7" y1="7.2" y2="15.8"></line><line x1="7.5" x2="16.5" y1="18" y2="18"></line></svg>
+                  Режим Meshtastic (экспериментальный)
+                </h3>
+<p style="color: var(--text-secondary); margin-bottom: var(--spacing-md); line-height: 1.6;">
+                  Отправляйте координаты Loko Air в mesh-сеть Meshtastic. Узлы Meshtastic поблизости ретранслируют их по сети, а Loko Air появляется на карте в приложении Meshtastic. Доступно в экспериментальной прошивке Loko Air. <a href="/ru/meshtastic/" style="color: var(--accent);">Смотрите руководство по настройке</a>.
+                </p>
+</div>
+<div style="background: var(--bg-primary); padding: var(--spacing-xs); border-radius: var(--radius-md); border: 2px solid var(--border); width: 100%;">
+<img alt="Схема Meshtastic: от Loko Air к узлам Meshtastic и приложению Meshtastic" decoding="async" height="941" loading="lazy" src="/images/loko_air_meshtastic.svg" style="width: 100%; height: auto; display: block;" width="1672"/>
+<p style="text-align: center; margin-top: var(--spacing-md); color: var(--text-secondary); font-size: 0.875rem; font-style: italic;">
+                  Loko Air передаёт GPS-координаты по протоколу Meshtastic, узлы Meshtastic ретранслируют их по mesh-сети, а телефон показывает их в приложении Meshtastic через Bluetooth
                 </p>
 </div>
 </div>
