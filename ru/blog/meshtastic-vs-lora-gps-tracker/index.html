@@ -43,7 +43,7 @@
       "name": "Loko — это устройство Meshtastic?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Нет. Loko передаёт по LoRa «точка-точка» или LoRaWAN. Он не может запускать Meshtastic, входить в mesh-сеть или ретранслировать трафик."
+        "text": "Частично. С экспериментальной прошивкой v2.1.14 Loko Air может отправлять свои координаты в mesh-сеть Meshtastic как узел-трекер, и узлы Meshtastic их ретранслируют. Loko Air только передаёт: он не ретранслирует трафик других узлов и не отправляет сообщения. Стандартная прошивка передаёт по LoRa «точка-точка» или LoRaWAN."
       }
     },
     {
@@ -79,7 +79,7 @@
   "description": "Meshtastic строит mesh-сеть с ретрансляцией, а трекер LoRa P2P передаёт прямо на один приёмник. Сравниваем дальность, батарею, настройку и ограничения.",
   "url": "https://www.nolilab.com/ru/blog/meshtastic-vs-lora-gps-tracker/",
   "datePublished": "2026-11-05",
-  "dateModified": "2026-11-05",
+  "dateModified": "2026-12-07",
   "author": {
     "@type": "Person",
     "name": "Tamleykha Piriyev",
@@ -195,6 +195,7 @@
 <h2>Как каждый из них передаёт координаты</h2>
 <p><strong>Meshtastic использует управляемую лавинную рассылку.</strong> Узел, принявший пакет, уменьшает лимит переходов и ретранслирует пакет, если раньше не услышал ретрансляцию от другого узла. <a href="https://meshtastic.org/docs/configuration/radio/lora/" rel="noopener">Лимит переходов по умолчанию равен 3, максимум — 7</a>. Поэтому координаты могут обойти холм, если их ретранслирует узел на этом холме.</p>
 <p><strong>У трекера «точка-точка» одна линия связи.</strong> Loko Air передаёт напрямую на Loko Ground, а тот передаёт координаты в приложение Loko по Bluetooth. Функции ретранслятора или репитера у Loko нет. Если этот единственный радиоканал перекрыт, координаты не приходят в реальном времени, но Air продолжает записывать их во встроенную память. Loko также может передавать через <a href="/ru/lorawan/">LoRaWAN</a>, где данные принимает ваш шлюз или шлюз сети. Это тоже не mesh-сеть.</p>
+<p><strong>Loko Air может подключаться и к mesh-сети Meshtastic.</strong> Экспериментальная прошивка v2.1.14 добавляет третий режим передачи, наряду с P2P и LoRaWAN. В режиме Meshtastic Loko Air отправляет стандартные пакеты Meshtastic с координатами и информацией об узле, отображается в приложении Meshtastic как узел-трекер, а другие узлы ретранслируют его координаты. Он только передаёт, поэтому не ретранслирует трафик других узлов и не передаёт сообщения. Пока он в режиме Meshtastic, Loko Ground и приложение Loko не получают его координаты. Как всё настроить, описано в нашем <a href="/ru/meshtastic/">руководстве по настройке Meshtastic</a>.</p>
 </div>
 </section>
 <section class="content-block">
@@ -235,7 +236,8 @@
 <ul>
 <li><strong>Выбирайте Meshtastic,</strong> если вашей группе нужны текстовые сообщения вне сети, вы хотите размещать ретрансляторы или вам нравится настраивать радио. Кроме того, начать можно недорого: в ноябре 2026 года <a href="https://www.seeedstudio.com/SenseCAP-Card-Tracker-T1000-E-for-Meshtastic-p-5913.html" rel="noopener">Seeed предлагала T1000-E</a> за 39,90 $.</li>
 <li><strong>Выбирайте трекер «точка-точка»,</strong> если вы ищете дрон, следите за собакой или записываете маршрут и предпочитаете небольшой трекер с одним приёмником, а не обслуживание сети.</li>
-<li><strong>Loko не подойдёт,</strong> если вам нужны сообщения, многоскачковая ретрансляция или устройство, которое выдерживает погружение в воду. Оно не водонепроницаемо и выдерживает только небольшой дождь.</li>
+<li><strong>Уже есть mesh-сеть Meshtastic?</strong> Loko Air в режиме Meshtastic добавит в неё трекер весом 14 г, а ваши узлы будут ретранслировать его координаты. Режим экспериментальный, поэтому проверьте его, прежде чем на него полагаться.</li>
+<li><strong>Loko не подойдёт,</strong> если вам нужны сообщения, устройство, которое ретранслирует данные других узлов, или устройство, которое выдерживает погружение в воду. Оно не водонепроницаемо и выдерживает только небольшой дождь.</li>
 <li><strong>Не подойдёт ни один,</strong> если нужны координаты из любой точки без приёмника поблизости. В таком случае изучите <a href="/ru/gps-tracker-without-cell-service/">спутниковые и другие варианты</a>.</li>
 </ul>
 <p>В обоих случаях проверяйте местные правила радиосвязи. Разрешённые частоты и мощность передачи зависят от страны.</p>
@@ -247,7 +249,7 @@
 <div class="faq-grid">
 <div class="faq-item">
 <h3>Loko — это устройство Meshtastic?</h3>
-<p>Нет. Loko передаёт по LoRa «точка-точка» или LoRaWAN. Он не может запускать Meshtastic, входить в mesh-сеть или ретранслировать трафик.</p>
+<p>Частично. С экспериментальной прошивкой v2.1.14 Loko Air может отправлять свои координаты в mesh-сеть Meshtastic как узел-трекер, и узлы Meshtastic их ретранслируют. Loko Air только передаёт: он не ретранслирует трафик других узлов и не отправляет сообщения. Стандартная прошивка передаёт по LoRa «точка-точка» или LoRaWAN.</p>
 </div>
 <div class="faq-item">
 <h3>Meshtastic и LoRaWAN — одно и то же?</h3>
@@ -273,7 +275,7 @@
 </div>
 </section>
 </main>
-<div id="site-footer"><nav class="nav-fallback" aria-label="Site links" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0"><ul><li><a href="/ru/">Home</a></li><li><a href="/ru/about/">About</a></li><li><a href="/ru/accessories/">Accessories</a></li><li><a href="/ru/airtag-alternative-for-dogs/">AirTag Dog Alternative</a></li><li><a href="/ru/airtag-vs-lora/">AirTag vs LoRa</a></li><li><a href="/ru/battery-life/">Battery Life</a></li><li><a href="/ru/blog/">Blog</a></li><li><a href="/ru/blog/how-offline-gps-tracking-works/">How Offline Tracking Works</a></li><li><a href="/ru/blog/lora-gps-tracker-for-dogs/">GPS for Dogs</a></li><li><a href="/ru/chirpstack/">ChirpStack</a></li><li><a href="/ru/contact/">Contact</a></li><li><a href="/ru/dog-gps-tracker-no-subscription/">Dog GPS No Fee</a></li><li><a href="/ru/drone-recovery-gps-tracker/">Drone Recovery GPS</a></li><li><a href="/ru/farms/">Farm GPS</a></li><li><a href="/ru/garmin-inreach-alternative/">inReach Alternative</a></li><li><a href="/ru/gps-tracker-no-sim-card/">No SIM GPS</a></li><li><a href="/ru/gps-tracker-without-internet/">No Internet GPS</a></li><li><a href="/ru/gps/">GPS & LoRa</a></li><li><a href="/ru/hiking-gps-tracker-no-cell-service/">No Cell Hiking GPS</a></li><li><a href="/ru/hiking/">Hiking GPS</a></li><li><a href="/ru/how-gps-works/">How GPS Works</a></li><li><a href="/ru/hunting-dogs/">Hunting Dogs</a></li><li><a href="/ru/livestock-gps-tracker/">Livestock GPS</a></li><li><a href="/ru/lora-gps-tracker/">LoRa GPS</a></li><li><a href="/ru/lora-vs-cellular-gps-tracker/">LoRa vs Cellular</a></li><li><a href="/ru/lorawan/">LoRaWAN</a></li><li><a href="/ru/no-monthly-fee/">No Monthly Fee</a></li><li><a href="/ru/open-source/">Open Source</a></li><li><a href="/ru/privacy/">Privacy</a></li><li><a href="/ru/search-rescue/">Search & Rescue</a></li><li><a href="/ru/setup-guides/">Setup</a></li><li><a href="/ru/smallest-gps-tracker/">Smallest Tracker</a></li><li><a href="/ru/software/">Software</a></li><li><a href="/ru/specifications/">Specs</a></li><li><a href="/ru/tractive-alternative/">Tractive Alternative</a></li><li><a href="/uk/">GPS Tracker UK</a></li><li><a href="/uk/farms/">UK Farm GPS</a></li><li><a href="/uk/hunting-dogs/">UK Hunting Dog GPS</a></li><li><a href="/usa/">GPS Tracker USA</a></li><li><a href="/ru/wildlife-gps-tracker/">Wildlife GPS</a></li></ul><ul><li><a href="/es/">Spanish</a></li><li><a href="/fr/">French</a></li><li><a href="/ja/">Japanese</a></li><li><a href="/ru/">Russian</a></li><li><a href="/zh/">Chinese (Simplified)</a></li><li><a href="/">English</a></li></ul></nav></div>
+<div id="site-footer"><nav class="nav-fallback" aria-label="Site links" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0"><ul><li><a href="/ru/">Home</a></li><li><a href="/ru/about/">About</a></li><li><a href="/ru/accessories/">Accessories</a></li><li><a href="/ru/airtag-alternative-for-dogs/">AirTag Dog Alternative</a></li><li><a href="/ru/airtag-vs-lora/">AirTag vs LoRa</a></li><li><a href="/ru/battery-life/">Battery Life</a></li><li><a href="/ru/blog/">Blog</a></li><li><a href="/ru/blog/how-offline-gps-tracking-works/">How Offline Tracking Works</a></li><li><a href="/ru/blog/lora-gps-tracker-for-dogs/">GPS for Dogs</a></li><li><a href="/ru/chirpstack/">ChirpStack</a></li><li><a href="/ru/contact/">Contact</a></li><li><a href="/ru/dog-gps-tracker-no-subscription/">Dog GPS No Fee</a></li><li><a href="/ru/drone-recovery-gps-tracker/">Drone Recovery GPS</a></li><li><a href="/ru/farms/">Farm GPS</a></li><li><a href="/ru/garmin-inreach-alternative/">inReach Alternative</a></li><li><a href="/ru/gps-tracker-no-sim-card/">No SIM GPS</a></li><li><a href="/ru/gps-tracker-without-internet/">No Internet GPS</a></li><li><a href="/ru/gps/">GPS & LoRa</a></li><li><a href="/ru/hiking-gps-tracker-no-cell-service/">No Cell Hiking GPS</a></li><li><a href="/ru/hiking/">Hiking GPS</a></li><li><a href="/ru/how-gps-works/">How GPS Works</a></li><li><a href="/ru/hunting-dogs/">Hunting Dogs</a></li><li><a href="/ru/livestock-gps-tracker/">Livestock GPS</a></li><li><a href="/ru/lora-gps-tracker/">LoRa GPS</a></li><li><a href="/ru/lora-vs-cellular-gps-tracker/">LoRa vs Cellular</a></li><li><a href="/ru/lorawan/">LoRaWAN</a></li><li><a href="/ru/meshtastic/">Meshtastic</a></li><li><a href="/ru/no-monthly-fee/">No Monthly Fee</a></li><li><a href="/ru/open-source/">Open Source</a></li><li><a href="/ru/privacy/">Privacy</a></li><li><a href="/ru/search-rescue/">Search & Rescue</a></li><li><a href="/ru/setup-guides/">Setup</a></li><li><a href="/ru/smallest-gps-tracker/">Smallest Tracker</a></li><li><a href="/ru/software/">Software</a></li><li><a href="/ru/specifications/">Specs</a></li><li><a href="/ru/tractive-alternative/">Tractive Alternative</a></li><li><a href="/uk/">GPS Tracker UK</a></li><li><a href="/uk/farms/">UK Farm GPS</a></li><li><a href="/uk/hunting-dogs/">UK Hunting Dog GPS</a></li><li><a href="/usa/">GPS Tracker USA</a></li><li><a href="/ru/wildlife-gps-tracker/">Wildlife GPS</a></li></ul><ul><li><a href="/es/">Spanish</a></li><li><a href="/fr/">French</a></li><li><a href="/ja/">Japanese</a></li><li><a href="/ru/">Russian</a></li><li><a href="/zh/">Chinese (Simplified)</a></li><li><a href="/">English</a></li></ul></nav></div>
 <script defer="" src="/js/analytics.js"></script>
 </body>
 </html>
