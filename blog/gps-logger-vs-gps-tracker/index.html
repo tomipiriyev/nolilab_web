@@ -93,17 +93,18 @@
 <li><strong>Send Mult</strong> makes Loko Air send on every N-th wake-up. With 0, it never sends and only records positions in its internal storage, as a GNSS logger.</li>
 <li><strong>Save Mult</strong> makes Loko Air save its position on every N-th wake-up. With 0, it saves nothing and only sends.</li>
 </ul>
+<p>Out of the box both are set to 1, so Loko Air sends and saves on every wake-up.</p>
 <div class="table-wrapper">
 <table>
 <thead><tr><th>What you want</th><th>Send Mult</th><th>Save Mult</th><th>Result</th></tr></thead>
 <tbody>
 <tr><td>Live tracking only</td><td>1</td><td>0</td><td>Sends on every wake-up and saves nothing</td></tr>
 <tr><td>Logging only</td><td>0</td><td>1</td><td>Saves on every wake-up and sends nothing</td></tr>
-<tr><td>Live tracking and logging</td><td>1</td><td>1</td><td>Sends and saves on every wake-up</td></tr>
+<tr><td>Live tracking and logging (factory default)</td><td>1</td><td>1</td><td>Sends and saves on every wake-up</td></tr>
 </tbody>
 </table>
 </div>
-<p>The onboard log holds up to 3,100 positions. How long that lasts depends on how often you save: saving less often stretches it further. Battery life also depends on the interval, from about 2 hours at a 1 s interval to up to 12 months at long intervals; see the <a href="/battery-life/">battery life guide</a>.</p>
+<p>The onboard log holds up to 3,100 positions. How long that lasts depends on how often you save: saving less often stretches it further. Loko Air saves a position only when it has a GPS fix, so a wake-up without a fix adds nothing to the log. Battery life also depends on the interval, from about 2 hours at a 1 s interval to up to 12 months at long intervals; see the <a href="/battery-life/">battery life guide</a>.</p>
 <h2>Where Your Positions Are Kept</h2>
 <ul>
 <li><strong>In the Loko app:</strong> the positions the app received from your trackers, under Menu → Archive. You can export them as KMZ, GPX or JSON.</li>
@@ -118,7 +119,7 @@
 <li>Click Read Trace. The positions load and appear on the map.</li>
 <li>Tick the points you want, or All, then click Export to .gpx or Export to .csv.</li>
 </ol>
-<p>The .csv has one row per point: record number, date, time, latitude, longitude, altitude, speed (m/s), HDOP and battery voltage. The .gpx opens in mapping apps such as Google Earth.</p>
+<p>The .csv has one row per point: record number, date, time (UTC), latitude, longitude, altitude, speed (m/s), HDOP and battery voltage. The .gpx opens in mapping apps such as Google Earth.</p>
 <h3>On an Android phone</h3>
 <ol>
 <li>Connect Loko Air to the phone with a USB cable, using an OTG adapter if the phone needs one.</li>
@@ -131,6 +132,10 @@
 <h2>Frequently Asked Questions</h2>
 <h3>Can Loko Air work as a GPS logger only?</h3>
 <p>Yes. Set Send Mult to 0 and Save Mult to 1. Loko Air then saves a position on every wake-up and sends nothing.</p>
+<h3>Does Loko Air log positions by default?</h3>
+<p>Yes. Send Mult and Save Mult are both 1 from the factory, so Loko Air sends and saves every position it gets.</p>
+<h3>What time zone does the log use?</h3>
+<p>UTC. Convert to local time after export if you need it.</p>
 <h3>How many positions does Loko Air store?</h3>
 <p>Up to 3,100 positions in its internal storage.</p>
 <h3>Can I see the log while the tracker is away?</h3>
