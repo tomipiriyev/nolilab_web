@@ -38,46 +38,6 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Does Loko keep working if the drone battery ejects?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Loko Air has its own battery and radio, so it keeps sending positions while within range of your receiver."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does Loko replace flight controller telemetry?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Use it as an independent backup."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does a drone tracker need cell service?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Loko does not. It sends positions by LoRa radio to your receiver."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How much does Loko add to my drone?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The tracker weighs 14 g, plus the mount."
-      }
-    }
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
     {
@@ -175,6 +135,7 @@
 <h1>Drone Recovery GPS Tracker</h1>
 <p class="subtitle">How to find a drone when the battery ejects, the link drops or it lands in long grass.</p>
 <p>A crash often takes out every recovery tool that runs from the flight battery: video, telemetry and the buzzer. If the battery ejects, the drone goes silent. The answer is layers, with at least one that has its own power.</p>
+<p class="subtitle" style="font-size:0.875rem;">Updated 7 December 2026.</p>
 </div>
 </section>
 <section class="content-block">
@@ -187,7 +148,10 @@
 <tr><td>Last video frame or OSD position</td><td>Immediate clue</td><td>The drone drifted or tumbled after it</td></tr>
 <tr><td>Flight controller GPS telemetry</td><td>Precise if the link stayed up</td><td>The link or flight battery is lost</td></tr>
 <tr><td>Buzzer with its own battery</td><td>Good at close range</td><td>Wind, trees or long grass</td></tr>
-<tr><td>Independent LoRa GPS tracker (Loko)</td><td>Own battery and radio</td><td>The receiver is out of range</td></tr>
+<tr><td>Return-to-home / GPS Rescue in the flight controller</td><td>Can bring the drone back on signal loss</td><td>The flight battery, GPS fix or airframe is lost in the crash</td></tr>
+<tr><td>Bluetooth tag (such as AirTag)</td><td>Light, no plan</td><td>No phones from the tag's network pass nearby, as in remote fields</td></tr>
+<tr><td>Cellular GPS tracker</td><td>Position from anywhere with coverage</td><td>No mobile signal where it lands; needs a plan</td></tr>
+<tr><td>Independent LoRa GPS tracker (Loko)</td><td>Own battery and radio, no plan</td><td>The receiver is out of range</td></tr>
 </tbody>
 </table>
 </div>
@@ -215,7 +179,25 @@
 <li>Keep the Loko Ground and the app running while you fly.</li>
 <li>After a crash, check the arrival time of the last position before you walk to it.</li>
 </ol>
-<p>Loko Air weighs 14 g and measures 30 × 22 mm. Add the mount to your takeoff weight.</p>
+<p>Loko Air weighs 14 g and measures 30 × 22 mm.</p>
+</div>
+</section>
+<section class="content-block">
+<div class="container">
+<h2>Check Your Weight Budget</h2>
+<p>A tracker adds weight. Loko Air is 14 g; add whatever mount or tape you use to attach it. If your drone sits just under 250 g, check where it lands with the tracker on: in the US, the FAA asks recreational flyers to register drones over 250 g (0.55 lb) (<a href="https://www.faa.gov/uas/getting_started" rel="noopener" target="_blank">FAA: Getting Started</a>). Check the rules where you fly.</p>
+</div>
+</section>
+<section class="content-block">
+<div class="container">
+<h2>Pick an Update Interval for the Search</h2>
+<p>The update interval decides how fresh the last position is and how long the battery lasts. A short interval means the last position before a crash is closer to where the drone came down, but it drains the 200 mAh battery quickly: about 2 hours at a 1 s interval. Long intervals stretch battery life to up to 12 months but leave a bigger gap. For flying sessions, pick a short interval that still covers the session and the search after it, and charge before each session.</p>
+</div>
+</section>
+<section class="content-block">
+<div class="container">
+<h2>Where to Put the Receiver</h2>
+<p>Range depends on line of sight between the Loko Air and the Loko Ground. Keep the Ground high and clear while you fly, not in a pocket or a car. After a crash, if updates have stopped, walk or drive towards the last position and to higher ground: a drone on the ground among trees or behind a hill may only reach the Ground from closer in.</p>
 </div>
 </section>
 <section class="content-block">
@@ -226,7 +208,8 @@
 <li>If the tracker cannot get a satellite fix within 60 seconds, it sends its last known position. The app shows when each position arrived but no warning that it is old, so check the time.</li>
 <li>Out of range, Loko Air keeps logging up to 3,100 positions on the device (oldest overwritten first). The Ground stores positions while your phone is disconnected, but the app does not pull them in when you reconnect.</li>
 <li>Loko is not waterproof; it withstands light rain only. The Ground runs on an 18650 battery, which is not included.</li>
-<li>Battery life depends on the update interval: up to 1 year at long intervals, much less at short ones.</li>
+<li>Battery life depends on the update interval: about 2 hours at a 1 s interval, up to 12 months at long intervals.</li>
+<li>Loko has no buzzer, no SOS and no messaging, and it does not fly the drone home.</li>
 </ul>
 </div>
 </section>
@@ -254,7 +237,7 @@
 </div>
 <div class="faq-item">
 <h3>How much does Loko add to my drone?</h3>
-<p>The tracker weighs 14 g, plus the mount.</p>
+<p>Loko Air weighs 14 g, plus whatever you use to mount it.</p>
 </div>
 </div>
 </div>
