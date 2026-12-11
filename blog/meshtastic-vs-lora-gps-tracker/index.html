@@ -37,52 +37,12 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Is Loko a Meshtastic device?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Partly. With the experimental firmware v2.1.14, Loko Air can send its position into a Meshtastic mesh as a tracker node, and Meshtastic nodes relay it. Loko Air only transmits: it doesn’t relay other nodes’ traffic or send messages. The standard firmware sends over LoRa peer-to-peer or LoRaWAN."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is Meshtastic the same as LoRaWAN?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Meshtastic is a mesh of peer nodes that relay for each other. LoRaWAN is a star network where end devices send to gateways connected to a network server."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does a mesh give more range than a point-to-point tracker?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Only when relay nodes are placed where they help. Each hop is still a LoRa link limited by terrain and line of sight."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How many hops can Meshtastic make?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The default hop limit is 3 and the maximum is 7."
-      }
-    }
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "Meshtastic vs a Dedicated LoRa GPS Tracker",
   "description": "Meshtastic builds a relaying mesh; a LoRa P2P tracker sends straight to one receiver. Compare range, battery, setup and when each one is the wrong choice.",
   "url": "https://www.nolilab.com/blog/meshtastic-vs-lora-gps-tracker/",
   "datePublished": "2026-11-05",
-  "dateModified": "2026-12-07",
+  "dateModified": "2026-12-11",
   "author": {
     "@type": "Person",
     "name": "Tamleykha Piriyev",
@@ -192,7 +152,8 @@
 <h1>Meshtastic vs a Dedicated LoRa GPS Tracker</h1>
 <p class="subtitle">Both use LoRa radio and work without cell service. They solve different problems.</p>
 <p>Meshtastic is open-source firmware that turns LoRa boards into a mesh network for messages and shared positions. A dedicated point-to-point tracker such as Loko does one job: it sends a tracker’s position straight to a receiver you carry.</p>
-<p>The short version: choose Meshtastic if you need people to message each other and can place relay nodes. Choose a point-to-point tracker if you need to find a small thing, such as a drone or a dog, and you want minimal setup.</p>
+<p>The short version: choose Meshtastic if you need people to message each other and can place relay nodes. Choose a point-to-point tracker if you need to find a small thing, such as a drone or a dog, and you want minimal setup. If you already run a Meshtastic mesh, Loko Air can now send its position into it with experimental firmware.</p>
+<p class="subtitle" style="font-size:0.875rem;">Updated 11 December 2026.</p>
 </div>
 </section>
 <div class="blog-cover-wrap"><img alt="A direct radio link compared with sensors connected through a central gateway." class="article-image blog-cover-image" width="1200" height="800" loading="eager" decoding="async" src="/images/blog-covers/what-are-lora-p2p-and-lorawan.webp" srcset="/images/blog-covers/what-are-lora-p2p-and-lorawan-thumb.webp 600w, /images/blog-covers/what-are-lora-p2p-and-lorawan.webp 1200w" sizes="(max-width: 800px) 100vw, 800px"/></div>
@@ -206,6 +167,33 @@
 </section>
 <section class="content-block">
 <div class="container">
+<h2>Loko's three transmit modes</h2>
+<p>Loko Air uses one transmit mode at a time. You pick it in the <a href="/loko-config-tool/">Loko Configuration Tool</a>.</p>
+<div class="table-wrapper">
+<table class="compare-table">
+<thead><tr><th>Mode</th><th>Who receives the position</th><th>Good for</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>P2P</td><td>Your Loko Ground, which passes it to the Loko app over Bluetooth</td><td>Finding your own tracker with no network and no other hardware</td><td>Standard firmware</td></tr>
+<tr><td><a href="/lorawan/">LoRaWAN</a></td><td>A LoRaWAN gateway you run, or a network that covers you</td><td>Fixed sites with a gateway, and data in your own server or dashboard</td><td>Standard firmware</td></tr>
+<tr><td><a href="/meshtastic/">Meshtastic</a></td><td>Any Meshtastic node in range on the same channel; the mesh relays it further</td><td>Adding a small tracker to a Meshtastic mesh you already use</td><td>Experimental firmware v2.1.14</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Limits of Meshtastic mode</h3>
+<ul>
+<li><strong>One mode at a time.</strong> In Meshtastic mode, Loko Ground and the Loko app don't receive Loko Air's positions. Switch back to P2P in the Configuration Tool when you need them.</li>
+<li><strong>You need a Meshtastic node.</strong> Loko Air only transmits, so a node of your own, or one in a mesh you use, has to receive it.</li>
+<li><strong>Transmit only.</strong> Loko Air doesn't relay other nodes' packets and doesn't receive Meshtastic messages.</li>
+<li><strong>GPS fix first.</strong> Loko Air sends nothing until it has a GPS position, even on USB power.</li>
+<li><strong>At most one send every 30 seconds,</strong> to save airtime on the mesh, even if your Wake Up Period is shorter.</li>
+<li><strong>The default key is public.</strong> On the default channel key AQ==, anyone running Meshtastic in range can read the tracker's position. Use a private channel with its own key on both the node and Loko Air, where encryption is legal.</li>
+<li><strong>Experimental.</strong> Test it in your own setup before you rely on it.</li>
+</ul>
+<p>The <a href="/meshtastic/">Meshtastic setup guide</a> walks through the five setup steps.</p>
+</div>
+</section>
+<section class="content-block">
+<div class="container">
 <h2>Side-by-side comparison</h2>
 <table class="compare-table">
 <thead><tr><th></th><th>Meshtastic</th><th>Loko (LoRa P2P)</th></tr></thead>
@@ -215,7 +203,7 @@
 <tr><td>What you need</td><td>Two or more compatible nodes, plus a phone app for most devices</td><td>Loko Air, Loko Ground (18650 cell not included) and the Loko app</td></tr>
 <tr><td>Getting around terrain</td><td>Add a relay on high ground</td><td>Move the receiver, or raise it for a clearer line of sight</td></tr>
 <tr><td>Hardware</td><td>Many boards from many makers</td><td>One product: 14 g tracker, 30 × 22 mm</td></tr>
-<tr><td>Firmware</td><td>Open source, with many settings to tune</td><td>Open source, set up with a browser configuration tool</td></tr>
+<tr><td>Firmware</td><td>Open source, with many settings to tune</td><td>Source published for personal use (commercial use needs permission, so not OSI-approved open source), set up with a browser configuration tool</td></tr>
 <tr><td>Who else is on air</td><td>Other nodes can share the channel unless you set up a private one</td><td>Your own trackers, up to 30 on one receiver</td></tr>
 </tbody>
 </table>
@@ -232,7 +220,7 @@
 <section class="content-block">
 <div class="container">
 <h2>Range: more hops is not the same as a better link</h2>
-<p>Both systems use LoRa, so a single hop follows the same physics. Terrain, antenna height and line of sight set the limit. Loko’s 20+ km figure applies in open areas with line of sight, and forests and hills shorten it. Our guide on <a href="/blog/how-distance-affects-wireless-signal-range/">how distance affects signal range</a> explains why.</p>
+<p>Both systems use LoRa, so a single hop follows the same physics. Terrain, antenna height and line of sight set the limit. Loko’s range is 20+ km in open areas with line of sight, and much less among trees, hills and buildings. Our guide on <a href="/blog/how-distance-affects-wireless-signal-range/">how distance affects signal range</a> explains why.</p>
 <p>Mesh only helps when a relay is in the right place. In a remote valley with no other nodes, a mesh has nothing to relay through unless you bring and place a node yourself. In a town with active nodes, or on a hilltop you can reach, it can go much further than one link. Neither figure is worth much until you test it, so try <a href="/blog/lora-tracker-range-test/">a range test in your own terrain</a>.</p>
 </div>
 </section>
@@ -269,6 +257,18 @@
 <h3>How many hops can Meshtastic make?</h3>
 <p>The default hop limit is 3 and the maximum is 7.</p>
 </div>
+<div class="faq-item">
+<h3>Can Loko Ground receive positions while Loko Air is in Meshtastic mode?</h3>
+<p>No. Loko Air uses one transmit mode at a time. In Meshtastic mode only Meshtastic nodes receive it; switch back to P2P for Loko Ground and the Loko app.</p>
+</div>
+<div class="faq-item">
+<h3>Do I need a Meshtastic node to use Meshtastic mode?</h3>
+<p>Yes. Loko Air only transmits, so a Meshtastic node on the same region, preset, channel name and key has to receive its position.</p>
+</div>
+<div class="faq-item">
+<h3>Is my position private in Meshtastic mode?</h3>
+<p>Not on the default key. With AQ==, anyone running Meshtastic in range can read it. Set up a private channel with its own key on your node and on Loko Air.</p>
+</div>
 </div>
 </div>
 </section>
@@ -276,7 +276,8 @@
 <div class="container">
 <div class="cta-block">
 <p><strong>Loko Air sends its position directly to Loko Ground over LoRa, with no SIM, no subscription and no mesh to maintain.</strong></p>
-<a class="cta-btn" href="/lora-gps-tracker/">See how Loko works</a>
+<a class="cta-btn" href="https://www.seeedstudio.com/Loko-GPS-Tracker-p-6261.html" rel="noopener">Buy Loko ($119 kit)</a>
+<p style="margin-top:0.75rem;"><a href="/lora-gps-tracker/">See how Loko works</a> · <a href="/meshtastic/">Meshtastic setup guide</a></p>
 </div>
 </div>
 </section>
