@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<link href="/css/partials.css?v=20260906" rel="stylesheet"/>
+<link href="/css/blog-article.css?v=20261004b" rel="stylesheet"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GPS Tracker Showing an Old Location? How to Tell | nolilab</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link crossorigin="" href="https://cdnjs.cloudflare.com" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/></noscript>
+<link as="font" crossorigin="anonymous" href="https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.woff2" rel="preload" type="font/woff2"/>
+<link href="/css/fa-subset.css" rel="stylesheet"/>
+<meta content="Why a GPS tracker shows an old location, how to tell a stale position from a live one in the Loko app, and how to search from a last known point." name="description"/>
+<link href="https://www.nolilab.com/blog/gps-tracker-old-location/" rel="canonical"/>
+<link href="https://www.nolilab.com/blog/gps-tracker-old-location/" hreflang="en" rel="alternate"/>
+<link href="https://www.nolilab.com/blog/gps-tracker-old-location/" hreflang="x-default" rel="alternate"/>
+<script defer="" src="/js/layout.js?v=20261207"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.nolilab.com" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.nolilab.com/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "GPS Tracker Showing an Old Location", "item": "https://www.nolilab.com/blog/gps-tracker-old-location/" }
+  ]
+}
+</script>
+
+
+
+
+
+
+<link href="/css/blog-covers.css?v=20261004" rel="stylesheet"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="GPS Tracker Showing an Old Location? How to Tell"/>
+<meta property="og:description" content="Why a GPS tracker shows an old location, how to tell a stale position from a live one in the Loko app, and how to search from a last known point."/>
+<meta property="og:url" content="https://www.nolilab.com/blog/gps-tracker-old-location/"/>
+<meta property="og:site_name" content="nolilab"/>
+<meta name="twitter:title" content="GPS Tracker Showing an Old Location? How to Tell"/>
+<meta name="twitter:description" content="Why a GPS tracker shows an old location, how to tell a stale position from a live one in the Loko app, and how to search from a last known point."/>
+<meta property="og:image" content="https://www.nolilab.com/images/optimized/loko-gps-tracker-red-transparent.png"/>
+<meta property="og:image:alt" content="Loko GPS tracker"/>
+<meta name="twitter:image" content="https://www.nolilab.com/images/optimized/loko-gps-tracker-red-transparent.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+</head>
+<body>
+<div id="site-header"></div>
+<main class="blog-article">
+<article>
+<a class="back-link" href="/blog/">
+<svg aria-hidden="true" class="fa-arrow-left" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><line x1="19" x2="5" y1="12" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Back to Blog
+    </a>
+<div class="article-header">
+<div class="article-meta">
+<span><i class="far fa-calendar"></i> December 17, 2026</span>
+<span><i class="far fa-user"></i> Tamleykha Piriyev</span>
+</div>
+<h1 class="article-title">GPS Tracker Showing an Old Location? How to Tell</h1>
+</div>
+<div class="article-content">
+<p><strong>Short answer:</strong> the time a tracker app shows is often the time a position <em>arrived</em>, not the time it was measured. If the tracker lost its GPS fix, or the radio link dropped, the map can show an old position with no warning. Check how long ago the last update arrived, whether the dot is moving as you'd expect, and search outward from the last known point.</p>
+<p style="font-size:0.8125rem;">Published 17 December 2026.</p>
+<h2>Why a tracker shows an old location</h2>
+<ul>
+<li><strong>No new position arrives.</strong> The tracker is out of range, switched off, out of battery or too cold. The map keeps the last position it received.</li>
+<li><strong>A position arrives, but it isn't new.</strong> Some trackers resend their last known position when they can't get a fresh GPS fix, for example indoors, under heavy cover or in a ditch.</li>
+</ul>
+<h2>What the Loko app shows</h2>
+<ul>
+<li>The time next to a tracker is when its last position <strong>arrived</strong>.</li>
+<li>If Loko Air can't get a GPS fix within 60 seconds, it sends its <strong>last known position</strong> instead. That position can arrive with a recent time but show where the tracker was earlier.</li>
+<li>The app gives <strong>no warning</strong> that a position is old.</li>
+<li>Loko Air's onboard log saves a position only when it has a GPS fix, so the log you read over USB afterwards shows the real track. See <a href="/blog/gps-logger-vs-gps-tracker/">GPS logger vs GPS tracker</a>.</li>
+</ul>
+<h2>How to tell an old position from a live one</h2>
+<ol>
+<li><strong>Look at the arrival time.</strong> If nothing has arrived for longer than your update interval, the tracker may be out of range, switched off or flat.</li>
+<li><strong>Watch whether it moves.</strong> If updates keep arriving but the dot doesn't move while you know the dog, drone or person is moving, the tracker may not have a fresh fix.</li>
+<li><strong>Move to get a better link.</strong> Higher ground and a clear line of sight help the radio link. See <a href="/blog/radio-line-of-sight/">radio line of sight</a>.</li>
+<li><strong>Check the battery and the cold.</strong> A flat or cold battery stops updates. See <a href="/blog/gps-tracker-cold-weather/">GPS tracker in cold weather</a>.</li>
+</ol>
+<h2>Searching from a last known position</h2>
+<p>A last known position is where to start, not where to stop. How far something could have gone depends on how fast it moves and how old the position is. For example, at a walking pace of about 5 km/h, a position 30 minutes old could be up to about 2.5 km away. That is a rough guide, not a measurement.</p>
+<ul>
+<li>Go to the last known point first, watching the app for new positions as you get closer and the link improves.</li>
+<li>Search outward in the direction it was last heading.</li>
+<li>For a drone, see our <a href="/drone-recovery-gps-tracker/">drone recovery guide</a>. For a dog, see <a href="/gps-tracker-for-dogs-without-cell-service/">dog tracking without cell service</a>.</li>
+</ul>
+<h2>Frequently Asked Questions</h2>
+<h3>Why is my GPS tracker showing an old location?</h3>
+<p>Either no new position has arrived, or the tracker is resending its last known position because it has no fresh GPS fix.</p>
+<h3>Does the Loko app warn me when a position is old?</h3>
+<p>No. Check the arrival time and whether the tracker is moving as you'd expect.</p>
+<h3>What does Loko Air send when it has no GPS fix?</h3>
+<p>If it can't get a fix within 60 seconds, it sends its last known position.</p>
+<h3>Does the onboard log store those repeats?</h3>
+<p>No. Loko Air logs a position only when it has a GPS fix.</p>
+</div>
+</article>
+<div class="product-cta">
+<p class="product-cta-heading">Explore the Loko GPS Tracker</p>
+<div class="product-cta-links">
+<a class="product-cta-link primary" href="/lora-gps-tracker/">See the Loko GPS Tracker</a>
+<a class="product-cta-link" href="/specifications/">Loko Specifications</a>
+<a class="product-cta-link" href="/software/">Download the Loko App</a>
+<a class="product-cta-link" href="/setup-guides/">Quick Start Guide</a>
+</div>
+</div>
+<section class="related-posts">
+<h3 class="related-posts-heading">Related Articles</h3>
+<div class="related-posts-grid">
+<a class="related-post-card" href="/blog/gps-logger-vs-gps-tracker/">
+<h3>GPS Logger vs GPS Tracker: Which One Do You Need?</h3>
+<span class="rp-cta">Read more →</span>
+</a>
+<a class="related-post-card" href="/blog/gps-tracker-cold-weather/">
+<h3>GPS Tracker in Cold Weather: What Stops Working First</h3>
+<span class="rp-cta">Read more →</span>
+</a>
+<a class="related-post-card" href="/drone-recovery-gps-tracker/">
+<h3>Drone Recovery GPS Tracker</h3>
+<span class="rp-cta">Read more →</span>
+</a>
+</div>
+</section>
+</main>
+<div id="site-footer"><nav class="nav-fallback" aria-label="Site links" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0"><ul><li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/accessories/">Accessories</a></li><li><a href="/airtag-alternative-for-dogs/">AirTag Dog Alternative</a></li><li><a href="/airtag-vs-lora/">AirTag vs LoRa</a></li><li><a href="/battery-life/">Battery Life</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/how-offline-gps-tracking-works/">How Offline Tracking Works</a></li><li><a href="/blog/lora-gps-tracker-for-dogs/">GPS for Dogs</a></li><li><a href="/chirpstack/">ChirpStack</a></li><li><a href="/contact/">Contact</a></li><li><a href="/dog-gps-tracker-no-subscription/">Dog GPS No Fee</a></li><li><a href="/drone-recovery-gps-tracker/">Drone Recovery GPS</a></li><li><a href="/farms/">Farm GPS</a></li><li><a href="/garmin-inreach-alternative/">inReach Alternative</a></li><li><a href="/gps-tracker-no-sim-card/">No SIM GPS</a></li><li><a href="/gps-tracker-without-internet/">No Internet GPS</a></li><li><a href="/gps/">GPS & LoRa</a></li><li><a href="/hiking-gps-tracker-no-cell-service/">No Cell Hiking GPS</a></li><li><a href="/hiking/">Hiking GPS</a></li><li><a href="/how-gps-works/">How GPS Works</a></li><li><a href="/hunting-dogs/">Hunting Dogs</a></li><li><a href="/livestock-gps-tracker/">Livestock GPS</a></li><li><a href="/lora-gps-tracker/">LoRa GPS</a></li><li><a href="/lora-vs-cellular-gps-tracker/">LoRa vs Cellular</a></li><li><a href="/lorawan/">LoRaWAN</a></li><li><a href="/meshtastic/">Meshtastic</a></li><li><a href="/no-monthly-fee/">No Monthly Fee</a></li><li><a href="/open-source/">Open Source</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/search-rescue/">Search & Rescue</a></li><li><a href="/setup-guides/">Setup</a></li><li><a href="/smallest-gps-tracker/">Smallest Tracker</a></li><li><a href="/software/">Software</a></li><li><a href="/specifications/">Specs</a></li><li><a href="/tractive-alternative/">Tractive Alternative</a></li><li><a href="/uk/">GPS Tracker UK</a></li><li><a href="/uk/farms/">UK Farm GPS</a></li><li><a href="/uk/hunting-dogs/">UK Hunting Dog GPS</a></li><li><a href="/usa/">GPS Tracker USA</a></li><li><a href="/wildlife-gps-tracker/">Wildlife GPS</a></li></ul><ul><li><a href="/es/">Spanish</a></li><li><a href="/fr/">French</a></li><li><a href="/ja/">Japanese</a></li><li><a href="/ru/">Russian</a></li><li><a href="/zh/">Chinese (Simplified)</a></li><li><a href="/">English</a></li></ul></nav></div>
+<script>
+    // Mobile Menu Toggle
+    const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    const body = document.body;
+
+    if (mobileMenuToggle) {
+      mobileMenuToggle.addEventListener('click', () => {
+        mobileMenuToggle.classList.toggle('active');
+        navLinks.classList.toggle('active');
+        body.classList.toggle('menu-open');
+      });
+
+      // Close menu when clicking on a link
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenuToggle.classList.remove('active');
+          navLinks.classList.remove('active');
+          body.classList.remove('menu-open');
+        });
+      });
+
+      // Close menu when clicking overlay
+      document.addEventListener('click', (e) => {
+        if (body.classList.contains('menu-open') &&
+            !navLinks.contains(e.target) &&
+            !mobileMenuToggle.contains(e.target)) {
+          mobileMenuToggle.classList.remove('active');
+          navLinks.classList.remove('active');
+          body.classList.remove('menu-open');
+        }
+      });
+    }
+  </script>
+<script defer="" src="/js/analytics.js"></script>
+</body>
+</html>
