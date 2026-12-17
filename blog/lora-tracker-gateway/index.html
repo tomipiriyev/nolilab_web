@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<link href="/css/partials.css?v=20260906" rel="stylesheet"/>
+<link href="/css/blog-article.css?v=20261004b" rel="stylesheet"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Does a LoRa GPS Tracker Need a Gateway? | nolilab</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link crossorigin="" href="https://cdnjs.cloudflare.com" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/></noscript>
+<link as="font" crossorigin="anonymous" href="https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.woff2" rel="preload" type="font/woff2"/>
+<link href="/css/fa-subset.css" rel="stylesheet"/>
+<meta content="LoRaWAN trackers need a gateway; point-to-point LoRa trackers like Loko send straight to a receiver you carry. How P2P, LoRaWAN, mesh and satellite compare." name="description"/>
+<link href="https://www.nolilab.com/blog/lora-tracker-gateway/" rel="canonical"/>
+<link href="https://www.nolilab.com/blog/lora-tracker-gateway/" hreflang="en" rel="alternate"/>
+<link href="https://www.nolilab.com/blog/lora-tracker-gateway/" hreflang="x-default" rel="alternate"/>
+<script defer="" src="/js/layout.js?v=20261207"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.nolilab.com" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.nolilab.com/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "Does a LoRa Tracker Need a Gateway?", "item": "https://www.nolilab.com/blog/lora-tracker-gateway/" }
+  ]
+}
+</script>
+
+
+
+
+
+
+<link href="/css/blog-covers.css?v=20261004" rel="stylesheet"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="Does a LoRa GPS Tracker Need a Gateway?"/>
+<meta property="og:description" content="LoRaWAN trackers need a gateway; point-to-point LoRa trackers like Loko send straight to a receiver you carry. How P2P, LoRaWAN, mesh and satellite compare."/>
+<meta property="og:url" content="https://www.nolilab.com/blog/lora-tracker-gateway/"/>
+<meta property="og:site_name" content="nolilab"/>
+<meta name="twitter:title" content="Does a LoRa GPS Tracker Need a Gateway?"/>
+<meta name="twitter:description" content="LoRaWAN trackers need a gateway; point-to-point LoRa trackers like Loko send straight to a receiver you carry. How P2P, LoRaWAN, mesh and satellite compare."/>
+<meta property="og:image" content="https://www.nolilab.com/images/optimized/loko-gps-tracker-red-transparent.png"/>
+<meta property="og:image:alt" content="Loko GPS tracker"/>
+<meta name="twitter:image" content="https://www.nolilab.com/images/optimized/loko-gps-tracker-red-transparent.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+</head>
+<body>
+<div id="site-header"></div>
+<main class="blog-article">
+<article>
+<a class="back-link" href="/blog/">
+<svg aria-hidden="true" class="fa-arrow-left" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><line x1="19" x2="5" y1="12" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> Back to Blog
+    </a>
+<div class="article-header">
+<div class="article-meta">
+<span><i class="far fa-calendar"></i> December 17, 2026</span>
+<span><i class="far fa-user"></i> Tamleykha Piriyev</span>
+</div>
+<h1 class="article-title">Does a LoRa GPS Tracker Need a Gateway?</h1>
+</div>
+<div class="article-content">
+<p><strong>Short answer:</strong> it depends on the kind of LoRa tracker. A LoRaWAN tracker needs a LoRaWAN gateway, yours or a network's, within range. A point-to-point LoRa tracker such as Loko doesn't: it sends straight to a receiver you carry. Mesh trackers need other nodes, and satellite-linked tags depend on the provider's satellites and service.</p>
+<p style="font-size:0.8125rem;">Published 17 December 2026.</p>
+<h2>Four ways a tracker's position reaches you</h2>
+<div class="table-wrapper">
+<table>
+<thead><tr><th>Route</th><th>What you need</th><th>Gateway?</th></tr></thead>
+<tbody>
+<tr><td>LoRa point-to-point (P2P)</td><td>The tracker and a receiver you carry or place</td><td>No</td></tr>
+<tr><td>LoRaWAN</td><td>A LoRaWAN gateway in range, and a network server such as The Things Network or ChirpStack</td><td>Yes</td></tr>
+<tr><td>Mesh (such as Meshtastic)</td><td>Other mesh nodes in range that receive and relay</td><td>No, but you need nodes</td></tr>
+<tr><td>Satellite-linked tags</td><td>The provider's satellites and service, often with a subscription</td><td>No local gateway; coverage and delay depend on the provider</td></tr>
+</tbody>
+</table>
+</div>
+<h2>How Loko works without a gateway</h2>
+<p>In its standard P2P mode, Loko Air sends its position by LoRa radio to Loko Ground, which passes it to the Loko app on your phone over Bluetooth. No gateway, no SIM and no plan. One Ground takes up to 30 trackers. Range is 20+ km in open areas with line of sight, and much less among trees, hills and buildings.</p>
+<p>Because you carry the receiver, you can move it: climb higher or get a clearer line of sight to pick the tracker up again.</p>
+<h2>When a gateway makes sense</h2>
+<p>Loko Air can also run in LoRaWAN mode. Its positions then go to a LoRaWAN gateway, which suits fixed sites such as a farm, where a gateway can cover the area all the time. Our <a href="/lorawan/">LoRaWAN setup guide</a> shows how to connect Loko to The Things Network, and there is a <a href="/chirpstack/">ChirpStack guide</a> for self-hosted networks.</p>
+<p>With experimental firmware, Loko Air can also send to a Meshtastic mesh. See the <a href="/meshtastic/">Meshtastic setup guide</a> and our <a href="/blog/meshtastic-vs-lora-gps-tracker/">Meshtastic vs LoRa tracker comparison</a>.</p>
+<p>Loko Air uses one mode at a time.</p>
+<h2>What about satellite?</h2>
+<p>Satellite-linked trackers and tags can report from places with no receiver nearby, but how often they report, how long delivery takes and where they work depend on the provider. Check the provider's own coverage map and delivery times before relying on one to find something quickly. For other options, see <a href="/gps-tracker-without-cell-service/">GPS trackers without cell service</a>.</p>
+<h2>Which do you need?</h2>
+<ul>
+<li><strong>Finding something nearby, on the move</strong> (a dog, a drone, gear): point-to-point, with the receiver in your pocket.</li>
+<li><strong>Watching a fixed area all the time</strong> (a farm, a yard): LoRaWAN with a gateway.</li>
+<li><strong>A group already running a mesh:</strong> Meshtastic.</li>
+<li><strong>Anywhere, with no receiver nearby:</strong> satellite or cellular, with their fees and delays.</li>
+</ul>
+<p>Check local radio rules wherever you use a LoRa device.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Does a LoRa GPS tracker need a gateway?</h3>
+<p>Only a LoRaWAN tracker does. A point-to-point tracker such as Loko sends straight to its own receiver.</p>
+<h3>Does Loko need The Things Network?</h3>
+<p>No. In P2P mode Loko uses Loko Ground and the Loko app. The Things Network is only for LoRaWAN mode.</p>
+<h3>Can Loko use a gateway if I have one?</h3>
+<p>Yes, in LoRaWAN mode. See the <a href="/lorawan/">LoRaWAN setup guide</a>.</p>
+<h3>Does Loko need a subscription?</h3>
+<p>No. P2P mode needs no SIM and no plan.</p>
+</div>
+</article>
+<div class="product-cta">
+<p class="product-cta-heading">Explore the Loko GPS Tracker</p>
+<div class="product-cta-links">
+<a class="product-cta-link primary" href="/lora-gps-tracker/">See the Loko GPS Tracker</a>
+<a class="product-cta-link" href="/specifications/">Loko Specifications</a>
+<a class="product-cta-link" href="/software/">Download the Loko App</a>
+<a class="product-cta-link" href="/setup-guides/">Quick Start Guide</a>
+</div>
+</div>
+<section class="related-posts">
+<h3 class="related-posts-heading">Related Articles</h3>
+<div class="related-posts-grid">
+<a class="related-post-card" href="/lorawan/">
+<h3>Connecting Loko to the LoRaWAN Network</h3>
+<span class="rp-cta">Read more →</span>
+</a>
+<a class="related-post-card" href="/blog/meshtastic-vs-lora-gps-tracker/">
+<h3>Meshtastic vs a LoRa GPS Tracker: Which Do You Need?</h3>
+<span class="rp-cta">Read more →</span>
+</a>
+<a class="related-post-card" href="/blog/how-offline-gps-tracking-works/">
+<h3>How Offline GPS Tracking Works, Step by Step</h3>
+<span class="rp-cta">Read more →</span>
+</a>
+</div>
+</section>
+</main>
+<div id="site-footer"><nav class="nav-fallback" aria-label="Site links" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0"><ul><li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/accessories/">Accessories</a></li><li><a href="/airtag-alternative-for-dogs/">AirTag Dog Alternative</a></li><li><a href="/airtag-vs-lora/">AirTag vs LoRa</a></li><li><a href="/battery-life/">Battery Life</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/how-offline-gps-tracking-works/">How Offline Tracking Works</a></li><li><a href="/blog/lora-gps-tracker-for-dogs/">GPS for Dogs</a></li><li><a href="/chirpstack/">ChirpStack</a></li><li><a href="/contact/">Contact</a></li><li><a href="/dog-gps-tracker-no-subscription/">Dog GPS No Fee</a></li><li><a href="/drone-recovery-gps-tracker/">Drone Recovery GPS</a></li><li><a href="/farms/">Farm GPS</a></li><li><a href="/garmin-inreach-alternative/">inReach Alternative</a></li><li><a href="/gps-tracker-no-sim-card/">No SIM GPS</a></li><li><a href="/gps-tracker-without-internet/">No Internet GPS</a></li><li><a href="/gps/">GPS & LoRa</a></li><li><a href="/hiking-gps-tracker-no-cell-service/">No Cell Hiking GPS</a></li><li><a href="/hiking/">Hiking GPS</a></li><li><a href="/how-gps-works/">How GPS Works</a></li><li><a href="/hunting-dogs/">Hunting Dogs</a></li><li><a href="/livestock-gps-tracker/">Livestock GPS</a></li><li><a href="/lora-gps-tracker/">LoRa GPS</a></li><li><a href="/lora-vs-cellular-gps-tracker/">LoRa vs Cellular</a></li><li><a href="/lorawan/">LoRaWAN</a></li><li><a href="/meshtastic/">Meshtastic</a></li><li><a href="/no-monthly-fee/">No Monthly Fee</a></li><li><a href="/open-source/">Open Source</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/search-rescue/">Search & Rescue</a></li><li><a href="/setup-guides/">Setup</a></li><li><a href="/smallest-gps-tracker/">Smallest Tracker</a></li><li><a href="/software/">Software</a></li><li><a href="/specifications/">Specs</a></li><li><a href="/tractive-alternative/">Tractive Alternative</a></li><li><a href="/uk/">GPS Tracker UK</a></li><li><a href="/uk/farms/">UK Farm GPS</a></li><li><a href="/uk/hunting-dogs/">UK Hunting Dog GPS</a></li><li><a href="/usa/">GPS Tracker USA</a></li><li><a href="/wildlife-gps-tracker/">Wildlife GPS</a></li></ul><ul><li><a href="/es/">Spanish</a></li><li><a href="/fr/">French</a></li><li><a href="/ja/">Japanese</a></li><li><a href="/ru/">Russian</a></li><li><a href="/zh/">Chinese (Simplified)</a></li><li><a href="/">English</a></li></ul></nav></div>
+<script>
+    // Mobile Menu Toggle
+    const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    const body = document.body;
+
+    if (mobileMenuToggle) {
+      mobileMenuToggle.addEventListener('click', () => {
+        mobileMenuToggle.classList.toggle('active');
+        navLinks.classList.toggle('active');
+        body.classList.toggle('menu-open');
+      });
+
+      // Close menu when clicking on a link
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenuToggle.classList.remove('active');
+          navLinks.classList.remove('active');
+          body.classList.remove('menu-open');
+        });
+      });
+
+      // Close menu when clicking overlay
+      document.addEventListener('click', (e) => {
+        if (body.classList.contains('menu-open') &&
+            !navLinks.contains(e.target) &&
+            !mobileMenuToggle.contains(e.target)) {
+          mobileMenuToggle.classList.remove('active');
+          navLinks.classList.remove('active');
+          body.classList.remove('menu-open');
+        }
+      });
+    }
+  </script>
+<script defer="" src="/js/analytics.js"></script>
+</body>
+</html>
