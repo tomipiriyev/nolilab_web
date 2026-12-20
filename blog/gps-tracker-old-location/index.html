@@ -75,14 +75,14 @@
 </ul>
 <h2>What the Loko app shows</h2>
 <ul>
-<li>The time next to a tracker is when its last position <strong>arrived</strong>.</li>
+<li>Tap a position on the map: the pop-up shows when that data <strong>arrived</strong>, not when the GPS fix was taken.</li>
 <li>If Loko Air can't get a GPS fix within 60 seconds, it sends its <strong>last known position</strong> instead. That position can arrive with a recent time but show where the tracker was earlier.</li>
-<li>The app gives <strong>no warning</strong> that a position is old.</li>
+<li>A resent last known position carries no "no fix" flag and no original fix time, and the app gives <strong>no warning</strong> that a position is old.</li>
 <li>Loko Air's onboard log saves a position only when it has a GPS fix, so the log you read over USB afterwards shows the real track. See <a href="/blog/gps-logger-vs-gps-tracker/">GPS logger vs GPS tracker</a>.</li>
 </ul>
 <h2>How to tell an old position from a live one</h2>
 <ol>
-<li><strong>Look at the arrival time.</strong> If nothing has arrived for longer than your update interval, the tracker may be out of range, switched off or flat.</li>
+<li><strong>Look at the arrival time.</strong> Tap the latest point to see when it arrived. If nothing has arrived for longer than your update interval, the tracker may be out of range, switched off or flat.</li>
 <li><strong>Watch whether it moves.</strong> If updates keep arriving but the dot doesn't move while you know the dog, drone or person is moving, the tracker may not have a fresh fix.</li>
 <li><strong>Move to get a better link.</strong> Higher ground and a clear line of sight help the radio link. See <a href="/blog/radio-line-of-sight/">radio line of sight</a>.</li>
 <li><strong>Check the battery and the cold.</strong> A flat or cold battery stops updates. See <a href="/blog/gps-tracker-cold-weather/">GPS tracker in cold weather</a>.</li>
@@ -98,9 +98,9 @@
 <h3>Why is my GPS tracker showing an old location?</h3>
 <p>Either no new position has arrived, or the tracker is resending its last known position because it has no fresh GPS fix.</p>
 <h3>Does the Loko app warn me when a position is old?</h3>
-<p>No. Check the arrival time and whether the tracker is moving as you'd expect.</p>
+<p>No. Tap a point to see when that data arrived, and check whether the tracker is moving as you'd expect.</p>
 <h3>What does Loko Air send when it has no GPS fix?</h3>
-<p>If it can't get a fix within 60 seconds, it sends its last known position.</p>
+<p>If it can't get a fix within 60 seconds, it sends its last known position, without a flag or the original fix time.</p>
 <h3>Does the onboard log store those repeats?</h3>
 <p>No. Loko Air logs a position only when it has a GPS fix.</p>
 </div>
