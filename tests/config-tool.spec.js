@@ -420,9 +420,11 @@ test('Meshtastic panel: empty channel, public keys, region limits and switching 
   expect(await page.evaluate(() => window.__fakeLokoAir.device.meshtastic)).toBe(0);
 });
 
-test('Meshtastic mode stays hidden on firmware without it', async ({ page }) => {
+test('Meshtastic mode is shown by default and hidden on firmware without it', async ({ page }) => {
   await installFakeLokoAir(page, { legacy: true });
   await page.goto('/loko-config-tool/?map3d=0');
+  await expect(page.getByRole('radio', { name: 'Meshtastic' })).toBeVisible();
+  await expect(page.locator('.settings-card .tab[data-tab="meshtastic"]')).toBeVisible();
   await connect(page);
 
   await expect(page.getByRole('radio', { name: 'P2P' })).toBeChecked();
