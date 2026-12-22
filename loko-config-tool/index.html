@@ -463,10 +463,7 @@
   .fw-flash-btn-green:hover:not(:disabled) { background: #15803d !important; border-color: #15803d !important; }
   .fw-flash-btn-green:disabled { background: #16a34a !important; border-color: #16a34a !important; opacity: 0.45 !important; }
   .fw-version-badge { font-size: 0.72rem; font-weight: 500; background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 20px; }
-  .fw-version-badge.is-experimental { background: #fee2e2; color: #991b1b; }
   .fw-source-options { display: flex; flex-wrap: wrap; gap: 6px 14px; }
-  .fw-experimental-label { color: #dc2626; font-weight: 700; }
-  .fw-experimental-note { color: #dc2626; font-size: 0.85em; }
 </style>
 <script defer="" src="/js/layout.js?v=20261207"></script>
 
@@ -906,12 +903,12 @@
 <div class="fw-section">
 <div class="fw-row">
 <span class="fw-label">Flash</span>
-<span class="fw-version-badge" id="fw-version-badge">v2.1.11 available</span>
+<span class="fw-version-badge" id="fw-version-badge">v2.2.1 available</span>
 </div>
+<p class="field-copy" id="airFwChangelog" style="margin-top:6px;"><strong>What's new in v2.2.1:</strong> added Meshtastic support, fixed a bug in the altitude data, and fixed a bug in the button turn on/off sequence.</p>
 <div class="field" style="margin-top:4px; margin-bottom:10px;">
 <div class="fw-source-options">
-<label class="fw-source-label"><input checked="" id="fw-source-bundled" name="airFwSource" type="radio"/> Latest (v2.1.11)</label>
-<label class="fw-source-label"><input id="fw-source-experimental" name="airFwSource" type="radio"/> <span class="fw-experimental-label">Experimental (v2.1.14)</span> <span class="fw-experimental-note">– Meshtastic connectivity</span></label>
+<label class="fw-source-label"><input checked="" id="fw-source-bundled" name="airFwSource" type="radio"/> Latest (v2.2.1)</label>
 <label class="fw-source-label"><input id="fw-source-custom" name="airFwSource" type="radio"/> Custom .bin</label>
 </div>
 <input accept=".bin,.hex" id="fw-custom-file" style="display:none; margin-top:8px;" type="file"/>
@@ -1067,11 +1064,9 @@ const _STM32_FLASH_BASE = 0x08008000;
 const _STM32_FLASH_PAGE_SIZE = 2048;
 const _STM32_SRAM_BASE = 0x20000000;
 const _STM32_SRAM_END = 0x30000000;
-// Air firmware the Flash panel can download. Experimental is v2.1.14, a
-// build with Meshtastic mode, offered beside the current release.
+// Air firmware the Flash panel downloads: the current public release.
 const _AIR_FIRMWARE_SOURCES = {
-  bundled: { url: '/air_firmware/loko_v2.1.11.hex', filename: 'loko_v2.1.11.hex', badge: 'v2.1.11 available', experimental: false },
-  experimental: { url: '/air_firmware/loko_v2.1.14-experimental.hex', filename: 'loko_v2.1.14-experimental.hex', badge: 'v2.1.14 experimental', experimental: true },
+  bundled: { url: '/air_firmware/loko_v2.2.1.hex', filename: 'loko_v2.2.1.hex', badge: 'v2.2.1 available' },
 };
 
 async function _parseHexFile(content) {
@@ -1184,7 +1179,6 @@ class FirmwareUpdater {
       verificationBadge: document.getElementById('fw-verification-badge'),
       logContainer: document.getElementById('fw-log-container'),
       sourceBundled: document.getElementById('fw-source-bundled'),
-      sourceExperimental: document.getElementById('fw-source-experimental'),
       sourceCustom: document.getElementById('fw-source-custom'),
       customFile: document.getElementById('fw-custom-file'),
       versionBadge: document.getElementById('fw-version-badge'),
@@ -1204,17 +1198,16 @@ class FirmwareUpdater {
     if (this.elements.sourceCustom) {
       this.elements.sourceCustom.addEventListener('change', () => {
         this.elements.customFile.style.display = 'block';
-        this.setVersionBadge('custom .bin', false);
+        this.setVersionBadge('custom .bin');
       });
       const useDownloadedFirmware = () => {
         this.elements.customFile.style.display = 'none';
         this.elements.customFile.value = '';
         this.firmwareData = null;
         const source = this.selectedFirmwareSource();
-        this.setVersionBadge(source.badge, source.experimental);
+        this.setVersionBadge(source.badge);
       };
       this.elements.sourceBundled.addEventListener('change', useDownloadedFirmware);
-      if (this.elements.sourceExperimental) this.elements.sourceExperimental.addEventListener('change', useDownloadedFirmware);
       this.elements.customFile.addEventListener('change', this.handleFileSelect);
     }
     this.updateUI();
@@ -1342,15 +1335,12 @@ class FirmwareUpdater {
   }
 
   selectedFirmwareSource() {
-    return this.elements.sourceExperimental && this.elements.sourceExperimental.checked
-      ? _AIR_FIRMWARE_SOURCES.experimental
-      : _AIR_FIRMWARE_SOURCES.bundled;
+    return _AIR_FIRMWARE_SOURCES.bundled;
   }
 
-  setVersionBadge(text, experimental) {
+  setVersionBadge(text) {
     if (!this.elements.versionBadge) return;
     this.elements.versionBadge.textContent = text;
-    this.elements.versionBadge.classList.toggle('is-experimental', experimental);
   }
 
   downloadLatestFirmware() {
