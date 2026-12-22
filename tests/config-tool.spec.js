@@ -437,13 +437,16 @@ test('Meshtastic mode stays hidden on firmware without it', async ({ page }) => 
 
 // ── Air firmware sources ─────────────────────────────────────────────────────
 
-test('Air firmware: Experimental downloads v2.1.14, Latest stays on v2.1.11', async ({ page }) => {
+test('Air firmware: Latest downloads the v2.2.1 app image', async ({ page }) => {
   await page.goto('/loko-config-tool/?map3d=0');
   await page.getByRole('tab', { name: 'Firmware Update' }).click();
   await expect(page.locator('#fw-log-container')).toContainText('Ready');
 
   const badge = page.locator('#fw-version-badge');
-  await expect(badge).toHaveText('v2.1.11 available');
+  await expect(badge).toHaveText('v2.2.1 available');
+  await expect(page.getByRole('radio', { name: 'Latest (v2.2.1)' })).toBeChecked();
+  await expect(page.locator('#fw-source-experimental')).toHaveCount(0);
+  await expect(page.locator('#airFwChangelog')).toContainText("What's new in v2.2.1");
 
   const requested = [];
   page.on('request', (request) => {
@@ -451,8 +454,8 @@ test('Air firmware: Experimental downloads v2.1.14, Latest stays on v2.1.11', as
     if (pathname.startsWith('/air_firmware/')) requested.push(pathname);
   });
 
-  // Runs the panel's own download + parse for whichever source is selected.
-  const fetchSelectedFirmware = () => page.evaluate(async () => {
+  // Runs the panel's own download + parse for the selected source.
+  const latest = await page.evaluate(async () => {
     const updater = new window.FirmwareUpdater();
     updater.cacheElements();
     await updater.fetchFirmware();
@@ -471,31 +474,15 @@ test('Air firmware: Experimental downloads v2.1.14, Latest stays on v2.1.11', as
     };
   });
 
-  await page.getByRole('radio', { name: /^Experimental \(v2\.1\.14\)/ }).check();
-  await expect(page.getByText('Meshtastic connectivity')).toBeVisible();
-  await expect(badge).toHaveText('v2.1.14 experimental');
-  await expect(badge).toHaveClass(/is-experimental/);
-
-  const experimental = await fetchSelectedFirmware();
-  expect(requested).toEqual(['/air_firmware/loko_v2.1.14-experimental.hex']);
-  expect(experimental.base).toBe(0x08008000);
-  expect(experimental.size).toBe(0x08025B08 - 0x08008000);
-  expect(experimental.stack).toBe(0x20010000);
-  expect(experimental.reset).toBeGreaterThan(experimental.base);
-  expect(experimental.reset).toBeLessThan(experimental.base + experimental.size);
-  expect(experimental.signature).toBe(0x10C0A100);
-  expect(experimental.version).toBe('2.1.14');
-  // The bootloader's "no CRC" marker, as in the public release hex.
-  expect(experimental.crcMarker).toBe(0x12345678);
-
-  requested.length = 0;
-  await page.getByRole('radio', { name: 'Latest (v2.1.11)' }).check();
-  await expect(badge).toHaveText('v2.1.11 available');
-  await expect(badge).not.toHaveClass(/is-experimental/);
-
-  const latest = await fetchSelectedFirmware();
-  expect(requested).toEqual(['/air_firmware/loko_v2.1.11.hex']);
+  expect(requested).toEqual(['/air_firmware/loko_v2.2.1.hex']);
+  // An app image after the bootloader, so flashing leaves the bootloader alone.
   expect(latest.base).toBe(0x08008000);
+  expect(latest.size).toBe(0x08025D60 - 0x08008000);
   expect(latest.stack).toBe(0x20010000);
-  expect(latest.version).toBe('2.1.11');
+  expect(latest.reset).toBeGreaterThan(latest.base);
+  expect(latest.reset).toBeLessThan(latest.base + latest.size);
+  expect(latest.signature).toBe(0x10C0A100);
+  expect(latest.version).toBe('2.2.1');
+  // The bootloader's "no CRC" marker, as in the public release hex.
+  expect(latest.crcMarker).toBe(0x12345678);
 });
