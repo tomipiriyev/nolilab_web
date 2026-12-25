@@ -56,8 +56,9 @@ const US_MEDIUM_FAST_LOKO_HZ = referenceMeshtasticHz(902, 928, 250, 'Loko');
 // A Loko Air on Web Serial: answers the text CLI the way Core/cmd_line/cmd_line.c
 // does (OK / ERR lines, `info` dump with tab-indented fields and CRLF), and
 // applies the settings so a `reset` + `info` reads them back.
-async function installFakeLokoAir(page, { legacy = false, state = {} } = {}) {
-  await page.addInitScript(({ legacy, state }) => {
+// `requestMode: false` is a build without CONFIG_FEATURE_WAKE_UP_REQUEST (v2.2.1).
+async function installFakeLokoAir(page, { legacy = false, requestMode = true, state = {} } = {}) {
+  await page.addInitScript(({ legacy, requestMode, state }) => {
     const encoder = new TextEncoder();
     const decoder = new TextDecoder();
     const PRESETS = ['LongFast', 'LongSlow', 'LongMod', 'LongTurbo', 'MediumSlow', 'MediumFast', 'ShortSlow', 'ShortFast', 'ShortTurbo'];
@@ -65,7 +66,7 @@ async function installFakeLokoAir(page, { legacy = false, state = {} } = {}) {
       id1: 1, id2: 2, loraFrequencyHz: 868000000, txPower: 14, p2pEncrypted: 0, extended: 0,
       wakeupPeriodS: 60, saveEvery: 1, sendEvery: 1, gnssMode: 0, lorawan: 0,
       meshtastic: 0, nodeId: '!829f9b97', meshFrequencyHz: 869525000, meshPreset: 'LongFast',
-      meshChannel: '', meshHops: 3, meshKey: 'default', region: 'EU868',
+      meshChannel: '', meshHops: 3, meshKey: 'default', region: 'EU868', request: 0,
       ...state,
     };
     const commands = [];
@@ -86,13 +87,15 @@ async function installFakeLokoAir(page, { legacy = false, state = {} } = {}) {
         `\t.tx_power = ${device.txPower}`,
         `\t.is_p2p_encrypted = ${device.p2pEncrypted}`,
         `\t.is_extended_packet = ${device.extended}`,
-        '\t.is_request_mode = 0',
+      ];
+      if (requestMode) lines.push(`\t.is_request_mode = ${device.request}`);
+      lines.push(
         `\t.auto_wakeup_period_s = ${device.wakeupPeriodS}`,
         `\t.save_trace_every_n = ${device.saveEvery}`,
         `\t.send_data_every_n = ${device.sendEvery}`,
         `\t.gnss_mode = ${device.gnssMode}`,
         `\t.is_lorawan_mode = ${device.lorawan}`,
-      ];
+      );
       if (!legacy) {
         lines.push(
           `\t.is_meshtastic_mode = ${device.meshtastic}`,
@@ -131,6 +134,8 @@ async function installFakeLokoAir(page, { legacy = false, state = {} } = {}) {
       if (lower === 'reset') { return true; }
       if (lower.startsWith('set tx ')) { device.txPower = Number(value('set tx ')); return true; }
       if (lower.startsWith('set gnss mode ')) { device.gnssMode = Number(value('set gnss mode ')); return true; }
+      if (lower.startsWith('wakeup period ')) { device.wakeupPeriodS = Number(value('wakeup period ')); return true; }
+      if (requestMode && lower.startsWith('request mode ')) { device.request = Number(value('request mode ')) ? 1 : 0; return true; }
       if (lower.startsWith('enable lorawan mode ')) {
         device.lorawan = Number(value('enable lorawan mode '));
         if (device.lorawan) device.meshtastic = 0;
@@ -205,7 +210,7 @@ async function installFakeLokoAir(page, { legacy = false, state = {} } = {}) {
         removeEventListener() {},
       },
     });
-  }, { legacy, state });
+  }, { legacy, requestMode, state });
 }
 
 async function connect(page) {
@@ -431,6 +436,65 @@ test('Meshtastic mode is shown by default and hidden on firmware without it', as
   await expect(page.getByRole('radio', { name: 'LoRaWAN' })).toBeVisible();
   await expect(page.getByRole('radio', { name: 'Meshtastic' })).toBeHidden();
   await expect(page.locator('.settings-card .tab[data-tab="meshtastic"]')).toBeHidden();
+
+  await page.locator('#gnssMode').selectOption('2');
+  await page.locator('#saveButton').click();
+  expect(await savedCommands(page)).toEqual(['set gnss mode 2', 'reset']);
+});
+
+// ── On-Demand mode ───────────────────────────────────────────────────────────
+
+test('On-Demand mode turns request mode on and off through info', async ({ page }) => {
+  await installFakeLokoAir(page);
+  await page.goto('/loko-config-tool/?map3d=0');
+  const onDemand = page.getByRole('radio', { name: 'On-Demand' });
+  await expect(onDemand).toBeHidden();
+  await connect(page);
+
+  await expect(onDemand).toBeVisible();
+  await expect(page.getByRole('radio', { name: 'P2P' })).toBeChecked();
+  await expect(page.locator('#onDemandNote')).toBeHidden();
+
+  await onDemand.check();
+  await expect(page.getByRole('tab', { name: 'P2P Mode' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#onDemandNote')).toBeVisible();
+  await page.getByRole('tab', { name: 'P2P Mode' }).click();
+  await expect(onDemand).toBeChecked();
+
+  await page.locator('#saveButton').click();
+  expect(await savedCommands(page)).toEqual(['request mode 1', 'reset']);
+  await expect(onDemand).toBeChecked();
+  expect(await page.evaluate(() => window.__fakeLokoAir.device.request)).toBe(1);
+
+  await page.locator('#saveButton').click();
+  await expect(page.locator('#saveStatus')).toHaveText('No changes detected. Nothing to save.');
+
+  await page.getByRole('radio', { name: 'Meshtastic' }).check();
+  await page.locator('#saveButton').click();
+  const commands = await savedCommands(page);
+  expect(commands).toContain('enable meshtastic mode 1');
+  expect(commands.slice(-2)).toEqual(['request mode 0', 'reset']);
+  expect(await page.evaluate(() => window.__fakeLokoAir.device.request)).toBe(0);
+});
+
+test('On-Demand mode refuses a wake-up period of 5 s or less', async ({ page }) => {
+  await installFakeLokoAir(page, { state: { wakeupPeriodS: 5 } });
+  await page.goto('/loko-config-tool/?map3d=0');
+  await connect(page);
+
+  await page.getByRole('radio', { name: 'On-Demand' }).check();
+  await page.locator('#saveButton').click();
+  await expect(page.locator('#saveStatus')).toHaveText(/On-Demand needs a wake-up period over 5 seconds/);
+  expect(await page.evaluate(() => window.__fakeLokoAir.commands)).toEqual(['info']);
+});
+
+test('On-Demand mode stays hidden on firmware without request mode', async ({ page }) => {
+  await installFakeLokoAir(page, { requestMode: false });
+  await page.goto('/loko-config-tool/?map3d=0');
+  await connect(page);
+
+  await expect(page.getByRole('radio', { name: 'Meshtastic' })).toBeVisible();
+  await expect(page.getByRole('radio', { name: 'On-Demand' })).toBeHidden();
 
   await page.locator('#gnssMode').selectOption('2');
   await page.locator('#saveButton').click();
