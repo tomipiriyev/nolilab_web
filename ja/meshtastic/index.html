@@ -17,7 +17,7 @@
 <link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/fa-subset.css" rel="stylesheet"/>
-<meta content="Loko Air の GPS 位置を Meshtastic メッシュに送信。実験版ファームウェアを書き込み、地域・プリセット・チャンネル・キーをノードに合わせて、Meshtastic アプリでトラッカーを見つけます。" name="description"/>
+<meta content="Loko Air の GPS 位置を Meshtastic メッシュに送信。ファームウェア v2.2.1 に更新し、地域・プリセット・チャンネル・キーをノードに合わせて、Meshtastic アプリでトラッカーを見つけます。" name="description"/>
 <meta content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" name="robots"/>
 <link href="https://www.nolilab.com/ja/meshtastic/" rel="canonical"/>
 <link href="https://www.nolilab.com/meshtastic/" hreflang="en" rel="alternate"/>
@@ -29,13 +29,13 @@
 <link href="https://www.nolilab.com/meshtastic/" hreflang="x-default" rel="alternate"/>
 <meta content="article" property="og:type"/>
 <meta content="Loko を Meshtastic に接続する方法 | セットアップガイド | nolilab" property="og:title"/>
-<meta content="GPS トラッカー Loko Air を Meshtastic メッシュに参加させる方法。実験版ファームウェア、無線設定の一致、Meshtastic アプリの3点を5つのステップで設定します。" property="og:description"/>
+<meta content="GPS トラッカー Loko Air を Meshtastic メッシュに参加させる方法。ファームウェア v2.2.1、無線設定の一致、Meshtastic アプリの3点を5つのステップで設定します。" property="og:description"/>
 <meta content="https://www.nolilab.com/ja/meshtastic/" property="og:url"/>
 <meta content="https://www.nolilab.com/images/meshtastic/config-tool-meshtastic-tab.png" property="og:image"/>
 <meta content="nolilab" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Loko を Meshtastic に接続する方法 | セットアップガイド | nolilab" name="twitter:title"/>
-<meta content="GPS トラッカー Loko Air を Meshtastic メッシュに参加させる方法。実験版ファームウェア、無線設定の一致、Meshtastic アプリの3点を5つのステップで設定します。" name="twitter:description"/>
+<meta content="GPS トラッカー Loko Air を Meshtastic メッシュに参加させる方法。ファームウェア v2.2.1、無線設定の一致、Meshtastic アプリの3点を5つのステップで設定します。" name="twitter:description"/>
 <meta content="https://www.nolilab.com/images/meshtastic/config-tool-meshtastic-tab.png" name="twitter:image"/>
 <style>
     :root {
@@ -426,10 +426,10 @@
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": "GPS トラッカー Loko Air を Meshtastic メッシュに接続する方法",
-  "description": "Loko Air の位置を Meshtastic に送信する手順：Loko Air の実験版ファームウェアをインストールし、Meshtastic アプリで Meshtastic ノードを設定し、Loko Air を Loko 設定ツールに接続して、Transmit Mode を Meshtastic に切り替え、地域・プリセット・チャンネル名・キーを一致させてから、Meshtastic の Nodes リストとマップでトラッカーを見つけます。",
+  "description": "Loko Air の位置を Meshtastic に送信する手順：Loko Air をファームウェア v2.2.1 に更新し、Meshtastic アプリで Meshtastic ノードを設定し、Loko Air を Loko 設定ツールに接続して、Transmit Mode を Meshtastic に切り替え、地域・プリセット・チャンネル名・キーを一致させてから、Meshtastic の Nodes リストとマップでトラッカーを見つけます。",
   "url": "https://www.nolilab.com/ja/meshtastic/",
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
+  "dateModified": "2026-12-25",
   "totalTime": "PT15M",
   "image": "https://www.nolilab.com/images/meshtastic/config-tool-meshtastic-tab.png",
   "author": {
@@ -478,10 +478,10 @@
     {
       "@type": "HowToStep",
       "position": 1,
-      "name": "Loko Air の実験版ファームウェアをインストールする",
-      "text": "Loko 設定ツールを開き、Firmware Update、Loko Air の順にクリックします。Loko Air を USB で接続し、Experimental (v2.1.14) を選択して Flash Firmware をクリックし、Flash complete と表示されるまで待ちます。その後 Loko Air を取り外して、もう一度接続します。",
+      "name": "Loko Air をファームウェア v2.2.1 に更新する",
+      "text": "Loko 設定ツールを開き、Firmware Update、Loko Air の順にクリックします。Loko Air を USB で接続し、Latest (v2.2.1) が選択された状態で Flash Firmware をクリックし、Flash complete と表示されるまで待ちます。その後 Loko Air を取り外して、もう一度接続します。",
       "url": "https://www.nolilab.com/ja/meshtastic/#step-1",
-      "image": "https://www.nolilab.com/images/meshtastic/config-tool-flash-experimental.png"
+      "image": "https://www.nolilab.com/images/meshtastic/config-tool-flash-latest.png"
     },
     {
       "@type": "HowToStep",
@@ -548,8 +548,8 @@
 <header class="lorawan-hero">
 <div class="kicker">Loko · セットアップガイド</div>
 <h1>Loko を Meshtastic に接続する</h1>
-<p>Loko Air は位置を直接<b>Meshtastic</b>メッシュに送信できます。実験版ファームウェアをインストールし、いくつかの無線設定を Meshtastic ノードに合わせるだけで、トラッカーが他のノードと同じように Meshtastic アプリに表示されます。5つのステップで完了します。</p>
-<div class="meta">約15分 · 実験版ファームウェア</div>
+<p>Loko Air は位置を直接<b>Meshtastic</b>メッシュに送信できます。ファームウェア v2.2.1 に更新し、いくつかの無線設定を Meshtastic ノードに合わせるだけで、トラッカーが他のノードと同じように Meshtastic アプリに表示されます。5つのステップで完了します。</p>
+<div class="meta">約15分 · ファームウェア v2.2.1</div>
 </header>
 <div class="lorawan-content">
 <!-- ============================ VIDEO ============================ -->
@@ -562,9 +562,9 @@
 <!-- ============================ INTRO ============================ -->
 <p><a href="https://meshtastic.org/" rel="noopener" target="_blank">Meshtastic</a>は、低コストの LoRa 無線機で構築されたオープンソースのオフグリッド・メッシュネットワークです。<b>Meshtastic モード</b>では、Loko Air が標準の Meshtastic 位置パケットとノード情報パケットを送信します。範囲内のどの Meshtastic ノードもそれを受信し、メッシュがさらに遠くのノードへ中継します。</p>
 <p>Meshtastic は<b>Transmit Mode</b>の3つ目の選択肢で、<b>P2P</b>と<b>LoRaWAN</b>に並ぶものです。同時に有効なモードは1つだけで、Loko Air が Meshtastic モードの間は、Loko Ground と Loko アプリは位置を受信しません。設定ツールでいつでも P2P に戻せます。</p>
-<div class="note crit">
-<span class="ic">🧪</span>
-<div class="bd"><b>実験版。</b> Meshtastic モードは、現行リリースではなく、実験版 Loko Air ファームウェア<b>v2.1.14</b>にのみ含まれています。テスト用にご利用いただき、<a href="/ja/contact/">お問い合わせ</a>から、うまくいった点といかなかった点をお知らせください。</div>
+<div class="note">
+<span class="ic">ℹ️</span>
+<div class="bd"><b>ファームウェア v2.2.1 以降。</b>Meshtastic モードは v2.2.1 以降の標準 Loko Air ファームウェアに含まれています。Loko Air がすでに v2.2.1 以降なら、ステップ1は不要です。</div>
 </div>
 <!-- ============================ REQUIREMENTS ============================ -->
 <div class="req">
@@ -581,27 +581,27 @@
 <div class="bd">最終的に、Loko Air は Meshtastic の<b>Nodes</b>リストに<b>Loko</b>に続く4文字の名前で表示され、位置は Meshtastic の<b>マップに表示されます</b>。</div>
 </div>
 <!-- ============================ STEP 1 ============================ -->
-<div class="step" id="step-1"><div class="num">1</div><h2>実験版ファームウェアをインストールする</h2></div>
+<div class="step" id="step-1"><div class="num">1</div><h2>ファームウェアを更新する</h2></div>
 <p class="lead">まず<a href="/loko-config-tool/">Loko 設定ツール</a>を開き、USB-C データケーブルで Loko Air をコンピューターに接続します。次の順にクリックします：<b>Firmware Update</b>→
        <b>Loko Air</b>。</p>
 <ol class="substeps">
 <li>「<b>Connect</b>」をクリックし、開いたウィンドウで Loko Air のポートを選択します。</li>
-<li>「<b>Flash</b>」で<b>Experimental (v2.1.14) – Meshtastic connectivity</b>を選択し、次をクリックします：<b>Flash Firmware</b>。</li>
+<li>「<b>Flash</b>」で<b>Latest (v2.2.1)</b>が選択されていることを確認し、次をクリックします：<b>Flash Firmware</b>。</li>
 <li>進行状況バーが 100% に達し、ツールに次の表示が出るまで待ちます：<b>Flash complete</b>。それまで Loko Air を取り外さないでください。</li>
 <li>Loko Air を取り外し、再度接続して再起動します。</li>
 </ol>
 <figure>
 <div class="shot">
 <picture>
-<source srcset="/images/meshtastic/config-tool-flash-experimental.webp" type="image/webp"/>
-<img alt="Firmware Update tab of the Loko Configuration Tool with Experimental v2.1.14, Meshtastic connectivity, selected" height="474" loading="lazy" src="/images/meshtastic/config-tool-flash-experimental.png" width="2060"/>
+<source srcset="/images/meshtastic/config-tool-flash-latest.webp" type="image/webp"/>
+<img alt="Firmware Update tab of the Loko Configuration Tool with Latest (v2.2.1) selected" height="474" loading="lazy" src="/images/meshtastic/config-tool-flash-latest.png" width="2060"/>
 </picture>
 </div>
-<figcaption>Firmware Update → Loko Air：Experimental (v2.1.14) を選択し、Flash Firmware をクリック</figcaption>
+<figcaption>Firmware Update → Loko Air：Latest (v2.2.1) を選択したまま Flash Firmware をクリック</figcaption>
 </figure>
 <div class="note">
 <span class="ic">💾</span>
-<div class="bd"><b>設定は保持されます。</b>トラッカー ID、周波数、P2P キーは実験版ファームウェアに引き継がれます。元に戻すには、同じ方法で<b>Latest (v2.1.11)</b>を書き込みます。元に戻すと Loko Air の設定は初期値にリセットされます。</div>
+<div class="bd"><b>設定は保持されます。</b>以前のファームウェアから更新しても、トラッカー ID、周波数、P2P キーは引き継がれます。</div>
 </div>
 <!-- ============================ STEP 2 ============================ -->
 <div class="step" id="step-2"><div class="num">2</div><h2>Meshtastic ノードを設定する</h2></div>
@@ -673,7 +673,7 @@
 <div class="checklist">
 <h3>表示されない場合の確認事項</h3>
 <ul>
-<li><span class="box">☐</span><div>Loko Air：実験版ファームウェア<b>v2.1.14</b>と<b>Transmit Mode</b>が<b>Meshtastic</b></div></li>
+<li><span class="box">☐</span><div>Loko Air：ファームウェア<b>v2.2.1</b>以降と<b>Transmit Mode</b>が<b>Meshtastic</b></div></li>
 <li><span class="box">☐</span><div>同じ設定：<b>地域</b>と<b>プリセット</b>（ノードと Loko Air の両方）</div></li>
 <li><span class="box">☐</span><div>同じ設定：<b>チャンネル名</b>（大文字・小文字まで一致。デフォルトチャンネルなら両方とも空欄）</div></li>
 <li><span class="box">☐</span><div>同じ設定：<b>チャンネルキー</b>（両方）</div></li>
