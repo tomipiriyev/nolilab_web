@@ -596,19 +596,18 @@ test('Air firmware: Experimental downloads the v2.2.6 app image with request mod
   await expect(badge).not.toHaveClass(/is-experimental/);
 });
 
-test('Ground firmware: Experimental downloads v1.8.0 with the wakeup command', async ({ page }) => {
+test('Ground firmware: Latest downloads v1.8.0 with the wakeup command', async ({ page }) => {
   await page.goto('/loko-config-tool/?map3d=0');
   await page.getByRole('tab', { name: 'Firmware Update' }).click();
   await page.locator('[data-main-panel="firmware-updater"] .device-tab[data-device-tab="fw-ground"]').click();
 
-  const badge = page.locator('#groundFwBadge');
-  await expect(badge).toHaveText('v1.0.0 bundled');
-  await page.locator('#groundFwExperimental').check();
-  await expect(badge).toHaveText('v1.8.0 experimental');
-  await expect(badge).toHaveClass(/is-experimental/);
+  await expect(page.locator('#groundFwBadge')).toHaveText('v1.8.0 bundled');
+  await expect(page.getByRole('radio', { name: 'Latest (v1.8.0)' })).toBeChecked();
+  await expect(page.locator('#groundFwExperimental')).toHaveCount(0);
+  await expect(page.locator('#groundFwChangelog')).toContainText("What's new in v1.8.0");
 
   const bin = await page.evaluate(async () => {
-    const response = await fetch('/firmware/loko_ground_v1.8.0-experimental.bin');
+    const response = await fetch('/firmware/loko_ground_merged.bin');
     const text = new TextDecoder('latin1').decode(await response.arrayBuffer());
     return { ok: response.ok, wakeup: text.includes("wakeup - call sleeping trackers"), version: text.includes('1.8.0') };
   });
