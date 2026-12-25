@@ -8,7 +8,7 @@
 <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/favicon.ico" rel="icon" sizes="any"/>
 <title>Rastreador GPS para recuperar drones: encuentra un dron tras un accidente</title>
-<meta content="Métodos combinados para recuperar un dron perdido cuando la batería sale despedida o se cae el enlace, y cómo configurar un rastreador LoRa con batería propia como respaldo." name="description"/>
+<meta content="Métodos combinados para recuperar un dron perdido cuando la batería sale despedida o se cae el enlace, y cómo configurar como respaldo un rastreador LoRa con batería propia." name="description"/>
 <meta content="drone recovery gps tracker, drone gps tracker, fpv drone tracker, lost drone tracker" name="keywords"/>
 <meta content="nolilab" name="author"/>
 <meta content="index, follow, max-snippet:-1, max-image-preview:large" name="robots"/>
@@ -23,56 +23,18 @@
 <link href="https://www.nolilab.com/drone-recovery-gps-tracker/" hreflang="x-default" rel="alternate"/>
 <meta content="article" property="og:type"/>
 <meta content="Rastreador GPS para recuperar drones: encuentra un dron tras un accidente" property="og:title"/>
-<meta content="Métodos combinados para recuperar un dron perdido cuando la batería sale despedida o se cae el enlace, y cómo configurar un rastreador LoRa con batería propia como respaldo." property="og:description"/>
+<meta content="Métodos combinados para recuperar un dron perdido cuando la batería sale despedida o se cae el enlace, y cómo configurar como respaldo un rastreador LoRa con batería propia." property="og:description"/>
 <meta content="https://www.nolilab.com/es/drone-recovery-gps-tracker/" property="og:url"/>
 <meta content="https://www.nolilab.com/images/optimized/loko-gps-tracker-red-transparent.png" property="og:image"/>
 <meta content="nolilab" property="og:site_name"/>
 <meta content="es_ES" property="og:locale"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Rastreador GPS para recuperar drones: encuentra un dron tras un accidente" name="twitter:title"/>
-<meta content="Métodos combinados para recuperar un dron perdido cuando la batería sale despedida o se cae el enlace, y cómo configurar un rastreador LoRa con batería propia como respaldo." name="twitter:description"/>
+<meta content="Métodos combinados para recuperar un dron perdido cuando la batería sale despedida o se cae el enlace, y cómo configurar como respaldo un rastreador LoRa con batería propia." name="twitter:description"/>
 <meta content="https://www.nolilab.com/images/optimized/loko-gps-tracker-red-transparent.png" name="twitter:image"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "¿Loko sigue funcionando si la batería del dron sale despedida?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Sí. Loko Air tiene batería y radio propias, así que sigue enviando posiciones mientras esté dentro del alcance de tu receptor."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Loko sustituye a la telemetría de la controladora de vuelo?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Úsalo como respaldo independiente."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Un rastreador para drones necesita cobertura móvil?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Loko no. Envía las posiciones por radio LoRa a tu receptor."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Cuánto peso añade Loko a mi dron?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "El rastreador pesa 14 g, más el soporte."
-      }
-    }
-  ]
-}</script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -164,8 +126,9 @@
 <section class="page-hero">
 <div class="container">
 <h1>Rastreador GPS para recuperar drones</h1>
-<p class="subtitle">Cómo encontrar un dron cuando la batería sale despedida, se cae el enlace o aterriza entre hierba alta.</p>
-<p>Un accidente suele dejar fuera de servicio todas las herramientas de recuperación que dependen de la batería de vuelo: vídeo, telemetría y zumbador. Si la batería sale despedida, el dron se queda en silencio. La solución es combinar capas, con al menos una que tenga alimentación propia.</p>
+<p class="subtitle">Cómo encontrar un dron cuando la batería sale despedida, se cae el enlace o aterriza en hierba alta.</p>
+<p>Un accidente suele inutilizar todas las herramientas de recuperación que dependen de la batería de vuelo: vídeo, telemetría y zumbador. Si la batería sale despedida, el dron se queda en silencio. La solución son capas, con al menos una que tenga alimentación propia.</p>
+<p class="subtitle" style="font-size:0.875rem;">Actualizado el 7 de diciembre de 2026.</p>
 </div>
 </section>
 <section class="content-block">
@@ -175,10 +138,13 @@
 <table class="compare-table">
 <thead><tr><th>Método</th><th>Punto fuerte</th><th>Falla cuando</th></tr></thead>
 <tbody>
-<tr><td>Último fotograma de vídeo o posición OSD</td><td>Pista inmediata</td><td>El dron se desvió o rodó después</td></tr>
-<tr><td>Telemetría GPS de la controladora de vuelo</td><td>Precisa si el enlace se mantuvo</td><td>Se pierde el enlace o la batería de vuelo</td></tr>
+<tr><td>Último fotograma de vídeo o posición en el OSD</td><td>Pista inmediata</td><td>El dron derivó o dio tumbos después</td></tr>
+<tr><td>Telemetría GPS de la controladora de vuelo</td><td>Preciso si el enlace se mantuvo</td><td>Se pierde el enlace o la batería de vuelo</td></tr>
 <tr><td>Zumbador con batería propia</td><td>Bueno a corta distancia</td><td>Viento, árboles o hierba alta</td></tr>
-<tr><td>Rastreador GPS LoRa independiente (Loko)</td><td>Batería y radio propias</td><td>El receptor está fuera de alcance</td></tr>
+<tr><td>Regreso a casa / GPS Rescue en la controladora de vuelo</td><td>Puede traer el dron de vuelta si se pierde la señal</td><td>La batería de vuelo, la posición GPS o el fuselaje se pierden en el accidente</td></tr>
+<tr><td>Etiqueta Bluetooth (como AirTag)</td><td>Ligero, sin plan</td><td>No pasan cerca teléfonos de la red de la etiqueta, como en campos remotos</td></tr>
+<tr><td>Rastreador GPS celular</td><td>Posición desde cualquier lugar con cobertura</td><td>Sin señal móvil donde cae; necesita un plan</td></tr>
+<tr><td>Rastreador GPS LoRa independiente (Loko)</td><td>Batería y radio propias, sin plan</td><td>El receptor está fuera de alcance</td></tr>
 </tbody>
 </table>
 </div>
@@ -189,8 +155,8 @@
 <h2>De un usuario de Loko: accidente a 4 km</h2>
 <figure class="testimonial">
 <blockquote>
-<p>&laquo;Una de las antenas VTX de mi dron se movió durante el vuelo y chocó con la hélice trasera derecha. Eso destrozó la hélice e hizo que el dron cayera en espiral al suelo, a unas 2,5 millas (4 km) de mi punto de despegue.</p>
-<p>Fui al lugar del accidente y, al acercarme, recibí señales de la unidad Loko Air, que me permitieron localizar mi dron. ¡Y por suerte el Loko sobrevivió al choque! ¡Vuestro producto ya me ha salvado el pellejo!&raquo;</p>
+<p>«Una de las antenas del VTX de mi dron se movió durante el vuelo y chocó con la hélice trasera derecha. La hélice quedó destrozada y el dron cayó en espiral al suelo a unos 4 km del punto de despegue.</p>
+<p>Fui al lugar del accidente y, al acercarme, recibí señales de la unidad Loko Air, lo que me permitió localizar el dron. ¡Y por suerte el Loko sobrevivió al accidente! Vuestro producto ya me ha salvado.»</p>
 </blockquote>
 <figcaption><strong>Patrick</strong>, piloto de drones FPV · <a href="https://www.youtube.com/watch?v=ojxtE-6JpTw" rel="noopener" target="_blank">Ver el vídeo del accidente</a></figcaption>
 </figure>
@@ -201,30 +167,49 @@
 <h2>Cómo configurar Loko como respaldo</h2>
 <ol>
 <li>Monta Loko Air donde su antena tenga vista despejada, lejos de la fibra de carbono si es posible.</li>
-<li>Configura el intervalo de actualización en el configurador: los intervalos más cortos dan posiciones más recientes, pero consumen más batería.</li>
-<li>Cárgalo antes de cada sesión; no se alimenta de la batería de vuelo.</li>
+<li>Ajusta el intervalo de actualización en el configurador: los intervalos cortos dan posiciones más recientes, pero gastan más batería.</li>
+<li>Cárgalo antes de cada sesión; no funciona con la batería de vuelo.</li>
 <li>Mantén el Loko Ground y la app en marcha mientras vuelas.</li>
-<li>Después de un accidente, comprueba la hora de llegada de la última posición antes de caminar hasta ella.</li>
+<li>Tras un accidente, comprueba la hora de llegada de la última posición antes de ir hacia ella.</li>
 </ol>
-<p>Loko Air pesa 14 g y mide 30 × 22 mm. Suma el soporte a tu peso de despegue.</p>
+<p>Loko Air pesa 14 g y mide 30 × 22 mm.</p>
+</div>
+</section>
+<section class="content-block">
+<div class="container">
+<h2>Revisa tu margen de peso</h2>
+<p>Un rastreador añade peso. Loko Air pesa 14 g; suma el soporte o la cinta que uses para fijarlo. Si tu dron está justo por debajo de 250 g, comprueba dónde queda con el rastreador puesto: en EE. UU., la FAA pide a los pilotos recreativos que registren los drones de más de 250 g (0,55 lb) (<a href="https://www.faa.gov/uas/getting_started" rel="noopener" target="_blank">FAA: Getting Started</a>). Consulta las normas del lugar donde vuelas.</p>
+</div>
+</section>
+<section class="content-block">
+<div class="container">
+<h2>Elige un intervalo de actualización para la búsqueda</h2>
+<p>El intervalo de actualización decide lo reciente que es la última posición y cuánto dura la batería. Un intervalo corto hace que la última posición antes del accidente esté más cerca de donde cayó el dron, pero agota rápido la batería de 200 mAh: unas 2 horas con un intervalo de 1 s. Los intervalos largos alargan la batería hasta 12 meses, pero dejan un hueco mayor. Para las sesiones de vuelo, elige un intervalo corto que cubra la sesión y la búsqueda posterior, y carga antes de cada sesión.</p>
+</div>
+</section>
+<section class="content-block">
+<div class="container">
+<h2>Dónde colocar el receptor</h2>
+<p>El alcance depende de la línea de visión entre el Loko Air y el Loko Ground. Mantén el Ground en alto y despejado mientras vuelas, no en un bolsillo ni en un coche. Tras un accidente, si las actualizaciones se han detenido, camina o conduce hacia la última posición y busca un punto más alto: un dron en el suelo entre árboles o detrás de una colina puede que solo llegue al Ground desde más cerca.</p>
 </div>
 </section>
 <section class="content-block">
 <div class="container">
 <h2>Conoce los límites de Loko</h2>
 <ul>
-<li>Debes estar dentro del alcance de radio de tu Loko Ground: más de 20 km en zonas abiertas con línea de visión directa, mucho menos entre árboles, colinas y edificios.</li>
-<li>Si el rastreador no consigue una posición por satélite en 60 segundos, envía su última posición conocida. La app muestra cuándo llegó cada posición, pero no avisa de que es antigua, así que comprueba la hora.</li>
-<li>Fuera de alcance, Loko Air sigue registrando hasta 3100 posiciones en el dispositivo (sobrescribe primero las más antiguas). El Ground guarda las posiciones mientras el teléfono está desconectado, pero la app no las recupera al volver a conectarse.</li>
-<li>Loko no es resistente al agua; solo soporta lluvia ligera. El Ground funciona con una batería 18650, que no está incluida.</li>
-<li>La duración de la batería depende del intervalo de actualización: hasta 1 año con intervalos largos, mucho menos con cortos.</li>
+<li>Debes estar dentro del alcance de radio de tu Loko Ground: más de 20 km en zonas abiertas con línea de visión, mucho menos entre árboles, colinas y edificios.</li>
+<li>Si el rastreador no consigue posición por satélite en 60 segundos, envía su última posición conocida. La app muestra cuándo llegó cada posición, pero no avisa de que es antigua, así que comprueba la hora.</li>
+<li>Fuera de alcance, Loko Air sigue registrando hasta 3100 posiciones en el dispositivo (se sobrescriben primero las más antiguas). El Ground guarda las posiciones mientras el teléfono está desconectado, pero la app no las recupera al volver a conectar.</li>
+<li>Loko no es resistente al agua; solo aguanta lluvia ligera. El Ground funciona con una batería 18650, que no se incluye.</li>
+<li>La duración de la batería depende del intervalo de actualización: unas 2 horas con un intervalo de 1 s, hasta 12 meses con intervalos largos.</li>
+<li>Loko no tiene zumbador, ni SOS, ni mensajería, y no hace volver el dron a casa.</li>
 </ul>
 </div>
 </section>
 <section class="content-block">
 <div class="container">
-<h2>Guías relacionadas de Loko</h2>
-<p>Lee la <a href="/es/smallest-gps-tracker/">comparativa de mini rastreadores GPS</a> y la <a href="/es/how-gps-works/">guía de GPS sin internet</a>.</p>
+<h2>Guías de Loko relacionadas</h2>
+<p>Consulta la <a href="/es/smallest-gps-tracker/">comparativa de mini rastreadores GPS</a> y la <a href="/es/how-gps-works/">guía del GPS sin internet</a>.</p>
 </div>
 </section>
 <section class="content-block">
@@ -232,20 +217,20 @@
 <h2>Preguntas frecuentes</h2>
 <div class="faq-grid">
 <div class="faq-item">
-<h3>¿Loko sigue funcionando si la batería del dron sale despedida?</h3>
-<p>Sí. Loko Air tiene batería y radio propias, así que sigue enviando posiciones mientras esté dentro del alcance de tu receptor.</p>
+<h3>¿Sigue funcionando Loko si la batería del dron sale despedida?</h3>
+<p>Sí. Loko Air tiene batería y radio propias, así que sigue enviando posiciones mientras está dentro del alcance de tu receptor.</p>
 </div>
 <div class="faq-item">
-<h3>¿Loko sustituye a la telemetría de la controladora de vuelo?</h3>
+<h3>¿Sustituye Loko a la telemetría de la controladora de vuelo?</h3>
 <p>No. Úsalo como respaldo independiente.</p>
 </div>
 <div class="faq-item">
-<h3>¿Un rastreador para drones necesita cobertura móvil?</h3>
-<p>Loko no. Envía las posiciones por radio LoRa a tu receptor.</p>
+<h3>¿Necesita cobertura móvil un rastreador de drones?</h3>
+<p>Loko no la necesita. Envía las posiciones por radio LoRa a tu receptor.</p>
 </div>
 <div class="faq-item">
-<h3>¿Cuánto peso añade Loko a mi dron?</h3>
-<p>El rastreador pesa 14 g, más el soporte.</p>
+<h3>¿Cuánto añade Loko a mi dron?</h3>
+<p>Loko Air pesa 14 g, más lo que uses para fijarlo.</p>
 </div>
 </div>
 </div>
@@ -253,7 +238,7 @@
 <section class="content-block" style="border-bottom: 0; padding-bottom: var(--spacing-xl);">
 <div class="container">
 <div class="cta-block">
-<p><strong>Loko es un rastreador de recuperación independiente de 14 g con batería propia: $119 con rastreador y receptor.</strong></p>
+<p><strong>Loko es un rastreador de recuperación independiente de 14 g con batería propia: $119 por un rastreador y un receptor.</strong></p>
 <a class="cta-btn" href="/es/#pricing">Comprar Loko</a>
 </div>
 </div>
