@@ -36,44 +36,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Loko est-il un appareil Meshtastic ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "En partie. Depuis le firmware v2.2.1, Loko Air peut envoyer sa position dans un réseau maillé Meshtastic en tant que nœud traceur, et les nœuds Meshtastic la relaient. Loko Air ne fait qu’émettre : il ne relaie pas le trafic des autres nœuds et n’envoie pas de messages. Le même firmware émet aussi en LoRa pair à pair ou en LoRaWAN, un mode à la fois."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Meshtastic est-il la même chose que LoRaWAN ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Non. Meshtastic est un réseau maillé de nœuds pairs qui se relaient. LoRaWAN est un réseau en étoile où les appareils émettent vers des passerelles reliées à un serveur de réseau."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Un réseau maillé offre-t-il plus de portée qu’un traceur point à point ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Seulement si les nœuds relais sont placés aux bons endroits. Chaque saut reste une liaison LoRa limitée par le relief et la ligne de vue."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Combien de sauts Meshtastic peut-il faire ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "La limite de sauts par défaut est de 3 et le maximum de 7."
-      }
-    }
-  ]
-}</script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "Meshtastic ou traceur GPS LoRa dédié",
   "description": "Meshtastic crée un réseau maillé à relais ; un traceur LoRa P2P émet droit vers un récepteur. Comparez portée, batterie, installation et limites de chacun.",
@@ -186,7 +148,8 @@
 <h1>Meshtastic ou traceur GPS LoRa dédié</h1>
 <p class="subtitle">Les deux utilisent la radio LoRa et fonctionnent sans réseau mobile. Ils répondent à des besoins différents.</p>
 <p>Meshtastic est un firmware open source qui transforme des cartes LoRa en réseau maillé pour les messages et le partage de positions. Un traceur point à point dédié comme Loko ne fait qu’une chose : il envoie la position du traceur directement à un récepteur que vous avez sur vous.</p>
-<p>En bref : choisissez Meshtastic si des personnes doivent échanger des messages et si vous pouvez placer des nœuds relais. Choisissez un traceur point à point pour retrouver un petit objet ou un animal, comme un drone ou un chien, avec un minimum de configuration.</p>
+<p>En bref : choisissez Meshtastic si des personnes doivent échanger des messages et si vous pouvez placer des nœuds relais. Choisissez un traceur point à point pour retrouver un petit objet ou un animal, comme un drone ou un chien, avec un minimum de configuration. Si vous avez déjà un réseau maillé Meshtastic, Loko Air peut désormais y envoyer sa position avec le firmware v2.2.1 ou plus récent.</p>
+<p class="subtitle" style="font-size:0.875rem;">Mis à jour le 25 décembre 2026.</p>
 </div>
 </section>
 <div class="blog-cover-wrap"><img alt="Que sont LoRa, P2P et LoRaWAN ?" class="article-image blog-cover-image" decoding="async" height="800" loading="eager" sizes="(max-width: 800px) 100vw, 800px" src="/images/blog-covers/what-are-lora-p2p-and-lorawan.webp" srcset="/images/blog-covers/what-are-lora-p2p-and-lorawan-thumb.webp 600w, /images/blog-covers/what-are-lora-p2p-and-lorawan.webp 1200w" width="1200"/></div>
@@ -200,6 +163,33 @@
 </section>
 <section class="content-block">
 <div class="container">
+<h2>Les trois modes d’émission de Loko</h2>
+<p>Loko Air utilise un seul mode d’émission à la fois. Vous le choisissez dans l’<a href="/loko-config-tool/">outil de configuration Loko</a>.</p>
+<div class="table-wrapper">
+<table class="compare-table">
+<thead><tr><th>Mode</th><th>Qui reçoit la position</th><th>Idéal pour</th><th>Statut</th></tr></thead>
+<tbody>
+<tr><td>P2P</td><td>Votre Loko Ground, qui la transmet à l’app Loko en Bluetooth</td><td>Retrouver votre propre traceur sans réseau ni autre matériel</td><td>Firmware standard</td></tr>
+<tr><td><a href="/fr/lorawan/">LoRaWAN</a></td><td>Une passerelle LoRaWAN à vous, ou un réseau qui vous couvre</td><td>Sites fixes avec passerelle, et données sur votre propre serveur ou tableau de bord</td><td>Firmware standard</td></tr>
+<tr><td><a href="/fr/meshtastic/">Meshtastic</a></td><td>Tout nœud Meshtastic à portée sur le même canal ; le réseau maillé la relaie plus loin</td><td>Ajouter un petit traceur à un réseau maillé Meshtastic que vous utilisez déjà</td><td>Firmware standard, v2.2.1 ou plus récent</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Limites du mode Meshtastic</h3>
+<ul>
+<li><strong>Un mode à la fois.</strong> En mode Meshtastic, Loko Ground et l’app Loko ne reçoivent pas les positions de Loko Air. Repassez en P2P dans l’outil de configuration quand vous en avez besoin.</li>
+<li><strong>Il faut un nœud Meshtastic.</strong> Loko Air ne fait qu’émettre : un nœud à vous, ou un nœud d’un réseau que vous utilisez, doit la recevoir.</li>
+<li><strong>Émission seule.</strong> Loko Air ne relaie pas les paquets des autres nœuds et ne reçoit pas les messages Meshtastic.</li>
+<li><strong>D’abord une position GPS.</strong> Loko Air n’envoie rien tant qu’il n’a pas de position GPS, même alimenté en USB.</li>
+<li><strong>Au plus un envoi toutes les 30 secondes,</strong> pour économiser le temps d’antenne du réseau maillé, même si votre Wake Up Period est plus court.</li>
+<li><strong>La clé par défaut est publique.</strong> Avec la clé de canal par défaut AQ==, toute personne utilisant Meshtastic à portée peut lire la position du traceur. Utilisez un canal privé avec sa propre clé sur le nœud et sur Loko Air, là où le chiffrement est légal.</li>
+<li><strong>Firmware v2.2.1 ou plus récent.</strong> Mettez d’abord Loko Air à jour dans l’<a href="/loko-config-tool/">outil de configuration Loko</a>.</li>
+</ul>
+<p>Le <a href="/fr/meshtastic/">guide de configuration Meshtastic</a> détaille les cinq étapes.</p>
+</div>
+</section>
+<section class="content-block">
+<div class="container">
 <h2>Comparaison côte à côte</h2>
 <table class="compare-table">
 <thead><tr><th></th><th>Meshtastic</th><th>Loko (LoRa P2P)</th></tr></thead>
@@ -209,7 +199,7 @@
 <tr><td>Ce qu’il vous faut</td><td>Au moins deux nœuds compatibles et, pour la plupart des appareils, une application mobile</td><td>Loko Air, Loko Ground (cellule 18650 non incluse) et l’application Loko</td></tr>
 <tr><td>Contourner le relief</td><td>Ajouter un relais sur un point haut</td><td>Déplacer le récepteur ou le surélever pour dégager la ligne de vue</td></tr>
 <tr><td>Matériel</td><td>De nombreuses cartes de nombreux fabricants</td><td>Un seul produit : traceur de 14 g, 30 × 22 mm</td></tr>
-<tr><td>Firmware</td><td>Open source, avec de nombreux réglages</td><td>Open source, configuré avec un outil dans le navigateur</td></tr>
+<tr><td>Firmware</td><td>Open source, avec de nombreux réglages</td><td>Code source publié pour un usage personnel (l’usage commercial nécessite une autorisation, ce n’est donc pas de l’open source approuvé par l’OSI), configuré avec un outil dans le navigateur</td></tr>
 <tr><td>Qui d’autre sur les ondes</td><td>D’autres nœuds peuvent partager le canal si vous n’en configurez pas un privé</td><td>Vos propres traceurs, jusqu’à 30 par récepteur</td></tr>
 </tbody>
 </table>
@@ -226,7 +216,7 @@
 <section class="content-block">
 <div class="container">
 <h2>Portée : plus de sauts ne veut pas dire une meilleure liaison</h2>
-<p>Les deux systèmes utilisent LoRa : un seul saut obéit donc à la même physique. Le relief, la hauteur de l’antenne et la ligne de vue fixent la limite. Les 20+ km de Loko valent en zone dégagée avec ligne de vue ; les forêts et les collines les réduisent. Notre guide sur <a href="/fr/blog/how-distance-affects-wireless-signal-range/">l’effet de la distance sur la portée du signal</a> explique pourquoi.</p>
+<p>Les deux systèmes utilisent LoRa : un seul saut obéit donc à la même physique. Le relief, la hauteur de l’antenne et la ligne de vue fixent la limite. La portée de Loko dépasse 20 km en zone dégagée avec ligne de vue, et elle est bien plus courte entre les arbres, les collines et les bâtiments. Notre guide sur <a href="/fr/blog/how-distance-affects-wireless-signal-range/">l’effet de la distance sur la portée du signal</a> explique pourquoi.</p>
 <p>Un réseau maillé n’aide que si un relais est au bon endroit. Dans une vallée isolée sans autre nœud, il n’a rien pour relayer, sauf si vous apportez et placez un nœud vous-même. En ville avec des nœuds actifs, ou sur un sommet accessible, il peut aller bien plus loin qu’une seule liaison. Aucun chiffre ne vaut grand-chose sans test : faites donc <a href="/fr/blog/lora-tracker-range-test/">un test de portée sur votre propre terrain</a>.</p>
 </div>
 </section>
@@ -263,6 +253,18 @@
 <h3>Combien de sauts Meshtastic peut-il faire ?</h3>
 <p>La limite de sauts par défaut est de 3 et le maximum de 7.</p>
 </div>
+<div class="faq-item">
+<h3>Loko Ground peut-il recevoir des positions quand Loko Air est en mode Meshtastic ?</h3>
+<p>Non. Loko Air utilise un seul mode d’émission à la fois. En mode Meshtastic, seuls les nœuds Meshtastic le reçoivent ; repassez en P2P pour Loko Ground et l’app Loko.</p>
+</div>
+<div class="faq-item">
+<h3>Faut-il un nœud Meshtastic pour utiliser le mode Meshtastic ?</h3>
+<p>Oui. Loko Air ne fait qu’émettre : un nœud Meshtastic réglé sur la même région, le même preset, le même nom de canal et la même clé doit recevoir sa position.</p>
+</div>
+<div class="faq-item">
+<h3>Ma position est-elle privée en mode Meshtastic ?</h3>
+<p>Pas avec la clé par défaut. Avec AQ==, toute personne utilisant Meshtastic à portée peut la lire. Configurez un canal privé avec sa propre clé sur votre nœud et sur Loko Air.</p>
+</div>
 </div>
 </div>
 </section>
@@ -270,7 +272,8 @@
 <div class="container">
 <div class="cta-block">
 <p><strong>Loko Air envoie sa position directement à Loko Ground par LoRa, sans SIM, sans abonnement et sans réseau maillé à entretenir.</strong></p>
-<a class="cta-btn" href="/fr/lora-gps-tracker/">Découvrir le fonctionnement de Loko</a>
+<a class="cta-btn" href="https://www.seeedstudio.com/Loko-GPS-Tracker-p-6261.html" rel="noopener">Acheter Loko (kit à 119 $)</a>
+<p style="margin-top:0.75rem;"><a href="/fr/lora-gps-tracker/">Découvrir le fonctionnement de Loko</a> · <a href="/fr/meshtastic/">Guide de configuration Meshtastic</a></p>
 </div>
 </div>
 </section>

@@ -36,44 +36,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Loko 是 Meshtastic 设备吗？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "部分支持。从固件 v2.2.1 起，Loko Air 可以作为追踪器节点把位置发送到 Meshtastic 网状网络，由 Meshtastic 节点中继。Loko Air 只发送：它不中继其他节点的流量，也不发送消息。同一固件也可以通过 LoRa 点对点或 LoRaWAN 发送数据，每次使用一种模式。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Meshtastic 和 LoRaWAN 一样吗？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "不一样。Meshtastic 是由对等节点相互中继组成的网状网络。LoRaWAN 是星型网络，终端设备发送到连接网络服务器的网关。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "网状网络比点对点追踪器距离更远吗？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "只有中继节点放在能发挥作用的位置时才会如此。每一跳仍是受地形和视距限制的 LoRa 链路。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Meshtastic 可以跳多少次？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "默认跳数限制为 3，最大为 7。"
-      }
-    }
-  ]
-}</script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "Meshtastic 与专用 LoRa GPS 追踪器对比",
   "description": "Meshtastic 构建可中继的网状网络；LoRa P2P 追踪器直接发送到一个接收器。比较距离、电池、设置，以及各自不适合的场景。",
@@ -186,7 +148,8 @@
 <h1>Meshtastic 与专用 LoRa GPS 追踪器对比</h1>
 <p class="subtitle">两者都使用 LoRa 无线电，都能在没有蜂窝信号时工作，但解决的问题不同。</p>
 <p>Meshtastic 是开源固件，可将 LoRa 开发板变成用于消息和位置共享的网状网络。而 Loko 这样的专用点对点追踪器只做一件事：把追踪器的位置直接发送到您随身携带的接收器。</p>
-<p>简单来说：如果人们需要互发消息，并且您能布置中继节点，请选择 Meshtastic。如果您要寻找无人机或狗这样的小目标，并希望设置尽量简单，请选择点对点追踪器。</p>
+<p>简单来说：如果人们需要互发消息，并且您能布置中继节点，请选择 Meshtastic。如果您要寻找无人机或狗这样的小目标，并希望设置尽量简单，请选择点对点追踪器。如果您已经在运行 Meshtastic 网状网络，使用 v2.2.1 或更高版本固件的 Loko Air 现在可以把位置发送到其中。</p>
+<p class="subtitle" style="font-size:0.875rem;">更新于 2026 年 12 月 25 日。</p>
 </div>
 </section>
 <div class="blog-cover-wrap"><img alt="什么是 LoRa、P2P 和 LoRaWAN？" class="article-image blog-cover-image" decoding="async" height="800" loading="eager" sizes="(max-width: 800px) 100vw, 800px" src="/images/blog-covers/what-are-lora-p2p-and-lorawan.webp" srcset="/images/blog-covers/what-are-lora-p2p-and-lorawan-thumb.webp 600w, /images/blog-covers/what-are-lora-p2p-and-lorawan.webp 1200w" width="1200"/></div>
@@ -200,6 +163,33 @@
 </section>
 <section class="content-block">
 <div class="container">
+<h2>Loko 的三种发送模式</h2>
+<p>Loko Air 每次只使用一种发送模式，可在 <a href="/loko-config-tool/">Loko 配置工具</a>中选择。</p>
+<div class="table-wrapper">
+<table class="compare-table">
+<thead><tr><th>模式</th><th>谁接收位置</th><th>适合</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>P2P</td><td>您的 Loko Ground，再通过蓝牙传给 Loko 应用</td><td>无需网络和其他硬件即可找到自己的追踪器</td><td>标准固件</td></tr>
+<tr><td><a href="/zh/lorawan/">LoRaWAN</a></td><td>您自己的 LoRaWAN 网关，或覆盖您所在区域的网络</td><td>有网关的固定场所，数据存入您自己的服务器或仪表板</td><td>标准固件</td></tr>
+<tr><td><a href="/zh/meshtastic/">Meshtastic</a></td><td>同一频道上范围内的任何 Meshtastic 节点；网状网络会把它中继得更远</td><td>为您已在使用的 Meshtastic 网状网络增加一个小型追踪器</td><td>标准固件，v2.2.1 或更高版本</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Meshtastic 模式的限制</h3>
+<ul>
+<li><strong>一次只用一种模式。</strong>在 Meshtastic 模式下，Loko Ground 和 Loko 应用收不到 Loko Air 的位置。需要时请在配置工具中切回 P2P。</li>
+<li><strong>需要 Meshtastic 节点。</strong>Loko Air 只发送，所以必须由您自己的节点或您所用网状网络中的节点接收。</li>
+<li><strong>只发送。</strong>Loko Air 不中继其他节点的数据包，也不接收 Meshtastic 消息。</li>
+<li><strong>先获得 GPS 定位。</strong>Loko Air 在获得 GPS 位置之前不会发送任何内容，即使使用 USB 供电也是如此。</li>
+<li><strong>最多每 30 秒发送一次，</strong>以节省网状网络的空口时间，即使您的 Wake Up Period 更短。</li>
+<li><strong>默认密钥是公开的。</strong>使用默认频道密钥 AQ== 时，范围内任何运行 Meshtastic 的人都能读取追踪器的位置。在加密合法的地区，请在节点和 Loko Air 上使用带有专属密钥的私有频道。</li>
+<li><strong>需要 v2.2.1 或更高版本固件。</strong>请先在 <a href="/loko-config-tool/">Loko 配置工具</a>中更新 Loko Air。</li>
+</ul>
+<p><a href="/zh/meshtastic/">Meshtastic 设置指南</a>会逐一介绍五个设置步骤。</p>
+</div>
+</section>
+<section class="content-block">
+<div class="container">
 <h2>对比一览</h2>
 <table class="compare-table">
 <thead><tr><th></th><th>Meshtastic</th><th>Loko (LoRa P2P)</th></tr></thead>
@@ -209,7 +199,7 @@
 <tr><td>您需要什么</td><td>两个或更多兼容节点；大多数设备还需要手机应用</td><td>Loko Air、Loko Ground（不含 18650 电芯）和 Loko 应用</td></tr>
 <tr><td>如何应对地形</td><td>在高处增加中继节点</td><td>移动接收器，或将其升高以获得更好的视距</td></tr>
 <tr><td>硬件</td><td>众多厂商的多种开发板</td><td>单一产品：14 g 追踪器，30 × 22 mm</td></tr>
-<tr><td>固件</td><td>开源，可调设置很多</td><td>开源，通过浏览器配置工具设置</td></tr>
+<tr><td>固件</td><td>开源，可调设置很多</td><td>源代码公开供个人使用（商业用途需获得许可，因此不属于 OSI 认可的开源），通过浏览器配置工具设置</td></tr>
 <tr><td>空中还有谁</td><td>除非设置私有频道，否则其他节点可能共用频道</td><td>只有您自己的追踪器，每个接收器最多 30 个</td></tr>
 </tbody>
 </table>
@@ -226,7 +216,7 @@
 <section class="content-block">
 <div class="container">
 <h2>距离：跳数更多不等于链路更好</h2>
-<p>两种系统都使用 LoRa，因此单跳遵循相同的物理规律。地形、天线高度和视距决定了极限。Loko 的 20+ km 适用于视距良好的开阔区域，森林和山丘会缩短距离。原因请参阅我们关于<a href="/zh/blog/how-distance-affects-wireless-signal-range/">距离如何影响信号范围</a>的指南。</p>
+<p>两种系统都使用 LoRa，因此单跳遵循相同的物理规律。地形、天线高度和视距决定了极限。Loko 在视距良好的开阔区域可达 20 km 以上，在树木、山丘和建筑物之间则会短得多。原因请参阅我们关于<a href="/zh/blog/how-distance-affects-wireless-signal-range/">距离如何影响信号范围</a>的指南。</p>
 <p>只有中继位于合适的位置时，网状网络才有帮助。在没有其他节点的偏远山谷，除非您自己携带并布置节点，否则无处可中继。在有活跃节点的城镇或可到达的山顶，它可以比单条链路传得远得多。任何数字未经测试都不太可靠，所以请做一次<a href="/zh/blog/lora-tracker-range-test/">实地距离测试</a>。</p>
 </div>
 </section>
@@ -263,13 +253,26 @@
 <h3>Meshtastic 可以跳多少次？</h3>
 <p>默认跳数限制为 3，最大为 7。</p>
 </div>
+<div class="faq-item">
+<h3>Loko Air 处于 Meshtastic 模式时，Loko Ground 能接收位置吗？</h3>
+<p>不能。Loko Air 每次只使用一种发送模式。在 Meshtastic 模式下只有 Meshtastic 节点能接收；要让 Loko Ground 和 Loko 应用接收，请切回 P2P。</p>
+</div>
+<div class="faq-item">
+<h3>使用 Meshtastic 模式需要 Meshtastic 节点吗？</h3>
+<p>需要。Loko Air 只发送，所以必须由地区、预设、频道名称和密钥都相同的 Meshtastic 节点接收它的位置。</p>
+</div>
+<div class="faq-item">
+<h3>在 Meshtastic 模式下我的位置是私密的吗？</h3>
+<p>使用默认密钥时不是。使用 AQ== 时，范围内任何运行 Meshtastic 的人都能读取。请在您的节点和 Loko Air 上设置带有专属密钥的私有频道。</p>
+</div>
 </div>
 </div>
 </section>
 <section class="content-block" style="border-bottom: 0; padding-bottom: var(--spacing-xl);">
 <div class="container">
 <div class="cta-block">
-<p><strong>Loko Air 通过 LoRa 将位置直接发送到 Loko Ground，无需 SIM 卡，无需订阅，也没有需要维护的网状网络。</strong></p><a class="cta-btn" href="/zh/lora-gps-tracker/">了解 Loko 的工作原理</a></div>
+<p><strong>Loko Air 通过 LoRa 将位置直接发送到 Loko Ground，无需 SIM 卡，无需订阅，也没有需要维护的网状网络。</strong></p><a class="cta-btn" href="https://www.seeedstudio.com/Loko-GPS-Tracker-p-6261.html" rel="noopener">购买 Loko（119 美元套件）</a>
+<p style="margin-top:0.75rem;"><a href="/zh/lora-gps-tracker/">了解 Loko 的工作原理</a> · <a href="/zh/meshtastic/">Meshtastic 设置指南</a></p></div>
 </div>
 </section>
 </main>

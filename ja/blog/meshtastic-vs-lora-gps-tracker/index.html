@@ -36,44 +36,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "LokoはMeshtastic機器ですか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "一部対応しています。ファームウェアv2.2.1以降では、Loko Airはトラッカーノードとして自分の位置をMeshtasticメッシュに送信でき、Meshtasticノードがそれを中継します。Loko Airは送信のみで、他のノードのトラフィックの中継やメッセージの送信はしません。同じファームウェアでLoRaピアツーピアまたはLoRaWANでも送信できます（一度に使えるモードは1つです）。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "MeshtasticとLoRaWANは同じですか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "いいえ。Meshtasticは対等なノードが互いに中継するメッシュです。LoRaWANは、端末がネットワークサーバーに接続されたゲートウェイへ送信するスター型ネットワークです。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "メッシュはポイントツーポイントトラッカーより遠くまで届きますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "中継ノードが効果的な場所にある場合に限ります。各ホップも、地形と見通しに制限されるLoRaリンクであることに変わりはありません。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Meshtasticは何ホップできますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "ホップ上限のデフォルトは3、最大は7です。"
-      }
-    }
-  ]
-}</script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "Meshtasticと専用LoRa GPSトラッカーの比較",
   "description": "Meshtasticは中継するメッシュを作り、LoRa P2Pトラッカーは1台の受信機へ直接送信します。距離、バッテリー、設定、向かない用途を比較します。",
@@ -186,7 +148,8 @@
 <h1>Meshtasticと専用LoRa GPSトラッカーの比較</h1>
 <p class="subtitle">どちらもLoRa無線を使い、携帯圏外でも動作します。ただし、解決する課題は異なります。</p>
 <p>Meshtasticは、LoRaボードをメッセージと位置共有のためのメッシュネットワークに変えるオープンソースのファームウェアです。一方、Lokoのような専用のポイントツーポイントトラッカーの役割は一つだけです。トラッカーの位置を、手元の受信機へ直接送ります。</p>
-<p>簡単に言えば、人同士でメッセージをやり取りする必要があり、中継ノードを設置できるならMeshtasticです。ドローンや犬のような小さな対象を見つけたい、設定は最小限にしたいならポイントツーポイントトラッカーです。</p>
+<p>簡単に言えば、人同士でメッセージをやり取りする必要があり、中継ノードを設置できるならMeshtasticです。ドローンや犬のような小さな対象を見つけたい、設定は最小限にしたいならポイントツーポイントトラッカーです。すでにMeshtasticメッシュを運用しているなら、ファームウェアv2.2.1以降のLoko Airは位置をそのメッシュに送信できます。</p>
+<p class="subtitle" style="font-size:0.875rem;">2026年12月25日更新。</p>
 </div>
 </section>
 <div class="blog-cover-wrap"><img alt="LoRa P2P および LoRaWAN とは何ですか?" class="article-image blog-cover-image" decoding="async" height="800" loading="eager" sizes="(max-width: 800px) 100vw, 800px" src="/images/blog-covers/what-are-lora-p2p-and-lorawan.webp" srcset="/images/blog-covers/what-are-lora-p2p-and-lorawan-thumb.webp 600w, /images/blog-covers/what-are-lora-p2p-and-lorawan.webp 1200w" width="1200"/></div>
@@ -200,6 +163,33 @@
 </section>
 <section class="content-block">
 <div class="container">
+<h2>Lokoの3つの送信モード</h2>
+<p>Loko Airが一度に使う送信モードは1つです。モードは<a href="/loko-config-tool/">Loko設定ツール</a>で選びます。</p>
+<div class="table-wrapper">
+<table class="compare-table">
+<thead><tr><th>モード</th><th>位置を受信するもの</th><th>向いている用途</th><th>対応状況</th></tr></thead>
+<tbody>
+<tr><td>P2P</td><td>お手持ちのLoko Ground。BluetoothでLokoアプリに渡します</td><td>ネットワークも他の機器もなしで自分のトラッカーを見つける</td><td>標準ファームウェア</td></tr>
+<tr><td><a href="/ja/lorawan/">LoRaWAN</a></td><td>ご自身のLoRaWANゲートウェイ、またはエリアをカバーするネットワーク</td><td>ゲートウェイのある固定拠点、自前のサーバーやダッシュボードでのデータ管理</td><td>標準ファームウェア</td></tr>
+<tr><td><a href="/ja/meshtastic/">Meshtastic</a></td><td>同じチャネルの範囲内にあるMeshtasticノード。メッシュがさらに遠くへ中継します</td><td>すでに使っているMeshtasticメッシュに小型トラッカーを追加する</td><td>標準ファームウェア（v2.2.1以降）</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Meshtasticモードの制限</h3>
+<ul>
+<li><strong>一度に1モードのみ。</strong>MeshtasticモードではLoko GroundとLokoアプリはLoko Airの位置を受信しません。必要なときは設定ツールでP2Pに戻してください。</li>
+<li><strong>Meshtasticノードが必要。</strong>Loko Airは送信のみなので、ご自身のノードか、利用しているメッシュのノードが受信する必要があります。</li>
+<li><strong>送信のみ。</strong>Loko Airは他のノードのパケットを中継せず、Meshtasticメッセージも受信しません。</li>
+<li><strong>まずGPS測位。</strong>Loko AirはGPS位置を取得するまで何も送信しません。USB給電中でも同じです。</li>
+<li><strong>送信は最短30秒に1回。</strong>Wake Up Periodをそれより短くしても、メッシュの通信時間を節約するためにこの間隔になります。</li>
+<li><strong>デフォルトの鍵は公開されています。</strong>デフォルトのチャネル鍵AQ==では、範囲内でMeshtasticを使う誰もがトラッカーの位置を読めます。暗号化が合法な地域では、ノードとLoko Airの両方に専用の鍵を持つプライベートチャネルを使ってください。</li>
+<li><strong>ファームウェアv2.2.1以降。</strong>先に<a href="/loko-config-tool/">Loko設定ツール</a>でLoko Airを更新してください。</li>
+</ul>
+<p><a href="/ja/meshtastic/">Meshtasticセットアップガイド</a>で5つの設定手順を説明しています。</p>
+</div>
+</section>
+<section class="content-block">
+<div class="container">
 <h2>比較表</h2>
 <table class="compare-table">
 <thead><tr><th></th><th>Meshtastic</th><th>Loko (LoRa P2P)</th></tr></thead>
@@ -209,7 +199,7 @@
 <tr><td>必要なもの</td><td>互換ノード2台以上と、多くの機器ではスマートフォンアプリ</td><td>Loko Air、Loko Ground（18650セルは別売）、Lokoアプリ</td></tr>
 <tr><td>地形への対処</td><td>高い場所に中継ノードを追加</td><td>受信機を移動するか、見通しが良くなるように高くする</td></tr>
 <tr><td>ハードウェア</td><td>多数のメーカーの多様なボード</td><td>1製品：14 gのトラッカー、30 × 22 mm</td></tr>
-<tr><td>ファームウェア</td><td>オープンソース、調整項目が多い</td><td>オープンソース、ブラウザの設定ツールで設定</td></tr>
+<tr><td>ファームウェア</td><td>オープンソース、調整項目が多い</td><td>個人利用向けにソースを公開（商用利用には許可が必要なため、OSI承認のオープンソースではありません）、ブラウザの設定ツールで設定</td></tr>
 <tr><td>同じ電波を使う相手</td><td>プライベートチャネルを設定しない限り、他のノードとチャネルを共有する場合がある</td><td>自分のトラッカーのみ、受信機1台につき最大30台</td></tr>
 </tbody>
 </table>
@@ -226,7 +216,7 @@
 <section class="content-block">
 <div class="container">
 <h2>距離：ホップが多ければ良いリンクになるわけではない</h2>
-<p>どちらもLoRaを使うため、1ホップの物理法則は同じです。限界を決めるのは地形、アンテナの高さ、見通しです。Lokoの20 km以上という数値は、見通しのある開けた場所でのものです。森林や丘では短くなります。理由は<a href="/ja/blog/how-distance-affects-wireless-signal-range/">距離が信号到達範囲に与える影響</a>のガイドで説明しています。</p>
+<p>どちらもLoRaを使うため、1ホップの物理法則は同じです。限界を決めるのは地形、アンテナの高さ、見通しです。Lokoの通信距離は、見通しのある開けた場所で20 km以上です。木々や丘、建物の間ではずっと短くなります。理由は<a href="/ja/blog/how-distance-affects-wireless-signal-range/">距離が信号到達範囲に与える影響</a>のガイドで説明しています。</p>
 <p>メッシュが役立つのは、適切な場所に中継ノードがある場合だけです。他のノードがない山奥の谷では、自分でノードを持ち込んで設置しない限り中継先がありません。稼働中のノードがある町や、登れる丘の上なら、1本のリンクよりはるかに遠くまで届くこともあります。どの数値も試すまで当てになりません。まず<a href="/ja/blog/lora-tracker-range-test/">ご自身の地形での距離テスト</a>。</p>
 </div>
 </section>
@@ -263,13 +253,26 @@
 <h3>Meshtasticは何ホップできますか？</h3>
 <p>ホップ上限のデフォルトは3、最大は7です。</p>
 </div>
+<div class="faq-item">
+<h3>Loko AirがMeshtasticモードのとき、Loko Groundは位置を受信できますか？</h3>
+<p>いいえ。Loko Airが一度に使う送信モードは1つです。MeshtasticモードではMeshtasticノードだけが受信します。Loko GroundとLokoアプリで受信するにはP2Pに戻してください。</p>
+</div>
+<div class="faq-item">
+<h3>MeshtasticモードにはMeshtasticノードが必要ですか？</h3>
+<p>はい。Loko Airは送信のみなので、地域・プリセット・チャネル名・鍵が同じMeshtasticノードが位置を受信する必要があります。</p>
+</div>
+<div class="faq-item">
+<h3>Meshtasticモードで位置は非公開になりますか？</h3>
+<p>デフォルトの鍵では非公開になりません。AQ==では、範囲内でMeshtasticを使う誰もが読めます。ノードとLoko Airに専用の鍵を持つプライベートチャネルを設定してください。</p>
+</div>
 </div>
 </div>
 </section>
 <section class="content-block" style="border-bottom: 0; padding-bottom: var(--spacing-xl);">
 <div class="container">
 <div class="cta-block">
-<p><strong>Loko AirはLoRaで位置をLoko Groundへ直接送信します。SIMもサブスクリプションも不要で、維持するメッシュもありません。</strong></p><a class="cta-btn" href="/ja/lora-gps-tracker/">Lokoの仕組みを見る</a></div>
+<p><strong>Loko AirはLoRaで位置をLoko Groundへ直接送信します。SIMもサブスクリプションも不要で、維持するメッシュもありません。</strong></p><a class="cta-btn" href="https://www.seeedstudio.com/Loko-GPS-Tracker-p-6261.html" rel="noopener">Lokoを購入（119ドルのキット）</a>
+<p style="margin-top:0.75rem;"><a href="/ja/lora-gps-tracker/">Lokoの仕組みを見る</a> · <a href="/ja/meshtastic/">Meshtasticセットアップガイド</a></p></div>
 </div>
 </section>
 </main>
