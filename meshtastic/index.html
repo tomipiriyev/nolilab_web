@@ -17,7 +17,7 @@
 <link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/fa-subset.css" rel="stylesheet"/>
-<meta content="Send Loko Air GPS positions to a Meshtastic mesh: flash the experimental firmware, match region, preset, channel and key to your node, and find the tracker in the Meshtastic app." name="description"/>
+<meta content="Send Loko Air GPS positions to a Meshtastic mesh: update to firmware v2.2.1, match region, preset, channel and key to your node, and find the tracker in the Meshtastic app." name="description"/>
 <meta content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" name="robots"/>
 <link href="https://www.nolilab.com/meshtastic/" rel="canonical"/>
 <link href="https://www.nolilab.com/meshtastic/" hreflang="en" rel="alternate"/>
@@ -29,13 +29,13 @@
 <link href="https://www.nolilab.com/meshtastic/" hreflang="x-default" rel="alternate"/>
 <meta content="article" property="og:type"/>
 <meta content="How to Connect Loko to Meshtastic | Setup Guide | nolilab" property="og:title"/>
-<meta content="Put your Loko Air GPS tracker on a Meshtastic mesh: experimental firmware, matching radio settings and the Meshtastic app, in five steps." property="og:description"/>
+<meta content="Put your Loko Air GPS tracker on a Meshtastic mesh: firmware v2.2.1, matching radio settings and the Meshtastic app, in five steps." property="og:description"/>
 <meta content="https://www.nolilab.com/meshtastic/" property="og:url"/>
 <meta content="https://www.nolilab.com/images/meshtastic/config-tool-meshtastic-tab.png" property="og:image"/>
 <meta content="nolilab" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="How to Connect Loko to Meshtastic | Setup Guide | nolilab" name="twitter:title"/>
-<meta content="Put your Loko Air GPS tracker on a Meshtastic mesh: experimental firmware, matching radio settings and the Meshtastic app, in five steps." name="twitter:description"/>
+<meta content="Put your Loko Air GPS tracker on a Meshtastic mesh: firmware v2.2.1, matching radio settings and the Meshtastic app, in five steps." name="twitter:description"/>
 <meta content="https://www.nolilab.com/images/meshtastic/config-tool-meshtastic-tab.png" name="twitter:image"/>
 <style>
     :root {
@@ -427,10 +427,10 @@
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": "How to connect a Loko Air GPS tracker to a Meshtastic mesh",
-  "description": "Step-by-step instructions for sending Loko Air positions to Meshtastic: install the experimental Loko Air firmware, set up a Meshtastic node in the Meshtastic app, connect Loko Air to the Loko Configuration Tool, switch the Transmit Mode to Meshtastic with matching region, preset, channel name and key, and find the tracker in the Meshtastic Nodes list and map.",
+  "description": "Step-by-step instructions for sending Loko Air positions to Meshtastic: update Loko Air to firmware v2.2.1, set up a Meshtastic node in the Meshtastic app, connect Loko Air to the Loko Configuration Tool, switch the Transmit Mode to Meshtastic with matching region, preset, channel name and key, and find the tracker in the Meshtastic Nodes list and map.",
   "url": "https://www.nolilab.com/meshtastic/",
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
+  "dateModified": "2026-12-25",
   "totalTime": "PT15M",
   "image": "https://www.nolilab.com/images/meshtastic/config-tool-meshtastic-tab.png",
   "author": {
@@ -461,10 +461,10 @@
     {
       "@type": "HowToStep",
       "position": 1,
-      "name": "Install the experimental Loko Air firmware",
-      "text": "Open the Loko Configuration Tool, click Firmware Update, then Loko Air. Connect Loko Air over USB, select Experimental (v2.1.14), click Flash Firmware and wait for Flash complete. Then unplug Loko Air and plug it back in.",
+      "name": "Update Loko Air to firmware v2.2.1",
+      "text": "Open the Loko Configuration Tool, click Firmware Update, then Loko Air. Connect Loko Air over USB, keep Latest (v2.2.1) selected, click Flash Firmware and wait for Flash complete. Then unplug Loko Air and plug it back in.",
       "url": "https://www.nolilab.com/meshtastic/#step-1",
-      "image": "https://www.nolilab.com/images/meshtastic/config-tool-flash-experimental.png"
+      "image": "https://www.nolilab.com/images/meshtastic/config-tool-flash-latest.png"
     },
     {
       "@type": "HowToStep",
@@ -517,10 +517,9 @@
 <header class="lorawan-hero">
 <div class="kicker">Loko · Setup Guide</div>
 <h1>Connecting Loko to Meshtastic</h1>
-<p>Loko Air can send its position straight to a <b>Meshtastic</b> mesh. Install the
-       experimental firmware, match a few radio settings to your Meshtastic node, and the
+<p>Loko Air can send its position straight to a <b>Meshtastic</b> mesh. Update to firmware v2.2.1, match a few radio settings to your Meshtastic node, and the
        tracker shows up in the Meshtastic app like any other node, in five steps.</p>
-<div class="meta">~15 min · Experimental firmware</div>
+<div class="meta">~15 min · Firmware v2.2.1</div>
 </header>
 <div class="lorawan-content">
 <!-- ============================ VIDEO ============================ -->
@@ -539,11 +538,9 @@
        one mode is active at a time. While Loko Air is in Meshtastic mode, Loko Ground and the Loko
        app do not receive its positions. You can switch back to P2P in the Configuration Tool at any
        time.</p>
-<div class="note crit">
-<span class="ic">🧪</span>
-<div class="bd"><b>Experimental.</b> Meshtastic mode is only in the experimental Loko Air
-        firmware <b>v2.1.14</b>, not in the current release. Use it for testing and
-        <a href="/contact/">tell us</a> what works and what doesn't.</div>
+<div class="note">
+<span class="ic">ℹ️</span>
+<div class="bd"><b>Firmware v2.2.1 or later.</b> Meshtastic mode is part of the standard Loko Air firmware from v2.2.1. If your Loko Air already runs v2.2.1 or later, skip step 1.</div>
 </div>
 <!-- ============================ REQUIREMENTS ============================ -->
 <div class="req">
@@ -561,30 +558,28 @@
         <b>Loko</b> followed by four characters, with its position on the Meshtastic <b>map</b>.</div>
 </div>
 <!-- ============================ STEP 1 ============================ -->
-<div class="step" id="step-1"><div class="num">1</div><h2>Install the experimental firmware</h2></div>
+<div class="step" id="step-1"><div class="num">1</div><h2>Update the firmware</h2></div>
 <p class="lead">Open the <a href="/loko-config-tool/">Loko Configuration Tool</a> and connect
        Loko Air to the computer with the USB-C data cable. Click <b>Firmware Update</b>, then
        <b>Loko Air</b>.</p>
 <ol class="substeps">
 <li>Click <b>Connect</b>, then select the Loko Air port in the window that opens.</li>
-<li>Under <b>Flash</b>, select <b>Experimental (v2.1.14) – Meshtastic connectivity</b>, then click <b>Flash Firmware</b>.</li>
+<li>Under <b>Flash</b>, keep <b>Latest (v2.2.1)</b> selected, then click <b>Flash Firmware</b>.</li>
 <li>Wait until the progress bar reaches 100% and the tool shows <b>Flash complete</b>. Do not unplug Loko Air before that.</li>
 <li>Unplug Loko Air and plug it back in to restart it.</li>
 </ol>
 <figure>
 <div class="shot">
 <picture>
-<source srcset="/images/meshtastic/config-tool-flash-experimental.webp" type="image/webp"/>
-<img alt="Firmware Update tab of the Loko Configuration Tool with Experimental v2.1.14, Meshtastic connectivity, selected" height="474" loading="lazy" src="/images/meshtastic/config-tool-flash-experimental.png" width="2060"/>
+<source srcset="/images/meshtastic/config-tool-flash-latest.webp" type="image/webp"/>
+<img alt="Firmware Update tab of the Loko Configuration Tool with Latest (v2.2.1) selected" height="474" loading="lazy" src="/images/meshtastic/config-tool-flash-latest.png" width="2060"/>
 </picture>
 </div>
-<figcaption>Firmware Update → Loko Air: select Experimental (v2.1.14), then Flash Firmware</figcaption>
+<figcaption>Firmware Update → Loko Air: keep Latest (v2.2.1) selected, then Flash Firmware</figcaption>
 </figure>
 <div class="note">
 <span class="ic">💾</span>
-<div class="bd"><b>Your settings are kept.</b> Tracker IDs, frequency and the P2P key carry over
-        to the experimental firmware. To go back, flash <b>Latest (v2.1.11)</b> the same way.
-        Going back resets Loko Air to its default settings.</div>
+<div class="bd"><b>Your settings are kept.</b> Tracker IDs, frequency and the P2P key carry over when you update from an earlier firmware version.</div>
 </div>
 <!-- ============================ STEP 2 ============================ -->
 <div class="step" id="step-2"><div class="num">2</div><h2>Set up your Meshtastic node</h2></div>
@@ -672,7 +667,7 @@
 <div class="checklist">
 <h3>Not showing up? Check these</h3>
 <ul>
-<li><span class="box">☐</span><div>Loko Air runs the experimental firmware <b>v2.1.14</b> and <b>Transmit Mode</b> is <b>Meshtastic</b></div></li>
+<li><span class="box">☐</span><div>Loko Air runs firmware <b>v2.2.1</b> or later and <b>Transmit Mode</b> is <b>Meshtastic</b></div></li>
 <li><span class="box">☐</span><div>The same <b>region</b> and <b>preset</b> on the node and on Loko Air</div></li>
 <li><span class="box">☐</span><div>The same <b>channel name</b>, letter for letter, or empty on both for the default channel</div></li>
 <li><span class="box">☐</span><div>The same <b>channel key</b> on both</div></li>

@@ -17,7 +17,7 @@
 <link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/fa-subset.css" rel="stylesheet"/>
-<meta content="将 Loko Air 的 GPS 位置发送到 Meshtastic 网状网络：刷写实验版固件，使地区、预设、信道和密钥与你的节点一致，然后在 Meshtastic 应用中找到追踪器。" name="description"/>
+<meta content="将 Loko Air 的 GPS 位置发送到 Meshtastic 网状网络：更新到 v2.2.1 固件，使地区、预设、信道和密钥与你的节点一致，然后在 Meshtastic 应用中找到追踪器。" name="description"/>
 <meta content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" name="robots"/>
 <link href="https://www.nolilab.com/zh/meshtastic/" rel="canonical"/>
 <link href="https://www.nolilab.com/meshtastic/" hreflang="en" rel="alternate"/>
@@ -29,13 +29,13 @@
 <link href="https://www.nolilab.com/meshtastic/" hreflang="x-default" rel="alternate"/>
 <meta content="article" property="og:type"/>
 <meta content="如何将 Loko 连接到 Meshtastic | 设置指南 | nolilab" property="og:title"/>
-<meta content="让你的 GPS 追踪器 Loko Air 加入 Meshtastic 网状网络：实验版固件、一致的无线设置和 Meshtastic 应用，五个步骤即可完成。" property="og:description"/>
+<meta content="让你的 GPS 追踪器 Loko Air 加入 Meshtastic 网状网络：v2.2.1 固件、一致的无线设置和 Meshtastic 应用，五个步骤即可完成。" property="og:description"/>
 <meta content="https://www.nolilab.com/zh/meshtastic/" property="og:url"/>
 <meta content="https://www.nolilab.com/images/meshtastic/config-tool-meshtastic-tab.png" property="og:image"/>
 <meta content="nolilab" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="如何将 Loko 连接到 Meshtastic | 设置指南 | nolilab" name="twitter:title"/>
-<meta content="让你的 GPS 追踪器 Loko Air 加入 Meshtastic 网状网络：实验版固件、一致的无线设置和 Meshtastic 应用，五个步骤即可完成。" name="twitter:description"/>
+<meta content="让你的 GPS 追踪器 Loko Air 加入 Meshtastic 网状网络：v2.2.1 固件、一致的无线设置和 Meshtastic 应用，五个步骤即可完成。" name="twitter:description"/>
 <meta content="https://www.nolilab.com/images/meshtastic/config-tool-meshtastic-tab.png" name="twitter:image"/>
 <style>
     :root {
@@ -426,10 +426,10 @@
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": "如何将 GPS 追踪器 Loko Air 连接到 Meshtastic 网状网络",
-  "description": "将 Loko Air 的位置发送到 Meshtastic 的分步说明：安装 Loko Air 实验版固件，在 Meshtastic 应用中设置 Meshtastic 节点，将 Loko Air 连接到 Loko 配置工具，把 Transmit Mode 切换为 Meshtastic 并使地区、预设、信道名称和密钥一致，然后在 Meshtastic 的 Nodes 列表和地图上找到追踪器。",
+  "description": "将 Loko Air 的位置发送到 Meshtastic 的分步说明：将 Loko Air 更新到 v2.2.1 固件，在 Meshtastic 应用中设置 Meshtastic 节点，将 Loko Air 连接到 Loko 配置工具，把 Transmit Mode 切换为 Meshtastic 并使地区、预设、信道名称和密钥一致，然后在 Meshtastic 的 Nodes 列表和地图上找到追踪器。",
   "url": "https://www.nolilab.com/zh/meshtastic/",
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
+  "dateModified": "2026-12-25",
   "totalTime": "PT15M",
   "image": "https://www.nolilab.com/images/meshtastic/config-tool-meshtastic-tab.png",
   "author": {
@@ -478,10 +478,10 @@
     {
       "@type": "HowToStep",
       "position": 1,
-      "name": "安装 Loko Air 实验版固件",
-      "text": "打开 Loko 配置工具，依次点击 Firmware Update 和 Loko Air。通过 USB 连接 Loko Air，选择 Experimental (v2.1.14)，点击 Flash Firmware 并等待出现 Flash complete。然后拔下 Loko Air 再重新插上。",
+      "name": "将 Loko Air 更新到 v2.2.1 固件",
+      "text": "打开 Loko 配置工具，依次点击 Firmware Update 和 Loko Air。通过 USB 连接 Loko Air，保持选中 Latest (v2.2.1)，点击 Flash Firmware 并等待出现 Flash complete。然后拔下 Loko Air 再重新插上。",
       "url": "https://www.nolilab.com/zh/meshtastic/#step-1",
-      "image": "https://www.nolilab.com/images/meshtastic/config-tool-flash-experimental.png"
+      "image": "https://www.nolilab.com/images/meshtastic/config-tool-flash-latest.png"
     },
     {
       "@type": "HowToStep",
@@ -548,8 +548,8 @@
 <header class="lorawan-hero">
 <div class="kicker">Loko · 设置指南</div>
 <h1>将 Loko 连接到 Meshtastic</h1>
-<p>Loko Air 可以把位置直接发送到<b>Meshtastic</b>网状网络。安装实验版固件，让几项无线设置与你的 Meshtastic 节点一致，追踪器就会像其他节点一样出现在 Meshtastic 应用中，只需五个步骤。</p>
-<div class="meta">约 15 分钟 · 实验版固件</div>
+<p>Loko Air 可以把位置直接发送到<b>Meshtastic</b>网状网络。更新到 v2.2.1 固件，让几项无线设置与你的 Meshtastic 节点一致，追踪器就会像其他节点一样出现在 Meshtastic 应用中，只需五个步骤。</p>
+<div class="meta">约 15 分钟 · v2.2.1 固件</div>
 </header>
 <div class="lorawan-content">
 <!-- ============================ VIDEO ============================ -->
@@ -562,9 +562,9 @@
 <!-- ============================ INTRO ============================ -->
 <p><a href="https://meshtastic.org/" rel="noopener" target="_blank">Meshtastic</a>是一个开源、离网的网状网络，基于低成本的 LoRa 无线电。在<b>Meshtastic 模式</b>下，Loko Air 会发送标准的 Meshtastic 位置包和节点信息包。范围内的任何 Meshtastic 节点都能接收，网状网络还会把它们转发给更远的节点。</p>
 <p>Meshtastic 是第三种<b>Transmit Mode</b>，另外两种是<b>P2P</b>和<b>LoRaWAN</b>，同一时间只有一种模式生效。Loko Air 处于 Meshtastic 模式时，Loko Ground 和 Loko 应用不会收到它的位置。你可以随时在配置工具中切换回 P2P。</p>
-<div class="note crit">
-<span class="ic">🧪</span>
-<div class="bd"><b>实验功能。</b> Meshtastic 模式仅包含在 Loko Air 实验版固件<b>v2.1.14</b>中，当前正式版不包含。请用于测试，并<a href="/zh/contact/">告诉我们</a>哪些可用、哪些不可用。</div>
+<div class="note">
+<span class="ic">ℹ️</span>
+<div class="bd"><b>需要 v2.2.1 或更高版本固件。</b>从 v2.2.1 起，Meshtastic 模式已包含在 Loko Air 标准固件中。如果你的 Loko Air 已运行 v2.2.1 或更高版本，可跳过第 1 步。</div>
 </div>
 <!-- ============================ REQUIREMENTS ============================ -->
 <div class="req">
@@ -581,26 +581,26 @@
 <div class="bd">完成后，Loko Air 会出现在你的 Meshtastic <b>Nodes</b>列表中，名称为<b>Loko</b>加四个字符，其位置显示在 Meshtastic <b>地图</b>。</div>
 </div>
 <!-- ============================ STEP 1 ============================ -->
-<div class="step" id="step-1"><div class="num">1</div><h2>安装实验版固件</h2></div>
+<div class="step" id="step-1"><div class="num">1</div><h2>更新固件</h2></div>
 <p class="lead">打开<a href="/loko-config-tool/">Loko 配置工具</a>，用 USB-C 数据线将 Loko Air 连接到电脑。点击<b>Firmware Update</b>，然后点击<b>Loko Air</b>。</p>
 <ol class="substeps">
 <li>点击<b>Connect</b>，然后在弹出的窗口中选择 Loko Air 的端口。</li>
-<li>在<b>Flash</b>中选择<b>Experimental (v2.1.14) – Meshtastic connectivity</b>，然后点击<b>Flash Firmware</b>。</li>
+<li>在<b>Flash</b>中保持选中<b>Latest (v2.2.1)</b>，然后点击<b>Flash Firmware</b>。</li>
 <li>等待进度条达到 100%，并且工具显示<b>Flash complete</b>。在此之前不要拔下 Loko Air。</li>
 <li>拔下 Loko Air 再重新插上，使其重启。</li>
 </ol>
 <figure>
 <div class="shot">
 <picture>
-<source srcset="/images/meshtastic/config-tool-flash-experimental.webp" type="image/webp"/>
-<img alt="Firmware Update tab of the Loko Configuration Tool with Experimental v2.1.14, Meshtastic connectivity, selected" height="474" loading="lazy" src="/images/meshtastic/config-tool-flash-experimental.png" width="2060"/>
+<source srcset="/images/meshtastic/config-tool-flash-latest.webp" type="image/webp"/>
+<img alt="Firmware Update tab of the Loko Configuration Tool with Latest (v2.2.1) selected" height="474" loading="lazy" src="/images/meshtastic/config-tool-flash-latest.png" width="2060"/>
 </picture>
 </div>
-<figcaption>Firmware Update → Loko Air：选择 Experimental (v2.1.14)，然后点击 Flash Firmware</figcaption>
+<figcaption>Firmware Update → Loko Air：保持选中 Latest (v2.2.1)，然后点击 Flash Firmware</figcaption>
 </figure>
 <div class="note">
 <span class="ic">💾</span>
-<div class="bd"><b>设置会保留。</b>追踪器 ID、频率和 P2P 密钥会保留到实验版固件中。如需恢复，请用同样的方法刷写<b>Latest (v2.1.11)</b>。恢复后，Loko Air 的设置会重置为默认值。</div>
+<div class="bd"><b>设置会保留。</b>从旧版固件更新时，追踪器 ID、频率和 P2P 密钥都会保留。</div>
 </div>
 <!-- ============================ STEP 2 ============================ -->
 <div class="step" id="step-2"><div class="num">2</div><h2>设置你的 Meshtastic 节点</h2></div>
@@ -672,7 +672,7 @@
 <div class="checklist">
 <h3>没有出现？请检查以下各项</h3>
 <ul>
-<li><span class="box">☐</span><div>Loko Air 运行实验版固件<b>v2.1.14</b>和<b>Transmit Mode</b>为<b>Meshtastic</b></div></li>
+<li><span class="box">☐</span><div>Loko Air 运行<b>v2.2.1</b>或更高版本固件，且<b>Transmit Mode</b>为<b>Meshtastic</b></div></li>
 <li><span class="box">☐</span><div>相同的<b>地区</b>和<b>预设</b>在节点和 Loko Air 上一致</div></li>
 <li><span class="box">☐</span><div>相同的<b>信道名称</b>，逐字一致；使用默认信道时两边都留空</div></li>
 <li><span class="box">☐</span><div>相同的<b>信道密钥</b>（两边）</div></li>

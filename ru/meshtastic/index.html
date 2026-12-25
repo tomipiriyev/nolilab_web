@@ -17,7 +17,7 @@
 <link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/fa-subset.css" rel="stylesheet"/>
-<meta content="Отправляйте GPS-координаты Loko Air в сеть Meshtastic: установите экспериментальную прошивку, задайте те же регион, пресет, канал и ключ, что и на узле, и найдите трекер в приложении Meshtastic." name="description"/>
+<meta content="Отправляйте GPS-координаты Loko Air в сеть Meshtastic: обновите прошивку до v2.2.1, задайте те же регион, пресет, канал и ключ, что и на узле, и найдите трекер в приложении Meshtastic." name="description"/>
 <meta content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" name="robots"/>
 <link href="https://www.nolilab.com/ru/meshtastic/" rel="canonical"/>
 <link href="https://www.nolilab.com/meshtastic/" hreflang="en" rel="alternate"/>
@@ -29,13 +29,13 @@
 <link href="https://www.nolilab.com/meshtastic/" hreflang="x-default" rel="alternate"/>
 <meta content="article" property="og:type"/>
 <meta content="Как подключить Loko к Meshtastic | Руководство по настройке | nolilab" property="og:title"/>
-<meta content="Подключите GPS-трекер Loko Air к сети Meshtastic: экспериментальная прошивка, одинаковые настройки радио и приложение Meshtastic, за пять шагов." property="og:description"/>
+<meta content="Подключите GPS-трекер Loko Air к сети Meshtastic: прошивка v2.2.1, одинаковые настройки радио и приложение Meshtastic, за пять шагов." property="og:description"/>
 <meta content="https://www.nolilab.com/ru/meshtastic/" property="og:url"/>
 <meta content="https://www.nolilab.com/images/meshtastic/config-tool-meshtastic-tab.png" property="og:image"/>
 <meta content="nolilab" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Как подключить Loko к Meshtastic | Руководство по настройке | nolilab" name="twitter:title"/>
-<meta content="Подключите GPS-трекер Loko Air к сети Meshtastic: экспериментальная прошивка, одинаковые настройки радио и приложение Meshtastic, за пять шагов." name="twitter:description"/>
+<meta content="Подключите GPS-трекер Loko Air к сети Meshtastic: прошивка v2.2.1, одинаковые настройки радио и приложение Meshtastic, за пять шагов." name="twitter:description"/>
 <meta content="https://www.nolilab.com/images/meshtastic/config-tool-meshtastic-tab.png" name="twitter:image"/>
 <style>
     :root {
@@ -426,10 +426,10 @@
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": "Как подключить GPS-трекер Loko Air к сети Meshtastic",
-  "description": "Пошаговая инструкция по отправке координат Loko Air в Meshtastic: установите экспериментальную прошивку Loko Air, настройте узел Meshtastic в приложении Meshtastic, подключите Loko Air к Конфигуратору Loko, переключите Transmit Mode на Meshtastic с теми же регионом, пресетом, именем канала и ключом и найдите трекер в списке Nodes и на карте Meshtastic.",
+  "description": "Пошаговая инструкция по отправке координат Loko Air в Meshtastic: обновите прошивку Loko Air до v2.2.1, настройте узел Meshtastic в приложении Meshtastic, подключите Loko Air к Конфигуратору Loko, переключите Transmit Mode на Meshtastic с теми же регионом, пресетом, именем канала и ключом и найдите трекер в списке Nodes и на карте Meshtastic.",
   "url": "https://www.nolilab.com/ru/meshtastic/",
   "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
+  "dateModified": "2026-12-25",
   "totalTime": "PT15M",
   "image": "https://www.nolilab.com/images/meshtastic/config-tool-meshtastic-tab.png",
   "author": {
@@ -478,10 +478,10 @@
     {
       "@type": "HowToStep",
       "position": 1,
-      "name": "Установите экспериментальную прошивку Loko Air",
-      "text": "Откройте Конфигуратор Loko, нажмите Firmware Update, затем Loko Air. Подключите Loko Air по USB, выберите Experimental (v2.1.14), нажмите Flash Firmware и дождитесь сообщения Flash complete. Затем отключите Loko Air и подключите снова.",
+      "name": "Обновите прошивку Loko Air до v2.2.1",
+      "text": "Откройте Конфигуратор Loko, нажмите Firmware Update, затем Loko Air. Подключите Loko Air по USB, оставьте выбранным Latest (v2.2.1), нажмите Flash Firmware и дождитесь сообщения Flash complete. Затем отключите Loko Air и подключите снова.",
       "url": "https://www.nolilab.com/ru/meshtastic/#step-1",
-      "image": "https://www.nolilab.com/images/meshtastic/config-tool-flash-experimental.png"
+      "image": "https://www.nolilab.com/images/meshtastic/config-tool-flash-latest.png"
     },
     {
       "@type": "HowToStep",
@@ -548,8 +548,8 @@
 <header class="lorawan-hero">
 <div class="kicker">Loko · Руководство по настройке</div>
 <h1>Подключение Loko к Meshtastic</h1>
-<p>Loko Air может отправлять свою позицию прямо в сеть <b>Meshtastic</b> . Установите экспериментальную прошивку, задайте несколько настроек радио как на вашем узле Meshtastic, и трекер появится в приложении Meshtastic, как любой другой узел, за пять шагов.</p>
-<div class="meta">~15 мин · Экспериментальная прошивка</div>
+<p>Loko Air может отправлять свою позицию прямо в сеть <b>Meshtastic</b> . Обновите прошивку до v2.2.1, задайте несколько настроек радио как на вашем узле Meshtastic, и трекер появится в приложении Meshtastic, как любой другой узел, за пять шагов.</p>
+<div class="meta">~15 мин · Прошивка v2.2.1</div>
 </header>
 <div class="lorawan-content">
 <!-- ============================ VIDEO ============================ -->
@@ -562,10 +562,9 @@
 <!-- ============================ INTRO ============================ -->
 <p><a href="https://meshtastic.org/" rel="noopener" target="_blank">Meshtastic</a> — это открытая автономная mesh-сеть на недорогих радиомодулях LoRa. В <b>режиме Meshtastic</b>Loko Air отправляет стандартные пакеты Meshtastic с позицией и информацией об узле. Их принимает любой узел Meshtastic в зоне действия, а сеть ретранслирует их на более дальние узлы.</p>
 <p>Meshtastic — это третий <b>Transmit Mode</b>наряду с <b>P2P</b> и <b>LoRaWAN</b>, и одновременно активен только один режим. Пока Loko Air работает в режиме Meshtastic, Loko Ground и приложение Loko не получают его координаты. Вернуться к P2P можно в Конфигураторе в любой момент.</p>
-<div class="note crit">
-<span class="ic">🧪</span>
-<div class="bd"><b>Экспериментально.</b> Режим Meshtastic есть только в экспериментальной прошивке Loko Air <b>v2.1.14</b>, а не в текущем релизе. Используйте его для тестирования и
-        <a href="/ru/contact/">расскажите нам</a> , что работает, а что нет.</div>
+<div class="note">
+<span class="ic">ℹ️</span>
+<div class="bd"><b>Прошивка v2.2.1 или новее.</b> Режим Meshtastic входит в стандартную прошивку Loko Air начиная с v2.2.1. Если на вашем Loko Air уже стоит v2.2.1 или новее, пропустите шаг 1.</div>
 </div>
 <!-- ============================ REQUIREMENTS ============================ -->
 <div class="req">
@@ -583,27 +582,27 @@
         <b>Loko</b> и четырьмя символами, а его позиция — на <b>карте</b>.</div>
 </div>
 <!-- ============================ STEP 1 ============================ -->
-<div class="step" id="step-1"><div class="num">1</div><h2>Установите экспериментальную прошивку</h2></div>
+<div class="step" id="step-1"><div class="num">1</div><h2>Обновите прошивку</h2></div>
 <p class="lead">Откройте <a href="/loko-config-tool/">Конфигуратор Loko</a> и подключите Loko Air к компьютеру кабелем передачи данных USB-C. Нажмите <b>Firmware Update</b>, затем
        <b>Loko Air</b>.</p>
 <ol class="substeps">
 <li>Нажмите <b>Connect</b>, затем выберите порт Loko Air в открывшемся окне.</li>
-<li>В разделе <b>Flash</b>выберите <b>Experimental (v2.1.14) – Meshtastic connectivity</b>, затем нажмите <b>Flash Firmware</b>.</li>
+<li>В разделе <b>Flash</b> оставьте выбранным <b>Latest (v2.2.1)</b>, затем нажмите <b>Flash Firmware</b>.</li>
 <li>Дождитесь, пока индикатор выполнения дойдёт до 100% и инструмент покажет <b>Flash complete</b>. Не отключайте Loko Air до этого.</li>
 <li>Отключите Loko Air и подключите снова, чтобы перезапустить его.</li>
 </ol>
 <figure>
 <div class="shot">
 <picture>
-<source srcset="/images/meshtastic/config-tool-flash-experimental.webp" type="image/webp"/>
-<img alt="Firmware Update tab of the Loko Configuration Tool with Experimental v2.1.14, Meshtastic connectivity, selected" height="474" loading="lazy" src="/images/meshtastic/config-tool-flash-experimental.png" width="2060"/>
+<source srcset="/images/meshtastic/config-tool-flash-latest.webp" type="image/webp"/>
+<img alt="Firmware Update tab of the Loko Configuration Tool with Latest (v2.2.1) selected" height="474" loading="lazy" src="/images/meshtastic/config-tool-flash-latest.png" width="2060"/>
 </picture>
 </div>
-<figcaption>Firmware Update → Loko Air: выберите Experimental (v2.1.14), затем Flash Firmware</figcaption>
+<figcaption>Firmware Update → Loko Air: оставьте выбранным Latest (v2.2.1), затем нажмите Flash Firmware</figcaption>
 </figure>
 <div class="note">
 <span class="ic">💾</span>
-<div class="bd"><b>Настройки сохраняются.</b> ID трекера, частота и ключ P2P сохраняются в экспериментальной прошивке. Чтобы вернуться, прошейте <b>Latest (v2.1.11)</b> тем же способом. При возврате настройки Loko Air сбрасываются до заводских.</div>
+<div class="bd"><b>Настройки сохраняются.</b> ID трекера, частота и ключ P2P сохраняются при обновлении с предыдущей версии прошивки.</div>
 </div>
 <!-- ============================ STEP 2 ============================ -->
 <div class="step" id="step-2"><div class="num">2</div><h2>Настройте свой узел Meshtastic</h2></div>
@@ -680,7 +679,7 @@
 <div class="checklist">
 <h3>Не появляется? Проверьте</h3>
 <ul>
-<li><span class="box">☐</span><div>На Loko Air стоит экспериментальная прошивка <b>v2.1.14</b> и <b>Transmit Mode</b> — <b>Meshtastic</b></div></li>
+<li><span class="box">☐</span><div>На Loko Air стоит прошивка <b>v2.2.1</b> или новее и <b>Transmit Mode</b> — <b>Meshtastic</b></div></li>
 <li><span class="box">☐</span><div>Одинаковые настройки: <b>регион</b> и <b>пресет</b> на узле и на Loko Air</div></li>
 <li><span class="box">☐</span><div>Одинаковые настройки: <b>имя канала</b>, буква в букву или пустое на обоих для канала по умолчанию</div></li>
 <li><span class="box">☐</span><div>Одинаковые настройки: <b>ключ канала</b> на обоих</div></li>
