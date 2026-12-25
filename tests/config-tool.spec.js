@@ -56,8 +56,9 @@ const US_MEDIUM_FAST_LOKO_HZ = referenceMeshtasticHz(902, 928, 250, 'Loko');
 // A Loko Air on Web Serial: answers the text CLI the way Core/cmd_line/cmd_line.c
 // does (OK / ERR lines, `info` dump with tab-indented fields and CRLF), and
 // applies the settings so a `reset` + `info` reads them back.
-async function installFakeLokoAir(page, { legacy = false, state = {} } = {}) {
-  await page.addInitScript(({ legacy, state }) => {
+// `requestMode: false` is a build without CONFIG_FEATURE_WAKE_UP_REQUEST (v2.2.1).
+async function installFakeLokoAir(page, { legacy = false, requestMode = true, state = {} } = {}) {
+  await page.addInitScript(({ legacy, requestMode, state }) => {
     const encoder = new TextEncoder();
     const decoder = new TextDecoder();
     const PRESETS = ['LongFast', 'LongSlow', 'LongMod', 'LongTurbo', 'MediumSlow', 'MediumFast', 'ShortSlow', 'ShortFast', 'ShortTurbo'];
@@ -65,7 +66,7 @@ async function installFakeLokoAir(page, { legacy = false, state = {} } = {}) {
       id1: 1, id2: 2, loraFrequencyHz: 868000000, txPower: 14, p2pEncrypted: 0, extended: 0,
       wakeupPeriodS: 60, saveEvery: 1, sendEvery: 1, gnssMode: 0, lorawan: 0,
       meshtastic: 0, nodeId: '!829f9b97', meshFrequencyHz: 869525000, meshPreset: 'LongFast',
-      meshChannel: '', meshHops: 3, meshKey: 'default', region: 'EU868',
+      meshChannel: '', meshHops: 3, meshKey: 'default', region: 'EU868', request: 0,
       ...state,
     };
     const commands = [];
@@ -86,13 +87,15 @@ async function installFakeLokoAir(page, { legacy = false, state = {} } = {}) {
         `\t.tx_power = ${device.txPower}`,
         `\t.is_p2p_encrypted = ${device.p2pEncrypted}`,
         `\t.is_extended_packet = ${device.extended}`,
-        '\t.is_request_mode = 0',
+      ];
+      if (requestMode) lines.push(`\t.is_request_mode = ${device.request}`);
+      lines.push(
         `\t.auto_wakeup_period_s = ${device.wakeupPeriodS}`,
         `\t.save_trace_every_n = ${device.saveEvery}`,
         `\t.send_data_every_n = ${device.sendEvery}`,
         `\t.gnss_mode = ${device.gnssMode}`,
         `\t.is_lorawan_mode = ${device.lorawan}`,
-      ];
+      );
       if (!legacy) {
         lines.push(
           `\t.is_meshtastic_mode = ${device.meshtastic}`,
@@ -131,6 +134,8 @@ async function installFakeLokoAir(page, { legacy = false, state = {} } = {}) {
       if (lower === 'reset') { return true; }
       if (lower.startsWith('set tx ')) { device.txPower = Number(value('set tx ')); return true; }
       if (lower.startsWith('set gnss mode ')) { device.gnssMode = Number(value('set gnss mode ')); return true; }
+      if (lower.startsWith('wakeup period ')) { device.wakeupPeriodS = Number(value('wakeup period ')); return true; }
+      if (requestMode && lower.startsWith('request mode ')) { device.request = Number(value('request mode ')) ? 1 : 0; return true; }
       if (lower.startsWith('enable lorawan mode ')) {
         device.lorawan = Number(value('enable lorawan mode '));
         if (device.lorawan) device.meshtastic = 0;
@@ -205,7 +210,7 @@ async function installFakeLokoAir(page, { legacy = false, state = {} } = {}) {
         removeEventListener() {},
       },
     });
-  }, { legacy, state });
+  }, { legacy, requestMode, state });
 }
 
 async function connect(page) {
@@ -437,6 +442,65 @@ test('Meshtastic mode is shown by default and hidden on firmware without it', as
   expect(await savedCommands(page)).toEqual(['set gnss mode 2', 'reset']);
 });
 
+// ── On-Demand mode ───────────────────────────────────────────────────────────
+
+test('On-Demand mode turns request mode on and off through info', async ({ page }) => {
+  await installFakeLokoAir(page);
+  await page.goto('/loko-config-tool/?map3d=0');
+  const onDemand = page.getByRole('radio', { name: 'On-Demand' });
+  await expect(onDemand).toBeHidden();
+  await connect(page);
+
+  await expect(onDemand).toBeVisible();
+  await expect(page.getByRole('radio', { name: 'P2P' })).toBeChecked();
+  await expect(page.locator('#onDemandNote')).toBeHidden();
+
+  await onDemand.check();
+  await expect(page.getByRole('tab', { name: 'P2P Mode' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#onDemandNote')).toBeVisible();
+  await page.getByRole('tab', { name: 'P2P Mode' }).click();
+  await expect(onDemand).toBeChecked();
+
+  await page.locator('#saveButton').click();
+  expect(await savedCommands(page)).toEqual(['request mode 1', 'reset']);
+  await expect(onDemand).toBeChecked();
+  expect(await page.evaluate(() => window.__fakeLokoAir.device.request)).toBe(1);
+
+  await page.locator('#saveButton').click();
+  await expect(page.locator('#saveStatus')).toHaveText('No changes detected. Nothing to save.');
+
+  await page.getByRole('radio', { name: 'Meshtastic' }).check();
+  await page.locator('#saveButton').click();
+  const commands = await savedCommands(page);
+  expect(commands).toContain('enable meshtastic mode 1');
+  expect(commands.slice(-2)).toEqual(['request mode 0', 'reset']);
+  expect(await page.evaluate(() => window.__fakeLokoAir.device.request)).toBe(0);
+});
+
+test('On-Demand mode refuses a wake-up period of 5 s or less', async ({ page }) => {
+  await installFakeLokoAir(page, { state: { wakeupPeriodS: 5 } });
+  await page.goto('/loko-config-tool/?map3d=0');
+  await connect(page);
+
+  await page.getByRole('radio', { name: 'On-Demand' }).check();
+  await page.locator('#saveButton').click();
+  await expect(page.locator('#saveStatus')).toHaveText(/On-Demand needs a wake-up period over 5 seconds/);
+  expect(await page.evaluate(() => window.__fakeLokoAir.commands)).toEqual(['info']);
+});
+
+test('On-Demand mode stays hidden on firmware without request mode', async ({ page }) => {
+  await installFakeLokoAir(page, { requestMode: false });
+  await page.goto('/loko-config-tool/?map3d=0');
+  await connect(page);
+
+  await expect(page.getByRole('radio', { name: 'Meshtastic' })).toBeVisible();
+  await expect(page.getByRole('radio', { name: 'On-Demand' })).toBeHidden();
+
+  await page.locator('#gnssMode').selectOption('2');
+  await page.locator('#saveButton').click();
+  expect(await savedCommands(page)).toEqual(['set gnss mode 2', 'reset']);
+});
+
 // ── Air firmware sources ─────────────────────────────────────────────────────
 
 test('Air firmware: Latest downloads the v2.2.1 app image', async ({ page }) => {
@@ -447,7 +511,6 @@ test('Air firmware: Latest downloads the v2.2.1 app image', async ({ page }) => 
   const badge = page.locator('#fw-version-badge');
   await expect(badge).toHaveText('v2.2.1 available');
   await expect(page.getByRole('radio', { name: 'Latest (v2.2.1)' })).toBeChecked();
-  await expect(page.locator('#fw-source-experimental')).toHaveCount(0);
   await expect(page.locator('#airFwChangelog')).toContainText("What's new in v2.2.1");
 
   const requested = [];
@@ -487,4 +550,67 @@ test('Air firmware: Latest downloads the v2.2.1 app image', async ({ page }) => 
   expect(latest.version).toBe('2.2.1');
   // The bootloader's "no CRC" marker, as in the public release hex.
   expect(latest.crcMarker).toBe(0x12345678);
+});
+
+test('Air firmware: Experimental downloads the v2.2.6 app image with request mode', async ({ page }) => {
+  await page.goto('/loko-config-tool/?map3d=0');
+  await page.getByRole('tab', { name: 'Firmware Update' }).click();
+  await expect(page.locator('#fw-log-container')).toContainText('Ready');
+
+  await page.locator('#fw-source-experimental').check();
+  const badge = page.locator('#fw-version-badge');
+  await expect(badge).toHaveText('v2.2.6 experimental');
+  await expect(badge).toHaveClass(/is-experimental/);
+
+  const requested = [];
+  page.on('request', (request) => {
+    const { pathname } = new URL(request.url());
+    if (pathname.startsWith('/air_firmware/')) requested.push(pathname);
+  });
+
+  const image = await page.evaluate(async () => {
+    const updater = new window.FirmwareUpdater();
+    updater.cacheElements();
+    await updater.fetchFirmware();
+    const data = updater.firmwareData;
+    const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+    const word = (offset) => view.getUint32(offset, true);
+    return {
+      base: updater.firmwareBaseAddress,
+      stack: word(0),
+      signature: word(0x200),
+      version: `${word(0x204)}.${word(0x208)}.${word(0x210)}`,
+      hasRequestMode: new TextDecoder('latin1').decode(data).includes('request mode'),
+    };
+  });
+
+  expect(requested).toEqual(['/air_firmware/loko_v2.2.6-experimental.hex']);
+  expect(image.base).toBe(0x08008000);
+  expect(image.stack).toBe(0x20010000);
+  expect(image.signature).toBe(0x10C0A100);
+  expect(image.version).toBe('2.2.6');
+  expect(image.hasRequestMode).toBe(true);
+
+  await page.locator('#fw-source-bundled').check();
+  await expect(badge).toHaveText('v2.2.1 available');
+  await expect(badge).not.toHaveClass(/is-experimental/);
+});
+
+test('Ground firmware: Experimental downloads v1.8.0 with the wakeup command', async ({ page }) => {
+  await page.goto('/loko-config-tool/?map3d=0');
+  await page.getByRole('tab', { name: 'Firmware Update' }).click();
+  await page.locator('[data-main-panel="firmware-updater"] .device-tab[data-device-tab="fw-ground"]').click();
+
+  const badge = page.locator('#groundFwBadge');
+  await expect(badge).toHaveText('v1.0.0 bundled');
+  await page.locator('#groundFwExperimental').check();
+  await expect(badge).toHaveText('v1.8.0 experimental');
+  await expect(badge).toHaveClass(/is-experimental/);
+
+  const bin = await page.evaluate(async () => {
+    const response = await fetch('/firmware/loko_ground_v1.8.0-experimental.bin');
+    const text = new TextDecoder('latin1').decode(await response.arrayBuffer());
+    return { ok: response.ok, wakeup: text.includes("wakeup - call sleeping trackers"), version: text.includes('1.8.0') };
+  });
+  expect(bin).toEqual({ ok: true, wakeup: true, version: true });
 });

@@ -36,6 +36,8 @@ const devicePanels = [...document.querySelectorAll(".device-panel")];
 const radioModeInputs = [...document.querySelectorAll("input[name=\"radioMode\"]")];
 const meshtasticModeOption = document.getElementById("meshtasticModeOption");
 const meshtasticTab = document.querySelector(".settings-card .tab[data-tab=\"meshtastic\"]");
+const onDemandModeOption = document.getElementById("onDemandModeOption");
+const onDemandNote = document.getElementById("onDemandNote");
 const meshRegionSelect = document.getElementById("meshRegion");
 const meshPresetSelect = document.getElementById("meshPreset");
 const meshFrequencyOutput = document.getElementById("meshFrequency");
@@ -174,6 +176,7 @@ const NUMERIC_CONFIG_FIELDS = [
     "send_data_every_n",
     "is_lorawan_mode",
     "is_meshtastic_mode",
+    "is_request_mode",
     "meshtastic_frequency_hz",
     "meshtastic_hop_limit",
     "is_p2p_encrypted",
@@ -878,6 +881,34 @@ function getMeshtasticSaveProblem() {
     return null;
 }
 
+// ── On-Demand mode ───────────────────────────────────────────────────────────
+// The firmware calls it "request mode": P2P with the radio listening while the
+// MCU sleeps, woken only by a `wakeup` call from the Loko Ground. Only builds
+// with CONFIG_FEATURE_WAKE_UP_REQUEST print `.is_request_mode` in `info`.
+
+// At 5 s or less the firmware switches to online tracking and never sleeps.
+const ONLINE_TRACKING_MAX_WAKE_UP_PERIOD_S = 5;
+
+function isOnDemandSupported() {
+    return deviceConfig.is_request_mode !== null && deviceConfig.is_request_mode !== undefined;
+}
+
+function syncOnDemandSupportUi() {
+    const supported = isOnDemandSupported();
+    onDemandModeOption.hidden = !supported;
+
+    if (!supported && getRadioMode() === "ondemand") {
+        setRadioMode("p2p");
+    }
+}
+
+function getOnDemandSaveProblem() {
+    if (getWakeUpPeriodSeconds() <= ONLINE_TRACKING_MAX_WAKE_UP_PERIOD_S) {
+        return "On-Demand needs a wake-up period over 5 seconds. At 5 seconds or less the tracker tracks all the time and never sleeps.";
+    }
+    return null;
+}
+
 function populateMeshtasticSelects() {
     meshRegionSelect.replaceChildren(...MESHTASTIC_REGIONS.map((region) =>
         new Option(`${region.code} (${region.freqStart}–${region.freqEnd} MHz)`, region.code)));
@@ -899,6 +930,7 @@ function createEmptyDeviceConfig() {
         send_data_every_n: null,
         is_lorawan_mode: null,
         is_meshtastic_mode: null,
+        is_request_mode: null,
         meshtastic_node_id: null,
         meshtastic_frequency_hz: null,
         meshtastic_preset: null,
@@ -2439,8 +2471,14 @@ function parseDeviceConfig(buffer) {
         applyMeshtasticConfigToControls();
     }
 
+    if (isOnDemandSupported()) {
+        syncOnDemandSupportUi();
+    }
+
     if (deviceConfig.is_lorawan_mode !== null || isMeshtasticSupported()) {
-        setRadioMode(deviceConfig.is_meshtastic_mode ? "meshtastic" : deviceConfig.is_lorawan_mode ? "lorawan" : "p2p");
+        setRadioMode(deviceConfig.is_meshtastic_mode ? "meshtastic"
+            : deviceConfig.is_lorawan_mode ? "lorawan"
+                : deviceConfig.is_request_mode ? "ondemand" : "p2p");
     }
 }
 
@@ -2534,7 +2572,12 @@ function initFirmwareUpdater() {
     }
 }
 
-// P2P, LoRaWAN and Meshtastic are exclusive radio modes on the Air.
+// P2P, On-Demand, LoRaWAN and Meshtastic are exclusive radio modes on the Air.
+// On-Demand is P2P with request mode on, so it shares the P2P tab.
+function getRadioModeTab(mode = getRadioMode()) {
+    return mode === "ondemand" ? "p2p" : mode;
+}
+
 function getRadioMode() {
     const checked = radioModeInputs.find((input) => input.checked);
     return checked ? checked.value : "p2p";
@@ -2548,7 +2591,7 @@ function setRadioMode(mode) {
 }
 
 function syncModeTabsAvailability() {
-    const mode = getRadioMode();
+    const mode = getRadioModeTab();
     const connected = Boolean(connectedPort);
 
     configTabs.forEach((tab) => {
@@ -2562,7 +2605,8 @@ function syncModeTabsAvailability() {
 
 function syncRadioModeUi() {
     syncModeTabsAvailability();
-    activateTab(getRadioMode());
+    activateTab(getRadioModeTab());
+    onDemandNote.hidden = getRadioMode() !== "ondemand";
 }
 
 function setConnectionState(connected, hint) {
@@ -2692,6 +2736,7 @@ function buildSaveCommands() {
     const radioMode = getRadioMode();
     const lorawanMode = Number(radioMode === "lorawan");
     const meshtasticMode = Number(radioMode === "meshtastic");
+    const requestMode = Number(radioMode === "ondemand");
 
     const commands = [];
     const updatedConfigFields = {};
@@ -2845,6 +2890,12 @@ function buildSaveCommands() {
             commands.push(`enable meshtastic mode ${meshtasticMode}`);
             updatedConfigFields.is_meshtastic_mode = meshtasticMode;
         }
+    }
+
+    // Firmware built without request mode answers `ERR Unknown command`.
+    if (isOnDemandSupported() && differsFromConfig("is_request_mode", requestMode)) {
+        commands.push(`request mode ${requestMode}`);
+        updatedConfigFields.is_request_mode = requestMode;
     }
 
     if (commands.length === 0) {
@@ -3082,6 +3133,7 @@ async function requestDeviceInfo({ timeoutMs = DEVICE_INFO_TIMEOUT_MS, alertOnTi
             // proof of firmware without Meshtastic mode.
             syncMeshtasticSupportUi();
             syncMeshtasticUi();
+            syncOnDemandSupportUi();
             setConnectionState(true, statusText);
             return true;
         }
@@ -3513,7 +3565,7 @@ deviceTabs.forEach((tab) => {
 
 configTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
-        if (tab.disabled) {
+        if (tab.disabled || tab.dataset.tab === getRadioModeTab()) {
             return;
         }
 
@@ -3557,6 +3609,14 @@ saveButton.addEventListener("click", async () => {
     if (getSleepWindowValue() === null) {
         saveStatus.textContent = "Sleep window needs a valid start and end time (HH:MM UTC), and they must differ.";
         return;
+    }
+
+    if (getRadioMode() === "ondemand") {
+        const onDemandProblem = getOnDemandSaveProblem();
+        if (onDemandProblem) {
+            saveStatus.textContent = onDemandProblem;
+            return;
+        }
     }
 
     if (getRadioMode() === "meshtastic") {

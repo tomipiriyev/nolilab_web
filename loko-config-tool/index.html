@@ -463,7 +463,10 @@
   .fw-flash-btn-green:hover:not(:disabled) { background: #15803d !important; border-color: #15803d !important; }
   .fw-flash-btn-green:disabled { background: #16a34a !important; border-color: #16a34a !important; opacity: 0.45 !important; }
   .fw-version-badge { font-size: 0.72rem; font-weight: 500; background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 20px; }
+  .fw-version-badge.is-experimental { background: #fee2e2; color: #991b1b; }
   .fw-source-options { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .fw-experimental-label { color: #dc2626; font-weight: 700; }
+  .fw-experimental-note { color: #dc2626; font-size: 0.85em; }
 </style>
 <script defer="" src="/js/layout.js?v=20261207"></script>
 
@@ -608,6 +611,7 @@
 <label class="mode-option"><input checked="" name="radioMode" type="radio" value="p2p"/><span>P2P</span></label>
 <label class="mode-option"><input name="radioMode" type="radio" value="lorawan"/><span>LoRaWAN</span></label>
 <label class="mode-option" id="meshtasticModeOption"><input name="radioMode" type="radio" value="meshtastic"/><span>Meshtastic</span></label>
+<label class="mode-option" hidden="" id="onDemandModeOption"><input name="radioMode" type="radio" value="ondemand"/><span>On-Demand</span></label>
 </div>
 </div>
 </section>
@@ -618,6 +622,7 @@
 <button aria-selected="false" class="tab" data-tab="meshtastic" role="tab" type="button">Meshtastic Mode</button>
 </div>
 <div class="panel is-active" data-panel="p2p">
+<p class="field-copy" hidden="" id="onDemandNote"><strong>On-Demand:</strong> the tracker sleeps with its radio listening and stays silent until your Loko Ground calls its ID1 with the <code>wakeup</code> command. It then gets a GPS fix, sends its position once and goes back to sleep. Right after it is switched on, it sends one position by itself. It uses the P2P settings below, so the frequency and encryption key must match the Loko Ground. Give each tracker its own ID1 to call it alone.</p>
 <div class="field">
 <div class="field-head">
 <label for="frequencyRange">Frequency</label>
@@ -915,6 +920,7 @@
 <div class="field" style="margin-top:4px; margin-bottom:10px;">
 <div class="fw-source-options">
 <label class="fw-source-label"><input checked="" id="fw-source-bundled" name="airFwSource" type="radio"/> Latest (v2.2.1)</label>
+<label class="fw-source-label"><input id="fw-source-experimental" name="airFwSource" type="radio"/> <span class="fw-experimental-label">Experimental (v2.2.6)</span> <span class="fw-experimental-note">– On-Demand mode</span></label>
 <label class="fw-source-label"><input id="fw-source-custom" name="airFwSource" type="radio"/> Custom .bin</label>
 </div>
 <input accept=".bin,.hex" id="fw-custom-file" style="display:none; margin-top:8px;" type="file"/>
@@ -966,6 +972,7 @@
 </div>
 <div class="field" style="margin-top:10px;">
 <label class="fw-source-label"><input checked="" id="groundFwBundled" name="groundFwSource" type="radio"/> Latest (bundled)</label>
+<label class="fw-source-label" style="margin-left:14px;"><input id="groundFwExperimental" name="groundFwSource" type="radio"/> <span class="fw-experimental-label">Experimental (v1.8.0)</span> <span class="fw-experimental-note">– <code>wakeup</code> calls for On-Demand trackers</span></label>
 <label class="fw-source-label" style="margin-left:14px;"><input id="groundFwCustom" name="groundFwSource" type="radio"/> Custom .bin</label>
 <input accept=".bin" id="groundFwFile" style="display:none; margin-top:8px;" type="file"/>
 </div>
@@ -1051,7 +1058,7 @@
 </main>
 <div id="site-footer"><nav class="nav-fallback" aria-label="Site links" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0"><ul><li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/accessories/">Accessories</a></li><li><a href="/airtag-alternative-for-dogs/">AirTag Dog Alternative</a></li><li><a href="/airtag-vs-lora/">AirTag vs LoRa</a></li><li><a href="/battery-life/">Battery Life</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/how-offline-gps-tracking-works/">How Offline Tracking Works</a></li><li><a href="/blog/lora-gps-tracker-for-dogs/">GPS for Dogs</a></li><li><a href="/chirpstack/">ChirpStack</a></li><li><a href="/contact/">Contact</a></li><li><a href="/dog-gps-tracker-no-subscription/">Dog GPS No Fee</a></li><li><a href="/drone-recovery-gps-tracker/">Drone Recovery GPS</a></li><li><a href="/farms/">Farm GPS</a></li><li><a href="/garmin-inreach-alternative/">inReach Alternative</a></li><li><a href="/gps-tracker-no-sim-card/">No SIM GPS</a></li><li><a href="/gps-tracker-without-internet/">No Internet GPS</a></li><li><a href="/gps/">GPS & LoRa</a></li><li><a href="/hiking-gps-tracker-no-cell-service/">No Cell Hiking GPS</a></li><li><a href="/hiking/">Hiking GPS</a></li><li><a href="/how-gps-works/">How GPS Works</a></li><li><a href="/hunting-dogs/">Hunting Dogs</a></li><li><a href="/livestock-gps-tracker/">Livestock GPS</a></li><li><a href="/lora-gps-tracker/">LoRa GPS</a></li><li><a href="/lora-vs-cellular-gps-tracker/">LoRa vs Cellular</a></li><li><a href="/lorawan/">LoRaWAN</a></li><li><a href="/meshtastic/">Meshtastic</a></li><li><a href="/no-monthly-fee/">No Monthly Fee</a></li><li><a href="/open-source/">Open Source</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/search-rescue/">Search & Rescue</a></li><li><a href="/setup-guides/">Setup</a></li><li><a href="/smallest-gps-tracker/">Smallest Tracker</a></li><li><a href="/software/">Software</a></li><li><a href="/specifications/">Specs</a></li><li><a href="/tractive-alternative/">Tractive Alternative</a></li><li><a href="/uk/">GPS Tracker UK</a></li><li><a href="/uk/farms/">UK Farm GPS</a></li><li><a href="/uk/hunting-dogs/">UK Hunting Dog GPS</a></li><li><a href="/usa/">GPS Tracker USA</a></li><li><a href="/wildlife-gps-tracker/">Wildlife GPS</a></li></ul><ul><li><a href="/es/">Spanish</a></li><li><a href="/fr/">French</a></li><li><a href="/ja/">Japanese</a></li><li><a href="/ru/">Russian</a></li><li><a href="/zh/">Chinese (Simplified)</a></li><li><a href="/">English</a></li></ul></nav></div>
 <script src="/js/leaflet-1.9.4.min.js"></script>
-<script src="app.js?v=20261109a"></script>
+<script src="app.js?v=20261225"></script>
 <script>
   // Hide compat banner in supported browsers
   if ('serial' in navigator) {
@@ -1070,9 +1077,11 @@ const _STM32_FLASH_BASE = 0x08008000;
 const _STM32_FLASH_PAGE_SIZE = 2048;
 const _STM32_SRAM_BASE = 0x20000000;
 const _STM32_SRAM_END = 0x30000000;
-// Air firmware the Flash panel downloads: the current public release.
+// Air firmware the Flash panel can download. Experimental is v2.2.6, a build
+// with request mode (On-Demand), offered beside the current release.
 const _AIR_FIRMWARE_SOURCES = {
-  bundled: { url: '/air_firmware/loko_v2.2.1.hex', filename: 'loko_v2.2.1.hex', badge: 'v2.2.1 available' },
+  bundled: { url: '/air_firmware/loko_v2.2.1.hex', filename: 'loko_v2.2.1.hex', badge: 'v2.2.1 available', experimental: false },
+  experimental: { url: '/air_firmware/loko_v2.2.6-experimental.hex', filename: 'loko_v2.2.6-experimental.hex', badge: 'v2.2.6 experimental', experimental: true },
 };
 
 async function _parseHexFile(content) {
@@ -1185,6 +1194,7 @@ class FirmwareUpdater {
       verificationBadge: document.getElementById('fw-verification-badge'),
       logContainer: document.getElementById('fw-log-container'),
       sourceBundled: document.getElementById('fw-source-bundled'),
+      sourceExperimental: document.getElementById('fw-source-experimental'),
       sourceCustom: document.getElementById('fw-source-custom'),
       customFile: document.getElementById('fw-custom-file'),
       versionBadge: document.getElementById('fw-version-badge'),
@@ -1204,16 +1214,17 @@ class FirmwareUpdater {
     if (this.elements.sourceCustom) {
       this.elements.sourceCustom.addEventListener('change', () => {
         this.elements.customFile.style.display = 'block';
-        this.setVersionBadge('custom .bin');
+        this.setVersionBadge('custom .bin', false);
       });
       const useDownloadedFirmware = () => {
         this.elements.customFile.style.display = 'none';
         this.elements.customFile.value = '';
         this.firmwareData = null;
         const source = this.selectedFirmwareSource();
-        this.setVersionBadge(source.badge);
+        this.setVersionBadge(source.badge, source.experimental);
       };
       this.elements.sourceBundled.addEventListener('change', useDownloadedFirmware);
+      if (this.elements.sourceExperimental) this.elements.sourceExperimental.addEventListener('change', useDownloadedFirmware);
       this.elements.customFile.addEventListener('change', this.handleFileSelect);
     }
     this.updateUI();
@@ -1341,12 +1352,15 @@ class FirmwareUpdater {
   }
 
   selectedFirmwareSource() {
-    return _AIR_FIRMWARE_SOURCES.bundled;
+    return this.elements.sourceExperimental && this.elements.sourceExperimental.checked
+      ? _AIR_FIRMWARE_SOURCES.experimental
+      : _AIR_FIRMWARE_SOURCES.bundled;
   }
 
-  setVersionBadge(text) {
+  setVersionBadge(text, experimental) {
     if (!this.elements.versionBadge) return;
     this.elements.versionBadge.textContent = text;
+    this.elements.versionBadge.classList.toggle('is-experimental', Boolean(experimental));
   }
 
   downloadLatestFirmware() {
@@ -1669,6 +1683,8 @@ window.FirmwareUpdater = FirmwareUpdater;
 import { ESPLoader, Transport } from "/js/esptool-bundle.js";
 
 const FW_URL = "/firmware/loko_ground_merged.bin";
+// v1.8.0 adds the `wakeup [ID1]` console command that calls On-Demand trackers.
+const FW_EXPERIMENTAL_URL = "/firmware/loko_ground_v1.8.0-experimental.bin";
 const FLASH_ADDRESS = 0x0; // merged image: bootloader + partition table + app
 
 const flashBtn = document.getElementById("groundFlashButton");
@@ -1676,13 +1692,19 @@ const fwLog = document.getElementById("groundFwLog");
 const fwFile = document.getElementById("groundFwFile");
 const fwBundled = document.getElementById("groundFwBundled");
 const fwCustom = document.getElementById("groundFwCustom");
+const fwExperimental = document.getElementById("groundFwExperimental");
+const fwBadge = document.getElementById("groundFwBadge");
 const progressWrap = document.getElementById("groundFwProgressWrap");
 const progressBar = document.getElementById("groundFwBar");
 const progressPct = document.getElementById("groundFwPct");
 const progressPhase = document.getElementById("groundFwPhase");
 
-fwCustom.addEventListener("change", () => { fwFile.style.display = fwCustom.checked ? "block" : "none"; });
-fwBundled.addEventListener("change", () => { if (fwBundled.checked) fwFile.style.display = "none"; });
+function syncGroundFwSource() {
+    fwFile.style.display = fwCustom.checked ? "block" : "none";
+    fwBadge.textContent = fwExperimental.checked ? "v1.8.0 experimental" : fwCustom.checked ? "custom .bin" : "v1.0.0 bundled";
+    fwBadge.classList.toggle("is-experimental", fwExperimental.checked);
+}
+[fwBundled, fwExperimental, fwCustom].forEach((input) => input.addEventListener("change", syncGroundFwSource));
 
 function fwPrint(line) {
     const div = document.createElement("div");
@@ -1711,8 +1733,9 @@ async function loadFirmwareBinaryString() {
         fwPrint("Reading " + fwFile.files[0].name + "...");
         buffer = await fwFile.files[0].arrayBuffer();
     } else {
-        fwPrint("Downloading bundled firmware...");
-        const resp = await fetch(FW_URL, { cache: "no-store" });
+        const url = fwExperimental.checked ? FW_EXPERIMENTAL_URL : FW_URL;
+        fwPrint(fwExperimental.checked ? "Downloading experimental firmware v1.8.0..." : "Downloading bundled firmware...");
+        const resp = await fetch(url, { cache: "no-store" });
         if (!resp.ok) throw new Error("Could not load bundled firmware (HTTP " + resp.status + ").");
         buffer = await resp.arrayBuffer();
     }
