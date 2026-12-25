@@ -7,8 +7,8 @@
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=5" name="viewport"/>
 <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/favicon.ico" rel="icon" sizes="any"/>
-<title>ドローン回収用GPSトラッカー：墜落後にドローンを探す</title>
-<meta content="バッテリーが外れたりリンクが切れたりしたときに紛失したドローンを回収する多層的な方法と、独立バッテリーのLoRaトラッカーをバックアップとして設定する方法。" name="description"/>
+<title>ドローン回収用GPSトラッカー：墜落後にドローンを見つける</title>
+<meta content="バッテリーが外れたりリンクが切れたりしたときに、紛失したドローンを回収するための重ねがけの方法と、自前のバッテリーを持つLoRaトラッカーをバックアップとして設定する方法。" name="description"/>
 <meta content="drone recovery gps tracker, drone gps tracker, fpv drone tracker, lost drone tracker" name="keywords"/>
 <meta content="nolilab" name="author"/>
 <meta content="index, follow, max-snippet:-1, max-image-preview:large" name="robots"/>
@@ -22,57 +22,19 @@
 <link href="https://www.nolilab.com/zh/drone-recovery-gps-tracker/" hreflang="zh" rel="alternate"/>
 <link href="https://www.nolilab.com/drone-recovery-gps-tracker/" hreflang="x-default" rel="alternate"/>
 <meta content="article" property="og:type"/>
-<meta content="ドローン回収用GPSトラッカー：墜落後にドローンを探す" property="og:title"/>
-<meta content="バッテリーが外れたりリンクが切れたりしたときに紛失したドローンを回収する多層的な方法と、独立バッテリーのLoRaトラッカーをバックアップとして設定する方法。" property="og:description"/>
+<meta content="ドローン回収用GPSトラッカー：墜落後にドローンを見つける" property="og:title"/>
+<meta content="バッテリーが外れたりリンクが切れたりしたときに、紛失したドローンを回収するための重ねがけの方法と、自前のバッテリーを持つLoRaトラッカーをバックアップとして設定する方法。" property="og:description"/>
 <meta content="https://www.nolilab.com/ja/drone-recovery-gps-tracker/" property="og:url"/>
 <meta content="https://www.nolilab.com/images/optimized/loko-gps-tracker-red-transparent.png" property="og:image"/>
 <meta content="nolilab" property="og:site_name"/>
 <meta content="ja_JP" property="og:locale"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="ドローン回収用GPSトラッカー：墜落後にドローンを探す" name="twitter:title"/>
-<meta content="バッテリーが外れたりリンクが切れたりしたときに紛失したドローンを回収する多層的な方法と、独立バッテリーのLoRaトラッカーをバックアップとして設定する方法。" name="twitter:description"/>
+<meta content="ドローン回収用GPSトラッカー：墜落後にドローンを見つける" name="twitter:title"/>
+<meta content="バッテリーが外れたりリンクが切れたりしたときに、紛失したドローンを回収するための重ねがけの方法と、自前のバッテリーを持つLoRaトラッカーをバックアップとして設定する方法。" name="twitter:description"/>
 <meta content="https://www.nolilab.com/images/optimized/loko-gps-tracker-red-transparent.png" name="twitter:image"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "ドローンのバッテリーが外れてもLokoは動き続けますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "はい。Loko Airは独自のバッテリーと無線を備えているため、受信機の範囲内にある限り位置を送り続けます。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Lokoはフライトコントローラーのテレメトリーの代わりになりますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "いいえ。独立したバックアップとして使ってください。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "ドローン用トラッカーに携帯電波は必要ですか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Lokoには不要です。LoRa無線で受信機へ位置を送ります。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Lokoでドローンはどのくらい重くなりますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "トラッカーは14 gで、これにマウントが加わります。"
-      }
-    }
-  ]
-}</script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -164,21 +126,25 @@
 <section class="page-hero">
 <div class="container">
 <h1>ドローン回収用GPSトラッカー</h1>
-<p class="subtitle">バッテリーが外れた、リンクが切れた、背の高い草むらに着陸した場合にドローンを見つける方法。</p>
-<p>墜落すると、映像、テレメトリー、ブザーなど、フライトバッテリーで動く回収手段がすべて失われることがよくあります。バッテリーが外れると、ドローンは沈黙します。対策は層を重ねることで、少なくとも1つは独自の電源を持たせます。</p>
+<p class="subtitle">バッテリーが外れたとき、リンクが切れたとき、または草むらに落ちたときにドローンを見つける方法。</p>
+<p>墜落すると、映像、テレメトリー、ブザーなど、フライトバッテリーで動く回収手段がすべて使えなくなることがよくあります。バッテリーが外れると、ドローンは沈黙します。対策は手段を重ねることで、そのうち少なくとも1つは独自の電源を持つものにします。</p>
+<p class="subtitle" style="font-size:0.875rem;">2026年12月7日更新。</p>
 </div>
 </section>
 <section class="content-block">
 <div class="container">
-<h2>多層的な回収方法</h2>
+<h2>重ねがけの回収方法</h2>
 <div style="overflow-x:auto;">
 <table class="compare-table">
-<thead><tr><th>方法</th><th>長所</th><th>使えない場合</th></tr></thead>
+<thead><tr><th>方法</th><th>強み</th><th>機能しない状況</th></tr></thead>
 <tbody>
-<tr><td>最後の映像フレームまたはOSD位置</td><td>すぐに得られる手がかり</td><td>その後ドローンが流された、または転がった場合</td></tr>
-<tr><td>フライトコントローラーのGPSテレメトリー</td><td>リンクが保たれていれば正確</td><td>リンクまたはフライトバッテリーが失われた場合</td></tr>
-<tr><td>独立バッテリー付きブザー</td><td>近距離で有効</td><td>風、木、背の高い草</td></tr>
-<tr><td>独立型LoRa GPSトラッカー（Loko）</td><td>独自のバッテリーと無線</td><td>受信機が範囲外の場合</td></tr>
+<tr><td>最後の映像フレームまたはOSDの位置</td><td>すぐに手がかりになる</td><td>墜落後にドローンが流されたり転がったりした</td></tr>
+<tr><td>フライトコントローラーのGPSテレメトリー</td><td>リンクが維持されていれば正確</td><td>リンクまたはフライトバッテリーが失われる</td></tr>
+<tr><td>独自バッテリー付きブザー</td><td>近距離で有効</td><td>風、木、または草むら</td></tr>
+<tr><td>フライトコントローラーのリターン・トゥ・ホーム／GPS Rescue</td><td>信号喪失時にドローンを戻せる</td><td>墜落でフライトバッテリー、GPS測位、または機体が失われる</td></tr>
+<tr><td>Bluetoothタグ（AirTagなど）</td><td>軽量、契約不要</td><td>タグのネットワークに属するスマートフォンが近くを通らない（人里離れた野原など）</td></tr>
+<tr><td>携帯回線式GPSトラッカー</td><td>電波の届く場所ならどこからでも位置を取得</td><td>落下地点に携帯電波がない、契約が必要</td></tr>
+<tr><td>独立したLoRa GPSトラッカー（Loko）</td><td>独自のバッテリーと無線、契約不要</td><td>受信機が範囲外にある</td></tr>
 </tbody>
 </table>
 </div>
@@ -186,13 +152,13 @@
 </section>
 <section class="content-block">
 <div class="container">
-<h2>Lokoユーザーの声：約4km先での墜落</h2>
+<h2>Lokoユーザーの体験：4 km先での墜落</h2>
 <figure class="testimonial">
 <blockquote>
-<p>「飛行中にドローンのVTXアンテナの1本がずれて、右後ろのプロペラに当たりました。プロペラが壊れ、ドローンは離陸地点から約2.5マイル（約4km）の場所にきりもみ状態で墜落しました。</p>
-<p>墜落現場に向かい、近づいたところでLoko Airユニットからの信号を受信でき、ドローンを見つけることができました。しかも幸いなことに、Lokoは墜落しても無事でした！御社の製品にもう助けられました！」</p>
+<p>「飛行中にドローンのVTXアンテナの1本がずれて、右後ろのプロペラに当たりました。プロペラは壊れ、ドローンは離陸地点から約4 kmの場所にきりもみ状態で墜落しました。</p>
+<p>墜落現場に向かい、近づいたところでLoko Airからの信号を受信でき、ドローンを見つけられました。しかも幸いLokoは墜落でも壊れていませんでした！ この製品にはもう助けられています。」</p>
 </blockquote>
-<figcaption><strong>Patrick</strong>さん（FPVドローンパイロット） · <a href="https://www.youtube.com/watch?v=ojxtE-6JpTw" rel="noopener" target="_blank">墜落動画を見る</a></figcaption>
+<figcaption><strong>Patrick</strong>、FPVドローンパイロット · <a href="https://www.youtube.com/watch?v=ojxtE-6JpTw" rel="noopener" target="_blank">墜落動画を見る</a></figcaption>
 </figure>
 </div>
 </section>
@@ -200,31 +166,50 @@
 <div class="container">
 <h2>Lokoをバックアップとして設定する</h2>
 <ol>
-<li>Loko Airは、アンテナの周囲が開けた場所に、できるだけカーボンファイバーから離して取り付けます。</li>
-<li>コンフィギュレーターで更新間隔を設定します。間隔が短いほど位置は新しくなりますが、バッテリー消費は増えます。</li>
-<li>フライトバッテリーからは給電されないため、セッションごとに充電してください。</li>
-<li>飛行中はLoko Groundとアプリを動かし続けてください。</li>
-<li>墜落後は、最後の位置へ歩いて向かう前に、その受信時刻を確認してください。</li>
+<li>Loko Airは、アンテナの周りが開けた場所に、できるだけカーボンファイバーから離して取り付けてください。</li>
+<li>更新間隔はコンフィギュレーターで設定します。間隔が短いほど位置は新しくなりますが、バッテリーの消費が増えます。</li>
+<li>毎回フライト前に充電してください。フライトバッテリーからは給電されません。</li>
+<li>飛行中はLoko Groundとアプリを動かしたままにしてください。</li>
+<li>墜落後は、最後の位置に向かう前にその受信時刻を確認してください。</li>
 </ol>
-<p>Loko Airは14 gで、サイズは30 × 22 mmです。マウントを離陸重量に加えてください。</p>
+<p>Loko Airは重さ14 g、大きさ30 × 22 mmです。</p>
+</div>
+</section>
+<section class="content-block">
+<div class="container">
+<h2>重量の余裕を確認する</h2>
+<p>トラッカーを付けると重量が増えます。Loko Airは14 gで、固定に使うマウントやテープの重さも加わります。ドローンが250 gをわずかに下回る場合は、トラッカーを付けた状態の重さを確認してください。米国では、FAAが趣味のパイロットに250 g（0.55 lb）を超えるドローンの登録を求めています（<a href="https://www.faa.gov/uas/getting_started" rel="noopener" target="_blank">FAA: Getting Started</a>）。飛行する場所のルールを確認してください。</p>
+</div>
+</section>
+<section class="content-block">
+<div class="container">
+<h2>捜索に合わせて更新間隔を選ぶ</h2>
+<p>更新間隔によって、最後の位置の新しさとバッテリーの持ちが決まります。間隔が短いほど墜落直前の位置が落下地点に近くなりますが、200 mAhのバッテリーはすぐに減ります。1秒間隔で約2時間です。間隔を長くすればバッテリーは最大12か月持ちますが、位置の空白が大きくなります。フライト時は、飛行と墜落後の捜索をカバーできる短い間隔を選び、毎回フライト前に充電してください。</p>
+</div>
+</section>
+<section class="content-block">
+<div class="container">
+<h2>受信機の置き場所</h2>
+<p>通信距離は、Loko AirとLoko Groundの見通しで決まります。飛行中は、Groundをポケットや車の中ではなく、高く開けた場所に置いてください。墜落後に更新が止まった場合は、最後の位置に向かって歩くか車で移動し、高い場所に上がってください。木々の間や丘の陰で地面にあるドローンは、近づかないとGroundに届かないことがあります。</p>
 </div>
 </section>
 <section class="content-block">
 <div class="container">
 <h2>Lokoの限界を知る</h2>
 <ul>
-<li>Loko Groundの無線範囲内にいる必要があります。見通しのよい開けた場所で20 km以上ですが、木々、丘、建物の中ではずっと短くなります。</li>
-<li>60秒以内に衛星測位ができない場合、トラッカーは最後に判明した位置を送ります。アプリには各位置の受信時刻が表示されますが、古い位置だという警告は出ないため、時刻を確認してください。</li>
-<li>範囲外ではLoko Airが本体に最大3100件の位置を記録し続けます（古いものから上書き）。Groundはスマートフォンとの接続が切れている間も位置を保存しますが、再接続してもアプリには取り込まれません。</li>
-<li>Lokoは防水ではなく、小雨にしか対応しません。Groundの電源は18650電池で、別売りです。</li>
-<li>バッテリー寿命は更新間隔によります。長い間隔で最長1年、短い間隔ではずっと短くなります。</li>
+<li>Loko Groundの無線範囲内にいる必要があります。見通しのよい開けた場所で20 km以上、木々、丘、建物の間ではずっと短くなります。</li>
+<li>トラッカーが60秒以内に衛星測位できない場合は、最後に分かっている位置を送信します。アプリには各位置の受信時刻が表示されますが、古い位置であるという警告は出ないので、時刻を確認してください。</li>
+<li>範囲外でも、Loko Airは本体に最大3,100件の位置を記録し続けます（古いものから上書き）。Groundはスマートフォンが切断されている間も位置を保存しますが、再接続してもアプリはそれを取り込みません。</li>
+<li>Lokoは防水ではなく、小雨に耐える程度です。Groundは18650バッテリーで動作します（別売）。</li>
+<li>バッテリーの持ちは更新間隔によって変わります。1秒間隔で約2時間、長い間隔なら最大12か月です。</li>
+<li>Lokoにはブザー、SOS、メッセージ機能はなく、ドローンを自動で帰還させることもできません。</li>
 </ul>
 </div>
 </section>
 <section class="content-block">
 <div class="container">
 <h2>Lokoの関連ガイド</h2>
-<p>関連ガイド：<a href="/ja/smallest-gps-tracker/">超小型GPSトラッカー比較</a>、<a href="/ja/how-gps-works/">インターネットなしのGPSガイド</a>。</p>
+<p>あわせて読む：<a href="/ja/smallest-gps-tracker/">小型GPSトラッカーの比較</a>、<a href="/ja/how-gps-works/">インターネットなしのGPSガイド</a>。</p>
 </div>
 </section>
 <section class="content-block">
@@ -233,19 +218,19 @@
 <div class="faq-grid">
 <div class="faq-item">
 <h3>ドローンのバッテリーが外れてもLokoは動き続けますか？</h3>
-<p>はい。Loko Airは独自のバッテリーと無線を備えているため、受信機の範囲内にある限り位置を送り続けます。</p>
+<p>はい。Loko Airは独自のバッテリーと無線を持っているため、受信機の範囲内にいる限り位置を送り続けます。</p>
 </div>
 <div class="faq-item">
 <h3>Lokoはフライトコントローラーのテレメトリーの代わりになりますか？</h3>
 <p>いいえ。独立したバックアップとして使ってください。</p>
 </div>
 <div class="faq-item">
-<h3>ドローン用トラッカーに携帯電波は必要ですか？</h3>
-<p>Lokoには不要です。LoRa無線で受信機へ位置を送ります。</p>
+<h3>ドローントラッカーに携帯電波は必要ですか？</h3>
+<p>Lokoには不要です。LoRa無線で受信機に位置を送ります。</p>
 </div>
 <div class="faq-item">
-<h3>Lokoでドローンはどのくらい重くなりますか？</h3>
-<p>トラッカーは14 gで、これにマウントが加わります。</p>
+<h3>Lokoを付けるとドローンはどれくらい重くなりますか？</h3>
+<p>Loko Airの重さは14 gで、これに取り付け用の部材が加わります。</p>
 </div>
 </div>
 </div>
@@ -253,7 +238,9 @@
 <section class="content-block" style="border-bottom: 0; padding-bottom: var(--spacing-xl);">
 <div class="container">
 <div class="cta-block">
-<p><strong>Lokoは独自のバッテリーを備えた14 gの独立型回収用トラッカーで、トラッカーと受信機のセットで$119です。</strong></p><a class="cta-btn" href="/ja/#pricing">Lokoを購入</a></div>
+<p><strong>Lokoは、独自バッテリーを持つ重さ14 gの独立した回収用トラッカーです。トラッカーと受信機のセットで$119です。</strong></p>
+<a class="cta-btn" href="/ja/#pricing">Lokoを購入</a>
+</div>
 </div>
 </section>
 </main>
