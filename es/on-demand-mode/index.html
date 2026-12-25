@@ -576,7 +576,7 @@
 <!-- ============================ HOW IT WORKS ============================ -->
 <h2 class="section-title" id="how-it-works">Cómo funciona</h2>
 <ol class="substeps">
-<li>Loko Air duerme. Su procesador está en sueño profundo y su GPS está apagado. Solo su receptor de radio sigue encendido, escuchando por si llega una llamada.</li>
+<li>Loko Air espera. Su GPS está apagado y solo su receptor de radio sigue encendido, escuchando por si llega una llamada.</li>
 <li>En Loko Ground escribes <code>wakeup 1</code> para llamar al rastreador cuyo ID1 es 1, o <code>wakeup</code> para llamar a todos los rastreadores.</li>
 <li>El rastreador comprueba que la llamada es para él. Si lo es, enciende el GPS y busca una posición.</li>
 <li>Cuando tiene posición, la envía una vez. La posición llega a Loko Ground como cualquier otra posición P2P.</li>
@@ -585,8 +585,17 @@
 <p>La respuesta suele llegar entre 20 segundos y 2½ minutos después de la llamada, según lo que tarde el GPS en obtener posición. En nuestras pruebas con batería, el rastreador respondió a las 7 llamadas.</p>
 <div class="note warn">
 <span class="ic">🔋</span>
-<div class="bd"><b>Sobre la duración de la batería.</b> En el modo On-Demand el receptor de radio está encendido todo el tiempo para poder oír una llamada. Esto consume más que el seguimiento por intervalos, en el que la radio está apagada entre posiciones. El modo On-Demand sirve para enviar solo cuando se pide, no para que la batería dure lo máximo posible. Todavía estamos midiendo cuánto dura una carga en este modo.</div>
+<div class="bd"><b>Sobre la duración de la batería.</b> En el modo On-Demand el receptor de radio está encendido todo el tiempo para poder oír una llamada. Mientras esperaba una llamada, nuestro Loko Air consumió 7,15 mA de media. En el modo P2P el rastreador entra en sueño profundo entre posiciones y consume solo unos 10 µA, unas 700 veces menos. Elige el modo On-Demand cuando necesites posiciones solo bajo petición, no cuando la batería deba durar lo máximo posible.</div>
 </div>
+<figure>
+<div class="shot narrow">
+<picture>
+<source srcset="/images/on-demand/on-demand-current-measurement.webp" type="image/webp"/>
+<img alt="Current measurement of Loko Air in On-Demand mode waiting for a call: 7.15 mA average and 7.78 mA maximum over 10 seconds" height="728" loading="lazy" src="/images/on-demand/on-demand-current-measurement.png" width="1426"/>
+</picture>
+</div>
+<figcaption>Loko Air esperando una llamada en modo On-Demand: 7,15 mA de media en 10 segundos</figcaption>
+</figure>
 <!-- ============================ GOOD TO KNOW ============================ -->
 <h2 class="section-title" id="good-to-know">Conviene saber</h2>
 <ul class="fields">
