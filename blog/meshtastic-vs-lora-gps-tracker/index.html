@@ -42,7 +42,7 @@
   "description": "Meshtastic builds a relaying mesh; a LoRa P2P tracker sends straight to one receiver. Compare range, battery, setup and when each one is the wrong choice.",
   "url": "https://www.nolilab.com/blog/meshtastic-vs-lora-gps-tracker/",
   "datePublished": "2026-11-05",
-  "dateModified": "2026-12-11",
+  "dateModified": "2026-12-25",
   "author": {
     "@type": "Person",
     "name": "Tamleykha Piriyev",
@@ -152,8 +152,8 @@
 <h1>Meshtastic vs a Dedicated LoRa GPS Tracker</h1>
 <p class="subtitle">Both use LoRa radio and work without cell service. They solve different problems.</p>
 <p>Meshtastic is open-source firmware that turns LoRa boards into a mesh network for messages and shared positions. A dedicated point-to-point tracker such as Loko does one job: it sends a tracker’s position straight to a receiver you carry.</p>
-<p>The short version: choose Meshtastic if you need people to message each other and can place relay nodes. Choose a point-to-point tracker if you need to find a small thing, such as a drone or a dog, and you want minimal setup. If you already run a Meshtastic mesh, Loko Air can now send its position into it with experimental firmware.</p>
-<p class="subtitle" style="font-size:0.875rem;">Updated 11 December 2026.</p>
+<p>The short version: choose Meshtastic if you need people to message each other and can place relay nodes. Choose a point-to-point tracker if you need to find a small thing, such as a drone or a dog, and you want minimal setup. If you already run a Meshtastic mesh, Loko Air can now send its position into it with firmware v2.2.1 or later.</p>
+<p class="subtitle" style="font-size:0.875rem;">Updated 25 December 2026.</p>
 </div>
 </section>
 <div class="blog-cover-wrap"><img alt="A direct radio link compared with sensors connected through a central gateway." class="article-image blog-cover-image" width="1200" height="800" loading="eager" decoding="async" src="/images/blog-covers/what-are-lora-p2p-and-lorawan.webp" srcset="/images/blog-covers/what-are-lora-p2p-and-lorawan-thumb.webp 600w, /images/blog-covers/what-are-lora-p2p-and-lorawan.webp 1200w" sizes="(max-width: 800px) 100vw, 800px"/></div>
@@ -162,7 +162,7 @@
 <h2>How each one moves a position</h2>
 <p><strong>Meshtastic uses managed flooding.</strong> A node that hears a packet lowers its hop limit and rebroadcasts it, unless it hears another node do so first. The <a href="https://meshtastic.org/docs/configuration/radio/lora/" rel="noopener">default hop limit is 3 and the maximum is 7</a>. A position can therefore travel around a hill if a node on that hill relays it.</p>
 <p><strong>A point-to-point tracker has one link.</strong> Loko Air sends directly to Loko Ground, which passes the position to the Loko app over Bluetooth. Loko has no relay or repeater function. If that one radio path is blocked, the position doesn’t arrive live, though the Air keeps logging to its onboard memory. Loko can also send over <a href="/lorawan/">LoRaWAN</a>, where a gateway you or a network provide receives the data. That is still not a mesh.</p>
-<p><strong>Loko Air can also join a Meshtastic mesh.</strong> Experimental firmware v2.1.14 adds a third transmit mode, next to P2P and LoRaWAN. In Meshtastic mode, Loko Air sends standard Meshtastic position and node-info packets, appears in the Meshtastic app as a tracker node, and other nodes relay its position. It only transmits, so it doesn’t relay other nodes’ traffic or carry messages. While it is in Meshtastic mode, Loko Ground and the Loko app don’t receive its positions. Our <a href="/meshtastic/">Meshtastic setup guide</a> shows how to set it up.</p>
+<p><strong>Loko Air can also join a Meshtastic mesh.</strong> Firmware v2.2.1 adds a third transmit mode, next to P2P and LoRaWAN. In Meshtastic mode, Loko Air sends standard Meshtastic position and node-info packets, appears in the Meshtastic app as a tracker node, and other nodes relay its position. It only transmits, so it doesn’t relay other nodes’ traffic or carry messages. While it is in Meshtastic mode, Loko Ground and the Loko app don’t receive its positions. Our <a href="/meshtastic/">Meshtastic setup guide</a> shows how to set it up.</p>
 </div>
 </section>
 <section class="content-block">
@@ -175,7 +175,7 @@
 <tbody>
 <tr><td>P2P</td><td>Your Loko Ground, which passes it to the Loko app over Bluetooth</td><td>Finding your own tracker with no network and no other hardware</td><td>Standard firmware</td></tr>
 <tr><td><a href="/lorawan/">LoRaWAN</a></td><td>A LoRaWAN gateway you run, or a network that covers you</td><td>Fixed sites with a gateway, and data in your own server or dashboard</td><td>Standard firmware</td></tr>
-<tr><td><a href="/meshtastic/">Meshtastic</a></td><td>Any Meshtastic node in range on the same channel; the mesh relays it further</td><td>Adding a small tracker to a Meshtastic mesh you already use</td><td>Experimental firmware v2.1.14</td></tr>
+<tr><td><a href="/meshtastic/">Meshtastic</a></td><td>Any Meshtastic node in range on the same channel; the mesh relays it further</td><td>Adding a small tracker to a Meshtastic mesh you already use</td><td>Standard firmware, v2.2.1 or later</td></tr>
 </tbody>
 </table>
 </div>
@@ -187,7 +187,7 @@
 <li><strong>GPS fix first.</strong> Loko Air sends nothing until it has a GPS position, even on USB power.</li>
 <li><strong>At most one send every 30 seconds,</strong> to save airtime on the mesh, even if your Wake Up Period is shorter.</li>
 <li><strong>The default key is public.</strong> On the default channel key AQ==, anyone running Meshtastic in range can read the tracker's position. Use a private channel with its own key on both the node and Loko Air, where encryption is legal.</li>
-<li><strong>Experimental.</strong> Test it in your own setup before you rely on it.</li>
+<li><strong>Firmware v2.2.1 or later.</strong> Update Loko Air in the <a href="/loko-config-tool/">Loko Configuration Tool</a> first.</li>
 </ul>
 <p>The <a href="/meshtastic/">Meshtastic setup guide</a> walks through the five setup steps.</p>
 </div>
@@ -230,7 +230,7 @@
 <ul>
 <li><strong>Choose Meshtastic</strong> if your group needs off-grid text messages, you want to place relay nodes, or you enjoy configuring radios. It’s also a low-cost way in: in November 2026, <a href="https://www.seeedstudio.com/SenseCAP-Card-Tracker-T1000-E-for-Meshtastic-p-5913.html" rel="noopener">Seeed listed the T1000-E</a> at $39.90.</li>
 <li><strong>Choose a point-to-point tracker</strong> if you’re recovering a drone, following a dog, or logging a route, and you’d rather have a small tracker and one receiver than a network to maintain.</li>
-<li><strong>Already running a Meshtastic mesh?</strong> Loko Air in Meshtastic mode adds a 14 g tracker to it, and your nodes relay its position. This mode is experimental, so test it before you rely on it.</li>
+<li><strong>Already running a Meshtastic mesh?</strong> Loko Air in Meshtastic mode adds a 14 g tracker to it, and your nodes relay its position. It needs firmware v2.2.1 or later.</li>
 <li><strong>Loko is the wrong choice</strong> if you need messaging, a device that relays for other nodes, or a device that survives being submerged. It isn’t waterproof and withstands light rain only.</li>
 <li><strong>Neither is right</strong> if you need a location from anywhere with no receiver nearby. Look at <a href="/gps-tracker-without-cell-service/">satellite and other options</a> instead.</li>
 </ul>
@@ -243,7 +243,7 @@
 <div class="faq-grid">
 <div class="faq-item">
 <h3>Is Loko a Meshtastic device?</h3>
-<p>Partly. With the experimental firmware v2.1.14, Loko Air can send its position into a Meshtastic mesh as a tracker node, and Meshtastic nodes relay it. Loko Air only transmits: it doesn’t relay other nodes’ traffic or send messages. The standard firmware sends over LoRa peer-to-peer or LoRaWAN.</p>
+<p>Partly. Since firmware v2.2.1, Loko Air can send its position into a Meshtastic mesh as a tracker node, and Meshtastic nodes relay it. Loko Air only transmits: it doesn’t relay other nodes’ traffic or send messages. The same firmware also sends over LoRa peer-to-peer or LoRaWAN, one mode at a time.</p>
 </div>
 <div class="faq-item">
 <h3>Is Meshtastic the same as LoRaWAN?</h3>
