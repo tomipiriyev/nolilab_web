@@ -576,7 +576,7 @@
 <!-- ============================ HOW IT WORKS ============================ -->
 <h2 class="section-title" id="how-it-works">仕組み</h2>
 <ol class="substeps">
-<li>Loko Air は眠っています。プロセッサーはディープスリープ、GPS はオフで、無線受信機だけがオンのまま呼び出しを待ち受けます。</li>
+<li>Loko Air は待機しています。GPS はオフで、無線受信機だけがオンのまま呼び出しを待ち受けます。</li>
 <li>Loko Ground で <code>wakeup 1</code> と入力すると ID1 が 1 のトラッカーを、 <code>wakeup</code> と入力するとすべてのトラッカーを呼び出します。</li>
 <li>トラッカーは呼び出しが自分宛てかを確認します。自分宛てなら GPS をオンにして測位を始めます。</li>
 <li>測位できたら位置を一度だけ送信します。この位置は、ほかの P2P の位置と同じように Loko Ground に届きます。</li>
@@ -585,8 +585,17 @@
 <p>応答は通常、呼び出しから20秒〜2分半で届きます。かかる時間は GPS の測位時間によります。バッテリー駆動での当社のテストでは、7回の呼び出しすべてに応答しました。</p>
 <div class="note warn">
 <span class="ic">🔋</span>
-<div class="bd"><b>バッテリー持続時間について。</b> On-Demand モードでは、呼び出しを受信できるよう無線受信機が常にオンです。そのため、位置と位置の間は無線がオフになる間隔トラッキングより多くの電力を使います。On-Demand モードの目的は求められたときだけ送信することで、バッテリーを最大限長持ちさせることではありません。このモードで1回の充電がどれだけもつかは現在測定中です。</div>
+<div class="bd"><b>バッテリー持続時間について。</b> On-Demand モードでは、呼び出しを受信できるよう無線受信機が常にオンです。呼び出しを待っている間、当社の Loko Air の消費電流は平均 7.15 mA でした。P2P モードでは位置と位置の間にディープスリープに入り、消費電流は約 10 µA と、およそ700分の1です。On-Demand モードは、求めたときだけ位置が必要な場合に選んでください。バッテリーをできるだけ長持ちさせたい場合には向きません。</div>
 </div>
+<figure>
+<div class="shot narrow">
+<picture>
+<source srcset="/images/on-demand/on-demand-current-measurement.webp" type="image/webp"/>
+<img alt="Current measurement of Loko Air in On-Demand mode waiting for a call: 7.15 mA average and 7.78 mA maximum over 10 seconds" height="728" loading="lazy" src="/images/on-demand/on-demand-current-measurement.png" width="1426"/>
+</picture>
+</div>
+<figcaption>On-Demand モードで呼び出しを待つ Loko Air：10秒間の平均 7.15 mA</figcaption>
+</figure>
 <!-- ============================ GOOD TO KNOW ============================ -->
 <h2 class="section-title" id="good-to-know">知っておきたいこと</h2>
 <ul class="fields">

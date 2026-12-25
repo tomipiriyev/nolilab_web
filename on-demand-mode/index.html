@@ -574,7 +574,7 @@
 <!-- ============================ HOW IT WORKS ============================ -->
 <h2 class="section-title" id="how-it-works">How it works</h2>
 <ol class="substeps">
-<li>Loko Air sleeps. Its processor is in deep sleep and its GPS is off. Only its radio receiver stays on, listening for a call.</li>
+<li>Loko Air waits. Its GPS is off, and only its radio receiver stays on, listening for a call.</li>
 <li>On Loko Ground you type <code>wakeup 1</code> to call the tracker whose ID1 is 1, or <code>wakeup</code> to call all trackers.</li>
 <li>The tracker checks that the call is meant for it. If it is, it switches on its GPS and looks for a fix.</li>
 <li>Once it has a fix, it sends its position once. The position reaches Loko Ground like any other P2P position.</li>
@@ -585,11 +585,20 @@
 <div class="note warn">
 <span class="ic">🔋</span>
 <div class="bd"><b>About battery life.</b> In On-Demand mode the radio receiver stays on all the
-        time so that it can hear a call. This uses more power than interval tracking, where the
-        radio is off between positions. On-Demand mode is about sending only when asked, not about
-        making the battery last as long as possible. We are still measuring how long a charge
-        lasts in this mode.</div>
+        time so that it can hear a call. While waiting for a call, our Loko Air drew 7.15 mA on
+        average. In P2P mode the tracker goes into deep sleep between positions and draws only
+        about 10 µA, roughly 700 times less. Choose On-Demand mode when you need positions only on
+        request, not when the battery has to last as long as possible.</div>
 </div>
+<figure>
+<div class="shot narrow">
+<picture>
+<source srcset="/images/on-demand/on-demand-current-measurement.webp" type="image/webp"/>
+<img alt="Current measurement of Loko Air in On-Demand mode waiting for a call: 7.15 mA average and 7.78 mA maximum over 10 seconds" height="728" loading="lazy" src="/images/on-demand/on-demand-current-measurement.png" width="1426"/>
+</picture>
+</div>
+<figcaption>Loko Air waiting for a call in On-Demand mode: 7.15 mA on average over 10 seconds</figcaption>
+</figure>
 <!-- ============================ GOOD TO KNOW ============================ -->
 <h2 class="section-title" id="good-to-know">Good to know</h2>
 <ul class="fields">

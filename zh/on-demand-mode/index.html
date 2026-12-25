@@ -576,7 +576,7 @@
 <!-- ============================ HOW IT WORKS ============================ -->
 <h2 class="section-title" id="how-it-works">工作原理</h2>
 <ol class="substeps">
-<li>Loko Air 处于休眠状态。处理器处于深度睡眠，GPS 关闭，只有无线接收器保持开启，监听呼叫。</li>
+<li>Loko Air 处于等待状态。GPS 关闭，只有无线接收器保持开启，监听呼叫。</li>
 <li>在 Loko Ground 上输入 <code>wakeup 1</code> 可呼叫 ID1 为 1 的定位器，输入 <code>wakeup</code> 可呼叫所有定位器。</li>
 <li>定位器会检查呼叫是否发给自己。如果是，就打开 GPS 开始定位。</li>
 <li>定位完成后，它发送一次位置。该位置会像其他 P2P 位置一样到达 Loko Ground。</li>
@@ -585,8 +585,17 @@
 <p>应答通常在呼叫后 20 秒到 2 分半钟内到达，具体取决于 GPS 定位所需的时间。在我们的电池供电测试中，定位器应答了全部 7 次呼叫。</p>
 <div class="note warn">
 <span class="ic">🔋</span>
-<div class="bd"><b>关于电池续航。</b> 在 On-Demand 模式下，无线接收器始终开启，以便听到呼叫。这比间隔追踪更耗电，因为间隔追踪在两次定位之间会关闭无线电。On-Demand 模式的目的是只在被请求时发送，而不是让电池尽可能持久。我们仍在测量此模式下一次充电能用多久。</div>
+<div class="bd"><b>关于电池续航。</b> 在 On-Demand 模式下，无线接收器始终开启，以便听到呼叫。等待呼叫时，我们的 Loko Air 平均电流为 7.15 mA。在 P2P 模式下，定位器在两次定位之间进入深度睡眠，电流只有约 10 µA，大约是前者的七百分之一。只在需要按需获取位置时选择 On-Demand 模式；如果希望电池尽量持久，则不适合使用。</div>
 </div>
+<figure>
+<div class="shot narrow">
+<picture>
+<source srcset="/images/on-demand/on-demand-current-measurement.webp" type="image/webp"/>
+<img alt="Current measurement of Loko Air in On-Demand mode waiting for a call: 7.15 mA average and 7.78 mA maximum over 10 seconds" height="728" loading="lazy" src="/images/on-demand/on-demand-current-measurement.png" width="1426"/>
+</picture>
+</div>
+<figcaption>On-Demand 模式下等待呼叫的 Loko Air：10 秒内平均 7.15 mA</figcaption>
+</figure>
 <!-- ============================ GOOD TO KNOW ============================ -->
 <h2 class="section-title" id="good-to-know">注意事项</h2>
 <ul class="fields">
