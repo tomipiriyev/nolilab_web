@@ -463,7 +463,10 @@
   .fw-flash-btn-green:hover:not(:disabled) { background: #15803d !important; border-color: #15803d !important; }
   .fw-flash-btn-green:disabled { background: #16a34a !important; border-color: #16a34a !important; opacity: 0.45 !important; }
   .fw-version-badge { font-size: 0.72rem; font-weight: 500; background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 20px; }
+  .fw-version-badge.is-experimental { background: #fee2e2; color: #991b1b; }
   .fw-source-options { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .fw-experimental-label { color: #dc2626; font-weight: 700; }
+  .fw-experimental-note { color: #dc2626; font-size: 0.85em; }
 </style>
 <script defer="" src="/js/layout.js?v=20261207"></script>
 
@@ -917,6 +920,7 @@
 <div class="field" style="margin-top:4px; margin-bottom:10px;">
 <div class="fw-source-options">
 <label class="fw-source-label"><input checked="" id="fw-source-bundled" name="airFwSource" type="radio"/> Latest (v2.2.1)</label>
+<label class="fw-source-label"><input id="fw-source-experimental" name="airFwSource" type="radio"/> <span class="fw-experimental-label">Experimental (v2.2.6)</span> <span class="fw-experimental-note">– On-Demand mode</span></label>
 <label class="fw-source-label"><input id="fw-source-custom" name="airFwSource" type="radio"/> Custom .bin</label>
 </div>
 <input accept=".bin,.hex" id="fw-custom-file" style="display:none; margin-top:8px;" type="file"/>
@@ -968,6 +972,7 @@
 </div>
 <div class="field" style="margin-top:10px;">
 <label class="fw-source-label"><input checked="" id="groundFwBundled" name="groundFwSource" type="radio"/> Latest (bundled)</label>
+<label class="fw-source-label" style="margin-left:14px;"><input id="groundFwExperimental" name="groundFwSource" type="radio"/> <span class="fw-experimental-label">Experimental (v1.8.0)</span> <span class="fw-experimental-note">– <code>wakeup</code> calls for On-Demand trackers</span></label>
 <label class="fw-source-label" style="margin-left:14px;"><input id="groundFwCustom" name="groundFwSource" type="radio"/> Custom .bin</label>
 <input accept=".bin" id="groundFwFile" style="display:none; margin-top:8px;" type="file"/>
 </div>
@@ -1072,9 +1077,11 @@ const _STM32_FLASH_BASE = 0x08008000;
 const _STM32_FLASH_PAGE_SIZE = 2048;
 const _STM32_SRAM_BASE = 0x20000000;
 const _STM32_SRAM_END = 0x30000000;
-// Air firmware the Flash panel downloads: the current public release.
+// Air firmware the Flash panel can download. Experimental is v2.2.6, a build
+// with request mode (On-Demand), offered beside the current release.
 const _AIR_FIRMWARE_SOURCES = {
-  bundled: { url: '/air_firmware/loko_v2.2.1.hex', filename: 'loko_v2.2.1.hex', badge: 'v2.2.1 available' },
+  bundled: { url: '/air_firmware/loko_v2.2.1.hex', filename: 'loko_v2.2.1.hex', badge: 'v2.2.1 available', experimental: false },
+  experimental: { url: '/air_firmware/loko_v2.2.6-experimental.hex', filename: 'loko_v2.2.6-experimental.hex', badge: 'v2.2.6 experimental', experimental: true },
 };
 
 async function _parseHexFile(content) {
@@ -1187,6 +1194,7 @@ class FirmwareUpdater {
       verificationBadge: document.getElementById('fw-verification-badge'),
       logContainer: document.getElementById('fw-log-container'),
       sourceBundled: document.getElementById('fw-source-bundled'),
+      sourceExperimental: document.getElementById('fw-source-experimental'),
       sourceCustom: document.getElementById('fw-source-custom'),
       customFile: document.getElementById('fw-custom-file'),
       versionBadge: document.getElementById('fw-version-badge'),
@@ -1206,16 +1214,17 @@ class FirmwareUpdater {
     if (this.elements.sourceCustom) {
       this.elements.sourceCustom.addEventListener('change', () => {
         this.elements.customFile.style.display = 'block';
-        this.setVersionBadge('custom .bin');
+        this.setVersionBadge('custom .bin', false);
       });
       const useDownloadedFirmware = () => {
         this.elements.customFile.style.display = 'none';
         this.elements.customFile.value = '';
         this.firmwareData = null;
         const source = this.selectedFirmwareSource();
-        this.setVersionBadge(source.badge);
+        this.setVersionBadge(source.badge, source.experimental);
       };
       this.elements.sourceBundled.addEventListener('change', useDownloadedFirmware);
+      if (this.elements.sourceExperimental) this.elements.sourceExperimental.addEventListener('change', useDownloadedFirmware);
       this.elements.customFile.addEventListener('change', this.handleFileSelect);
     }
     this.updateUI();
@@ -1343,12 +1352,15 @@ class FirmwareUpdater {
   }
 
   selectedFirmwareSource() {
-    return _AIR_FIRMWARE_SOURCES.bundled;
+    return this.elements.sourceExperimental && this.elements.sourceExperimental.checked
+      ? _AIR_FIRMWARE_SOURCES.experimental
+      : _AIR_FIRMWARE_SOURCES.bundled;
   }
 
-  setVersionBadge(text) {
+  setVersionBadge(text, experimental) {
     if (!this.elements.versionBadge) return;
     this.elements.versionBadge.textContent = text;
+    this.elements.versionBadge.classList.toggle('is-experimental', Boolean(experimental));
   }
 
   downloadLatestFirmware() {
@@ -1671,6 +1683,8 @@ window.FirmwareUpdater = FirmwareUpdater;
 import { ESPLoader, Transport } from "/js/esptool-bundle.js";
 
 const FW_URL = "/firmware/loko_ground_merged.bin";
+// v1.8.0 adds the `wakeup [ID1]` console command that calls On-Demand trackers.
+const FW_EXPERIMENTAL_URL = "/firmware/loko_ground_v1.8.0-experimental.bin";
 const FLASH_ADDRESS = 0x0; // merged image: bootloader + partition table + app
 
 const flashBtn = document.getElementById("groundFlashButton");
@@ -1678,13 +1692,19 @@ const fwLog = document.getElementById("groundFwLog");
 const fwFile = document.getElementById("groundFwFile");
 const fwBundled = document.getElementById("groundFwBundled");
 const fwCustom = document.getElementById("groundFwCustom");
+const fwExperimental = document.getElementById("groundFwExperimental");
+const fwBadge = document.getElementById("groundFwBadge");
 const progressWrap = document.getElementById("groundFwProgressWrap");
 const progressBar = document.getElementById("groundFwBar");
 const progressPct = document.getElementById("groundFwPct");
 const progressPhase = document.getElementById("groundFwPhase");
 
-fwCustom.addEventListener("change", () => { fwFile.style.display = fwCustom.checked ? "block" : "none"; });
-fwBundled.addEventListener("change", () => { if (fwBundled.checked) fwFile.style.display = "none"; });
+function syncGroundFwSource() {
+    fwFile.style.display = fwCustom.checked ? "block" : "none";
+    fwBadge.textContent = fwExperimental.checked ? "v1.8.0 experimental" : fwCustom.checked ? "custom .bin" : "v1.0.0 bundled";
+    fwBadge.classList.toggle("is-experimental", fwExperimental.checked);
+}
+[fwBundled, fwExperimental, fwCustom].forEach((input) => input.addEventListener("change", syncGroundFwSource));
 
 function fwPrint(line) {
     const div = document.createElement("div");
@@ -1713,8 +1733,9 @@ async function loadFirmwareBinaryString() {
         fwPrint("Reading " + fwFile.files[0].name + "...");
         buffer = await fwFile.files[0].arrayBuffer();
     } else {
-        fwPrint("Downloading bundled firmware...");
-        const resp = await fetch(FW_URL, { cache: "no-store" });
+        const url = fwExperimental.checked ? FW_EXPERIMENTAL_URL : FW_URL;
+        fwPrint(fwExperimental.checked ? "Downloading experimental firmware v1.8.0..." : "Downloading bundled firmware...");
+        const resp = await fetch(url, { cache: "no-store" });
         if (!resp.ok) throw new Error("Could not load bundled firmware (HTTP " + resp.status + ").");
         buffer = await resp.arrayBuffer();
     }

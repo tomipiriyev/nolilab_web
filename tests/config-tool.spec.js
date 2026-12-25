@@ -511,7 +511,6 @@ test('Air firmware: Latest downloads the v2.2.1 app image', async ({ page }) => 
   const badge = page.locator('#fw-version-badge');
   await expect(badge).toHaveText('v2.2.1 available');
   await expect(page.getByRole('radio', { name: 'Latest (v2.2.1)' })).toBeChecked();
-  await expect(page.locator('#fw-source-experimental')).toHaveCount(0);
   await expect(page.locator('#airFwChangelog')).toContainText("What's new in v2.2.1");
 
   const requested = [];
@@ -551,4 +550,67 @@ test('Air firmware: Latest downloads the v2.2.1 app image', async ({ page }) => 
   expect(latest.version).toBe('2.2.1');
   // The bootloader's "no CRC" marker, as in the public release hex.
   expect(latest.crcMarker).toBe(0x12345678);
+});
+
+test('Air firmware: Experimental downloads the v2.2.6 app image with request mode', async ({ page }) => {
+  await page.goto('/loko-config-tool/?map3d=0');
+  await page.getByRole('tab', { name: 'Firmware Update' }).click();
+  await expect(page.locator('#fw-log-container')).toContainText('Ready');
+
+  await page.locator('#fw-source-experimental').check();
+  const badge = page.locator('#fw-version-badge');
+  await expect(badge).toHaveText('v2.2.6 experimental');
+  await expect(badge).toHaveClass(/is-experimental/);
+
+  const requested = [];
+  page.on('request', (request) => {
+    const { pathname } = new URL(request.url());
+    if (pathname.startsWith('/air_firmware/')) requested.push(pathname);
+  });
+
+  const image = await page.evaluate(async () => {
+    const updater = new window.FirmwareUpdater();
+    updater.cacheElements();
+    await updater.fetchFirmware();
+    const data = updater.firmwareData;
+    const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+    const word = (offset) => view.getUint32(offset, true);
+    return {
+      base: updater.firmwareBaseAddress,
+      stack: word(0),
+      signature: word(0x200),
+      version: `${word(0x204)}.${word(0x208)}.${word(0x210)}`,
+      hasRequestMode: new TextDecoder('latin1').decode(data).includes('request mode'),
+    };
+  });
+
+  expect(requested).toEqual(['/air_firmware/loko_v2.2.6-experimental.hex']);
+  expect(image.base).toBe(0x08008000);
+  expect(image.stack).toBe(0x20010000);
+  expect(image.signature).toBe(0x10C0A100);
+  expect(image.version).toBe('2.2.6');
+  expect(image.hasRequestMode).toBe(true);
+
+  await page.locator('#fw-source-bundled').check();
+  await expect(badge).toHaveText('v2.2.1 available');
+  await expect(badge).not.toHaveClass(/is-experimental/);
+});
+
+test('Ground firmware: Experimental downloads v1.8.0 with the wakeup command', async ({ page }) => {
+  await page.goto('/loko-config-tool/?map3d=0');
+  await page.getByRole('tab', { name: 'Firmware Update' }).click();
+  await page.locator('[data-main-panel="firmware-updater"] .device-tab[data-device-tab="fw-ground"]').click();
+
+  const badge = page.locator('#groundFwBadge');
+  await expect(badge).toHaveText('v1.0.0 bundled');
+  await page.locator('#groundFwExperimental').check();
+  await expect(badge).toHaveText('v1.8.0 experimental');
+  await expect(badge).toHaveClass(/is-experimental/);
+
+  const bin = await page.evaluate(async () => {
+    const response = await fetch('/firmware/loko_ground_v1.8.0-experimental.bin');
+    const text = new TextDecoder('latin1').decode(await response.arrayBuffer());
+    return { ok: response.ok, wakeup: text.includes("wakeup - call sleeping trackers"), version: text.includes('1.8.0') };
+  });
+  expect(bin).toEqual({ ok: true, wakeup: true, version: true });
 });
