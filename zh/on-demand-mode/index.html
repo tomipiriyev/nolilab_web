@@ -434,7 +434,7 @@
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": "如何在 Loko Air GPS 定位器上设置 On-Demand 模式",
-  "description": "On-Demand 模式的分步说明。在此模式下，Loko Air 休眠时无线电保持监听，只有在 Loko Ground 呼叫时才发送一次 GPS 位置：安装 Loko Air 实验版固件和 Loko Ground 固件 v1.8.0，将 Transmit Mode 切换为 On-Demand，使频率和 P2P 密钥一致，然后用 wakeup 命令呼叫定位器。",
+  "description": "On-Demand 模式的分步说明。在此模式下，Loko Air 休眠时无线电保持监听，只有在 Loko Ground 呼叫时才发送一次 GPS 位置：安装 Loko Air 实验版固件和 Loko Ground 固件 v1.9.0，将 Transmit Mode 切换为 On-Demand，使频率和 P2P 密钥一致，然后用 wakeup 命令呼叫定位器。",
   "url": "https://www.nolilab.com/on-demand-mode/",
   "datePublished": "2026-12-25",
   "dateModified": "2026-12-25",
@@ -490,8 +490,8 @@
     {
       "@type": "HowToStep",
       "position": 2,
-      "name": "安装 Loko Ground 固件 v1.8.0",
-      "text": "依次点击 Firmware Update 和 Loko Ground。按照工具中的说明让 Loko Ground 进入刷机模式，选择 Latest (v1.8.0)，然后点击 Flash Firmware。",
+      "name": "安装 Loko Ground 固件 v1.9.0",
+      "text": "依次点击 Firmware Update 和 Loko Ground。按照工具中的说明让 Loko Ground 进入刷机模式，选择 Latest (v1.9.0)，然后点击 Flash Firmware。",
       "url": "https://www.nolilab.com/on-demand-mode/#step-2",
       "image": "https://www.nolilab.com/images/on-demand/config-tool-flash-ground-latest.png"
     },
@@ -562,7 +562,7 @@
 <div class="note crit">
 <span class="ic">🧪</span>
 <div class="bd"><b>实验功能。</b> On-Demand 模式需要 Loko Air 实验版固件
-        <b>v2.2.6</b> 和 Loko Ground 固件 <b>v1.8.0</b>。两者都在配置工具中提供。请用于测试，并 <a href="/zh/contact/">告诉我们</a> 使用效果。</div>
+        <b>v2.2.6</b> 和 Loko Ground 固件 <b>v1.9.0</b>。两者都在配置工具中提供。请用于测试，并 <a href="/zh/contact/">告诉我们</a> 使用效果。</div>
 </div>
 <!-- ============================ WHAT IT'S FOR ============================ -->
 <h2 class="section-title" id="what-it-is-for">On-Demand 模式的用途</h2>
@@ -636,21 +636,21 @@
 </figure>
 <p>对每个需要呼叫的定位器重复此步骤。</p>
 <!-- ============================ STEP 2 ============================ -->
-<div class="step" id="step-2"><div class="num">2</div><h2>安装 Loko Ground 固件 v1.8.0</h2></div>
-<p class="lead">Loko Ground 需要固件 v1.8.0 才能使用 <code>wakeup</code> 命令。将 Loko Ground 连接到电脑，然后依次点击 <b>Firmware Update</b> 和 <b>Loko Ground</b>。其设置（ID2、频率和 P2P 密钥）会被保留。</p>
+<div class="step" id="step-2"><div class="num">2</div><h2>安装 Loko Ground 固件 v1.9.0</h2></div>
+<p class="lead">Loko Ground 需要固件 v1.9.0 才能使用 <code>wakeup</code> 命令。将 Loko Ground 连接到电脑，然后依次点击 <b>Firmware Update</b> 和 <b>Loko Ground</b>。其设置（ID2、频率和 P2P 密钥）会被保留。</p>
 <ol class="substeps">
 <li>按照工具中以下部分的说明，让 Loko Ground 进入刷机模式： <b>How to enter flash mode</b>。</li>
-<li>选择 <b>Latest (v1.8.0)</b>，点击 <b>Flash Firmware</b> 并选择 Loko Ground 的端口。</li>
+<li>选择 <b>Latest (v1.9.0)</b>，点击 <b>Flash Firmware</b> 并选择 Loko Ground 的端口。</li>
 <li>进度条达到 100% 后，按工具说明完成：松开 Power 按钮，再按一次 EN (RESET)。</li>
 </ol>
 <figure>
 <div class="shot narrow">
 <picture>
 <source srcset="/images/on-demand/config-tool-flash-ground-latest.webp" type="image/webp"/>
-<img alt="Loko Ground firmware choices in the Configuration Tool with Latest v1.8.0 selected" height="80" loading="lazy" src="/images/on-demand/config-tool-flash-ground-latest.png" width="1800"/>
+<img alt="Loko Ground firmware choices in the Configuration Tool with Latest v1.9.0 selected" height="80" loading="lazy" src="/images/on-demand/config-tool-flash-ground-latest.png" width="1800"/>
 </picture>
 </div>
-<figcaption>Firmware Update → Loko Ground：选择 Latest (v1.8.0)</figcaption>
+<figcaption>Firmware Update → Loko Ground：选择 Latest (v1.9.0)</figcaption>
 </figure>
 <!-- ============================ STEP 3 ============================ -->
 <div class="step" id="step-3"><div class="num">3</div><h2>将 Loko Air 切换到 On-Demand 模式</h2></div>
@@ -693,7 +693,7 @@
 <div class="checklist">
 <h3>没有应答？请检查以下各项</h3>
 <ul>
-<li><span class="box">☐</span><div>Loko Air 运行 <b>v2.2.6</b> 且 Transmit Mode 为 <b>On-Demand</b>，Loko Ground 运行 <b>v1.8.0</b></div></li>
+<li><span class="box">☐</span><div>Loko Air 运行 <b>v2.2.6</b> 且 Transmit Mode 为 <b>On-Demand</b>，Loko Ground 运行 <b>v1.9.0</b></div></li>
 <li><span class="box">☐</span><div>Loko Ground 已确认呼叫。如果没有确认，说明呼叫未发出</div></li>
 <li><span class="box">☐</span><div>Loko Air 和 Loko Ground 的 <b>频率</b> 和 <b>P2P 密钥</b> 相同</div></li>
 <li><span class="box">☐</span><div>呼叫了正确的 <b>ID1</b>，或使用了 <code>wakeup</code> 呼叫所有定位器</div></li>
