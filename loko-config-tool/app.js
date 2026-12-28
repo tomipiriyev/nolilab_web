@@ -23,9 +23,8 @@ function termClear() {
 if (termClearBtn) termClearBtn.addEventListener("click", termClear);
 // ─────────────────────────────────────────────────────────────────────────────
 
-const frequencyRange = document.getElementById("frequencyRange");
+const frequencyInput = document.getElementById("frequencyInput");
 const powerRange = document.getElementById("powerRange");
-const frequencyValue = document.getElementById("frequencyValue");
 const powerValue = document.getElementById("powerValue");
 const configTabs = [...document.querySelectorAll(".settings-card .tab")];
 const configPanels = [...document.querySelectorAll(".settings-card .panel")];
@@ -738,10 +737,10 @@ function syncMeshtasticFrequencyUi() {
             `Slot ${result.slot + 1} of ${result.slotCount}, picked from the channel name "${result.channelName}" ` +
             "the way Meshtastic nodes pick it when their frequency slot is left at 0.";
 
-        const minHz = Number(frequencyRange.min) * 1000000;
-        const maxHz = Number(frequencyRange.max) * 1000000;
+        const minHz = Number(frequencyInput.min);
+        const maxHz = Number(frequencyInput.max);
         if (result.frequencyHz < minHz || result.frequencyHz > maxHz) {
-            notes.push(`${formatMegahertz(result.frequencyHz)} is outside the Loko Air's ${frequencyRange.min}–${frequencyRange.max} MHz range.`);
+            notes.push(`${formatMegahertz(result.frequencyHz)} is outside the Loko Air's ${minHz / 1000000}–${maxHz / 1000000} MHz range.`);
         }
 
         const deviceHz = deviceConfig.meshtastic_frequency_hz;
@@ -2381,8 +2380,7 @@ function syncConfigFieldToControl(field, value) {
             applyIdFormatToInputs();
             break;
         case "lora_frequency_hz":
-            frequencyRange.value = String(value / 1000000);
-            syncOutputs();
+            frequencyInput.value = String(value);
             break;
         case "tx_power":
             powerRange.value = String(value);
@@ -2491,9 +2489,7 @@ function paintRange(input) {
 }
 
 function syncOutputs() {
-    frequencyValue.value = `${frequencyRange.value} MHz`;
     powerValue.value = `${powerRange.value} dBm`;
-    paintRange(frequencyRange);
     paintRange(powerRange);
     // The Meshtastic panel's TX power is a second view of the same `set tx` value.
     meshPowerRange.value = powerRange.value;
@@ -2727,7 +2723,7 @@ function buildSaveCommands() {
     const saveEvery = sanitizeIntegerInput(saveEveryInput, 0, SEND_SAVE_MULT_MAX);
     const id1 = idNumericValues.id1;
     const id2 = idNumericValues.id2;
-    const frequencyHz = Number(frequencyRange.value) * 1000000;
+    const frequencyHz = parseInt(frequencyInput.value, 10);
     const txPower = Number(powerRange.value);
     const gnssMode = Number(gnssModeSelect.value);
     const region = loraWanRegionSelect.value;
@@ -3228,7 +3224,7 @@ async function connectPort() {
 }
 
 function resetForm() {
-    frequencyRange.value = "915";
+    frequencyInput.value = "915000000";
     powerRange.value = "14";
     idNumericValues.id1 = null;
     idNumericValues.id2 = null;
@@ -3267,7 +3263,6 @@ function resetForm() {
     saveStatus.textContent = "Defaults restored.";
 }
 
-frequencyRange.addEventListener("input", syncOutputs);
 powerRange.addEventListener("input", syncOutputs);
 meshPowerRange.addEventListener("input", () => {
     powerRange.value = meshPowerRange.value;
@@ -3603,6 +3598,12 @@ saveButton.addEventListener("click", async () => {
 
     if (p2pKeyCandidate && !isValidP2pEncryptionKey(p2pKeyCandidate)) {
         saveStatus.textContent = "P2P key must contain exactly 64 HEX characters or be empty.";
+        return;
+    }
+
+    const frequencyHz = parseInt(frequencyInput.value, 10);
+    if (!/^\d+$/.test(frequencyInput.value.trim()) || frequencyHz < 860000000 || frequencyHz > 926000000) {
+        saveStatus.textContent = "Frequency must be between 860000000 and 926000000 Hz.";
         return;
     }
 
