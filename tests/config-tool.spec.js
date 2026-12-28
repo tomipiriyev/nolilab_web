@@ -449,10 +449,12 @@ test('On-Demand mode turns request mode on and off through info', async ({ page 
   await installFakeLokoAir(page);
   await page.goto('/loko-config-tool/?map3d=0');
   const onDemand = page.getByRole('radio', { name: 'On-Demand' });
-  await expect(onDemand).toBeHidden();
+  // Shown, like the other modes, before any tracker is connected.
+  await expect(onDemand).toBeVisible();
   await connect(page);
 
   await expect(onDemand).toBeVisible();
+  await expect(onDemand).toBeEnabled();
   await expect(page.getByRole('radio', { name: 'P2P' })).toBeChecked();
   await expect(page.locator('#onDemandNote')).toBeHidden();
 
@@ -513,13 +515,15 @@ test('On-Demand mode refuses a wake-up period of 5 s or less', async ({ page }) 
   expect(await page.evaluate(() => window.__fakeLokoAir.commands)).toEqual(['info']);
 });
 
-test('On-Demand mode stays hidden on firmware without request mode', async ({ page }) => {
+test('On-Demand mode is greyed out on firmware without request mode', async ({ page }) => {
   await installFakeLokoAir(page, { requestMode: false });
   await page.goto('/loko-config-tool/?map3d=0');
   await connect(page);
 
   await expect(page.getByRole('radio', { name: 'Meshtastic' })).toBeVisible();
-  await expect(page.getByRole('radio', { name: 'On-Demand' })).toBeHidden();
+  await expect(page.getByRole('radio', { name: 'On-Demand' })).toBeVisible();
+  await expect(page.getByRole('radio', { name: 'On-Demand' })).toBeDisabled();
+  await expect(page.locator('#onDemandModeOption')).toHaveAttribute('title', /Experimental firmware \(v2\.2\.6\)/);
 
   await page.locator('#gnssMode').selectOption('2');
   await page.locator('#saveButton').click();

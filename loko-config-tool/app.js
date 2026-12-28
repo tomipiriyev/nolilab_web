@@ -351,6 +351,7 @@ function syncControlsAvailability() {
     wakeUpPeriodInput.disabled = false;
     wakeUpPeriodUnitSelect.disabled = false;
 
+    applyOnDemandAvailability();
     syncModeTabsAvailability();
     syncP2pEncryptionKeyUi();
     syncSleepWindowUi();
@@ -892,9 +893,26 @@ function isOnDemandSupported() {
     return deviceConfig.is_request_mode !== null && deviceConfig.is_request_mode !== undefined;
 }
 
+// The option is always shown. Once a connected tracker's firmware turns out
+// to have no request mode, it is greyed out with a hint instead of hidden.
+const ON_DEMAND_UNSUPPORTED_HINT = "This Loko Air firmware has no On-Demand mode. Install the Experimental firmware (v2.2.6) under Firmware Update.";
+let onDemandUnsupported = false;
+
+function applyOnDemandAvailability() {
+    if (!connectedPort) {
+        onDemandUnsupported = false;
+    }
+    if (onDemandUnsupported) {
+        onDemandModeOption.querySelector("input").disabled = true;
+    }
+    onDemandModeOption.title = onDemandUnsupported ? ON_DEMAND_UNSUPPORTED_HINT : "";
+}
+
 function syncOnDemandSupportUi() {
     const supported = isOnDemandSupported();
-    onDemandModeOption.hidden = !supported;
+    onDemandUnsupported = !supported;
+    onDemandModeOption.querySelector("input").disabled = !supported;
+    applyOnDemandAvailability();
 
     if (!supported && getRadioMode() === "ondemand") {
         setRadioMode("p2p");
