@@ -132,6 +132,7 @@ async function installFakeLokoAir(page, { legacy = false, requestMode = true, st
       const value = (prefix) => line.slice(prefix.length).trim();
       if (lower === 'info') { send(info()); return true; }
       if (lower === 'reset') { return true; }
+      if (lower.startsWith('set freq ')) { device.loraFrequencyHz = Number(value('set freq ')); return true; }
       if (lower.startsWith('set tx ')) { device.txPower = Number(value('set tx ')); return true; }
       if (lower.startsWith('set gnss mode ')) { device.gnssMode = Number(value('set gnss mode ')); return true; }
       if (lower.startsWith('wakeup period ')) { device.wakeupPeriodS = Number(value('wakeup period ')); return true; }
@@ -475,6 +476,30 @@ test('On-Demand mode turns request mode on and off through info', async ({ page 
   expect(commands).toContain('enable meshtastic mode 1');
   expect(commands.slice(-2)).toEqual(['request mode 0', 'reset']);
   expect(await page.evaluate(() => window.__fakeLokoAir.device.request)).toBe(0);
+});
+
+test('Air frequency is set in Hz, so values between whole MHz survive a round trip', async ({ page }) => {
+  await installFakeLokoAir(page, { state: { loraFrequencyHz: 868100000 } });
+  await page.goto('/loko-config-tool/?map3d=0');
+  await connect(page);
+
+  const frequency = page.locator('#frequencyInput');
+  await expect(frequency).toHaveValue('868100000');
+
+  await page.locator('#saveButton').click();
+  await expect(page.locator('#saveStatus')).toHaveText('No changes detected. Nothing to save.');
+
+  await frequency.fill('868125000');
+  await page.locator('#saveButton').click();
+  expect(await savedCommands(page)).toEqual(['set freq 868125000', 'reset']);
+  await expect(frequency).toHaveValue('868125000');
+  expect(await page.evaluate(() => window.__fakeLokoAir.device.loraFrequencyHz)).toBe(868125000);
+
+  for (const bad of ['859999999', '926000001', '868.1', '']) {
+    await frequency.fill(bad);
+    await page.locator('#saveButton').click();
+    await expect(page.locator('#saveStatus')).toHaveText('Frequency must be between 860000000 and 926000000 Hz.');
+  }
 });
 
 test('On-Demand mode refuses a wake-up period of 5 s or less', async ({ page }) => {
