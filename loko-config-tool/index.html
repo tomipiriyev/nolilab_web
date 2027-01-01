@@ -950,13 +950,14 @@
 <section class="card workspace-card" id="groundFwCard">
 <div class="fw-row" style="margin-bottom:6px;">
 <span class="fw-label">Firmware Update</span>
-<span class="fw-version-badge" id="groundFwBadge">v1.9.0 bundled</span>
+<span class="fw-version-badge" id="groundFwBadge">v1.9.1 bundled</span>
 </div>
 <p class="field-copy">Flash the Loko Ground (ESP32) firmware over USB. The image is written entirely in your browser — nothing is uploaded. Saved settings (ID2, frequency, P2P key) are kept in NVS across updates.</p>
-<div class="field-copy" id="groundFwChangelog" style="margin-top:6px;"><strong>What's new in v1.9.0:</strong>
+<div class="field-copy" id="groundFwChangelog" style="margin-top:6px;"><strong>What's new in v1.9.1:</strong>
 <ul style="margin:4px 0 0; padding-left:18px;">
-<li>The <code>wakeup</code> command, which calls Loko Air trackers in On-Demand mode, now also works over Bluetooth from a phone.</li>
-<li>Since v1.9.0: <code>wakeup</code> over USB, a more accurate battery reading and a larger packet log that can be downloaded over Bluetooth.</li>
+<li>Loko Ground now uses the exact frequency you set, for example 868.5 MHz. Before, it only used whole MHz, such as 868.</li>
+<li>Since v1.9.0: the <code>wakeup</code> command, which calls Loko Air trackers in On-Demand mode, also works over Bluetooth from a phone.</li>
+<li>Since v1.8.0: <code>wakeup</code> over USB, a more accurate battery reading and a larger packet log that can be downloaded over Bluetooth.</li>
 </ul>
 </div>
 <div class="fw-section" style="margin-top:10px;">
@@ -973,7 +974,7 @@
 <div class="fw-row"><a href="https://www.youtube.com/watch?v=SFFNoZZP6iw" rel="noopener" style="font-size:0.82rem;color:#dc2626;text-decoration:underline;" target="_blank">▶ Watch video: How to enter flash mode</a></div>
 </div>
 <div class="field" style="margin-top:10px;">
-<label class="fw-source-label"><input checked="" id="groundFwBundled" name="groundFwSource" type="radio"/> Latest (v1.9.0)</label>
+<label class="fw-source-label"><input checked="" id="groundFwBundled" name="groundFwSource" type="radio"/> Latest (v1.9.1)</label>
 <label class="fw-source-label" style="margin-left:14px;"><input id="groundFwCustom" name="groundFwSource" type="radio"/> Custom .bin</label>
 <input accept=".bin" id="groundFwFile" style="display:none; margin-top:8px;" type="file"/>
 </div>
@@ -1683,8 +1684,11 @@ window.FirmwareUpdater = FirmwareUpdater;
 <script type="module">
 import { ESPLoader, Transport } from "/js/esptool-bundle.js";
 
-const FW_URL = "/firmware/loko_ground_merged.bin"; // v1.9.0
+const FW_URL = "/firmware/loko_ground_merged.bin"; // v1.9.1
 const FLASH_ADDRESS = 0x0; // merged image: bootloader + partition table + app
+// NVS partition, where the Ground Unit keeps ID2, frequency, SF and P2P key
+const NVS_START = 0x9000;
+const NVS_END = 0xF000;
 
 const flashBtn = document.getElementById("groundFlashButton");
 const fwLog = document.getElementById("groundFwLog");
@@ -1699,7 +1703,7 @@ const progressPhase = document.getElementById("groundFwPhase");
 
 function syncGroundFwSource() {
     fwFile.style.display = fwCustom.checked ? "block" : "none";
-    fwBadge.textContent = fwCustom.checked ? "custom .bin" : "v1.9.0 bundled";
+    fwBadge.textContent = fwCustom.checked ? "custom .bin" : "v1.9.1 bundled";
 }
 [fwBundled, fwCustom].forEach((input) => input.addEventListener("change", syncGroundFwSource));
 
@@ -1730,7 +1734,7 @@ async function loadFirmwareBinaryString() {
         fwPrint("Reading " + fwFile.files[0].name + "...");
         buffer = await fwFile.files[0].arrayBuffer();
     } else {
-        fwPrint("Downloading bundled firmware v1.9.0...");
+        fwPrint("Downloading bundled firmware v1.9.1...");
         const resp = await fetch(FW_URL, { cache: "no-store" });
         if (!resp.ok) throw new Error("Could not load bundled firmware (HTTP " + resp.status + ").");
         buffer = await resp.arrayBuffer();
@@ -1742,6 +1746,19 @@ async function loadFirmwareBinaryString() {
         binary += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
     }
     return binary;
+}
+
+// A merged image pads the NVS area with 0xFF, so writing it whole erases the
+// saved settings. Skip that area when the image has nothing to put there.
+function splitAroundNvs(data) {
+    const nvs = data.slice(NVS_START, NVS_END);
+    if (data.length <= NVS_END || /[^\xff]/.test(nvs)) {
+        return [{ data, address: FLASH_ADDRESS }];
+    }
+    return [
+        { data: data.slice(0, NVS_START), address: FLASH_ADDRESS },
+        { data: data.slice(NVS_END), address: NVS_END },
+    ];
 }
 
 flashBtn.addEventListener("click", async () => {
@@ -1788,16 +1805,24 @@ flashBtn.addEventListener("click", async () => {
         const chip = await loader.main();
         fwPrint("Connected to " + chip);
 
+        const parts = splitAroundNvs(fileData);
+        if (parts.length > 1) fwPrint("Keeping the saved settings (NVS is not overwritten).");
+        const totalBytes = parts.reduce((sum, part) => sum + part.data.length, 0);
+
         progressWrap.style.display = "block";
         await loader.writeFlash({
-            fileArray: [{ data: fileData, address: FLASH_ADDRESS }],
+            fileArray: parts,
             flashSize: "keep",
             flashMode: "keep",
             flashFreq: "keep",
             eraseAll: false,
             compress: true,
             reportProgress: (fileIndex, written, total) => {
-                setProgress(Math.round((written / total) * 100), "Writing flash");
+                // Users release the Power button at 100%, so show the progress of
+                // all parts together and leave 100% until everything is written.
+                const before = parts.slice(0, fileIndex).reduce((sum, part) => sum + part.data.length, 0);
+                const done = before + (written / total) * parts[fileIndex].data.length;
+                setProgress(Math.min(99, Math.floor((done / totalBytes) * 100)), "Writing flash");
             },
         });
 

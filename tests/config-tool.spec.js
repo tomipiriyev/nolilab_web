@@ -625,20 +625,97 @@ test('Air firmware: Experimental downloads the v2.2.6 app image with request mod
   await expect(badge).not.toHaveClass(/is-experimental/);
 });
 
-test('Ground firmware: Latest downloads v1.9.0 with the wakeup command', async ({ page }) => {
+test('Ground firmware: Latest downloads v1.9.1 with the wakeup command', async ({ page }) => {
   await page.goto('/loko-config-tool/?map3d=0');
   await page.getByRole('tab', { name: 'Firmware Update' }).click();
   await page.locator('[data-main-panel="firmware-updater"] .device-tab[data-device-tab="fw-ground"]').click();
 
-  await expect(page.locator('#groundFwBadge')).toHaveText('v1.9.0 bundled');
-  await expect(page.getByRole('radio', { name: 'Latest (v1.9.0)' })).toBeChecked();
+  await expect(page.locator('#groundFwBadge')).toHaveText('v1.9.1 bundled');
+  await expect(page.getByRole('radio', { name: 'Latest (v1.9.1)' })).toBeChecked();
   await expect(page.locator('#groundFwExperimental')).toHaveCount(0);
-  await expect(page.locator('#groundFwChangelog')).toContainText("What's new in v1.9.0");
+  await expect(page.locator('#groundFwChangelog')).toContainText("What's new in v1.9.1");
 
   const bin = await page.evaluate(async () => {
     const response = await fetch('/firmware/loko_ground_merged.bin');
     const text = new TextDecoder('latin1').decode(await response.arrayBuffer());
-    return { ok: response.ok, wakeup: text.includes("wakeup - call sleeping trackers"), version: text.includes('1.9.0') };
+    return { ok: response.ok, wakeup: text.includes("wakeup - call sleeping trackers"), version: text.includes('1.9.1') };
   });
   expect(bin).toEqual({ ok: true, wakeup: true, version: true });
+});
+
+// Flashes through the real page code into a simulated ESP32 whose flash holds
+// old firmware (0x00) and saved settings (0xA5) in the NVS area.
+async function flashSimulatedGround(page) {
+  return page.evaluate(async () => {
+    const { makeDevice } = await import('/tests/esp32-sim.js');
+    const flash = new Uint8Array(4 * 1024 * 1024);
+    flash.fill(0xa5, 0x9000, 0xf000);
+    const device = makeDevice(flash);
+    navigator.serial.requestPort = async () => device.port;
+
+    const blocks = () => device.st.ops[0x11] || 0;
+    const shown = [];
+    const pct = document.getElementById('groundFwPct');
+    const observer = new MutationObserver(() => shown.push({ pct: parseInt(pct.textContent, 10), blocks: blocks() }));
+    observer.observe(pct, { childList: true, characterData: true, subtree: true });
+
+    const button = document.getElementById('groundFlashButton');
+    button.click();
+    while (button.disabled) await new Promise((resolve) => setTimeout(resolve, 20));
+    observer.disconnect();
+    await device.finish();
+
+    const file = document.getElementById('groundFwCustom').checked
+      ? document.getElementById('groundFwFile').files[0]
+      : await fetch('/firmware/loko_ground_merged.bin');
+    const image = new Uint8Array(await file.arrayBuffer());
+    const same = (from, to) => flash.subarray(from, to).every((byte, i) => byte === image[from + i]);
+    return {
+      log: document.getElementById('groundFwLog').textContent,
+      addresses: device.st.writes.filter((w) => w.chunks.length).map((w) => w.address),
+      settingsKept: flash.subarray(0x9000, 0xf000).every((byte) => byte === 0xa5),
+      settingsMatchImage: same(0x9000, 0xf000),
+      firmwareWritten: same(0, 0x9000) && same(0xf000, image.length),
+      shown,
+      blocks: blocks(),
+    };
+  });
+}
+
+async function openGroundFlasher(page) {
+  await page.goto('/loko-config-tool/?map3d=0');
+  await page.getByRole('tab', { name: 'Firmware Update' }).click();
+  await page.locator('[data-main-panel="firmware-updater"] .device-tab[data-device-tab="fw-ground"]').click();
+}
+
+test('Ground firmware: an update keeps the saved settings', async ({ page }) => {
+  test.setTimeout(60_000);
+  await openGroundFlasher(page);
+  const result = await flashSimulatedGround(page);
+
+  expect(result.log).toContain('Flash complete');
+  expect(result.addresses).toEqual([0x0, 0xf000]);
+  expect(result.firmwareWritten).toBe(true);
+  expect(result.settingsKept).toBe(true);
+
+  // Users release the Power button at 100%: it must not show before the last block.
+  const progress = result.shown.map((step) => step.pct);
+  expect(progress).toEqual([...progress].sort((a, b) => a - b));
+  expect(progress.at(-1)).toBe(100);
+  expect(result.shown.filter((step) => step.pct === 100).every((step) => step.blocks === result.blocks)).toBe(true);
+});
+
+test('Ground firmware: a custom image with its own settings is written whole', async ({ page }) => {
+  test.setTimeout(60_000);
+  await openGroundFlasher(page);
+  const image = Buffer.alloc(0x12000, 0x42);
+  image[0] = 0xe9;
+  await page.locator('#groundFwCustom').check();
+  await page.locator('#groundFwFile').setInputFiles({ name: 'custom.bin', mimeType: 'application/octet-stream', buffer: image });
+  const result = await flashSimulatedGround(page);
+
+  expect(result.log).toContain('Flash complete');
+  expect(result.addresses).toEqual([0x0]);
+  expect(result.firmwareWritten).toBe(true);
+  expect(result.settingsMatchImage).toBe(true);
 });
